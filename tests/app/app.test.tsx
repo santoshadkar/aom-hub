@@ -32,7 +32,7 @@ describe('navigation', () => {
     expect(sameTopicPath('gcc', '/sources')).toBe('/gcc/overview')
     expect(sameTopicPath('gcc', '/')).toBe('/gcc/overview')
     expect(sameTopicPath('gcc', '/service/roles')).toBe('/gcc/roles')
-    for (const s of ['canvas', 'cadence', 'metrics']) expect(sameTopicPath('gcc', `/service/${s}`)).toBe(`/gcc/${s}`)
+    for (const s of ['canvas', 'cadence', 'metrics', 'risks']) expect(sameTopicPath('gcc', `/service/${s}`)).toBe(`/gcc/${s}`)
   })
 
   it.each(['/nowhere', '/service/nowhere', '/service/components/nowhere', '/a/b/c/d'])('shows not found for %s', async (path) => {

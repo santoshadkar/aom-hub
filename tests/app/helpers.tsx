@@ -13,7 +13,7 @@ export async function open(path: string) {
 }
 
 const orgPages = (id: string) => [
-  `/${id}/overview`, `/${id}/canvas`, `/${id}/components`, `/${id}/roles`, `/${id}/cadence`, `/${id}/metrics`,
+  `/${id}/overview`, `/${id}/canvas`, `/${id}/components`, `/${id}/roles`, `/${id}/cadence`, `/${id}/metrics`, `/${id}/risks`,
   ...COMPONENTS.filter((c) => isComponentWritten(id, c.id)).map((c) => `/${id}/components/${c.id}`),
 ]
 const sharedPages = ['/', '/sources']
@@ -29,10 +29,11 @@ export function testPages(group: 'shared' | 'service' | 'gcc' | 'product') {
       // Colour contrast needs a real browser; the palette is checked in tests/content.
       const { violations } = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } })
       expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([])
+      // A hash link to another page is checked by its path.
       for (const a of container.querySelectorAll('a')) {
         const href = a.getAttribute('href') ?? ''
         if (href.startsWith('#')) expect(document.getElementById(href.slice(1)), `${path} ${href}`).not.toBeNull()
-        else if (href.startsWith('/')) expect(allPages, `${path} links to ${href}`).toContain(href)
+        else if (href.startsWith('/')) expect(allPages, `${path} links to ${href}`).toContain(href.split('#')[0])
         else expect(href).toMatch(/^https:/)
       }
     })

@@ -1,7 +1,7 @@
 import { getArticle, isComponentWritten } from './content'
 
 /** Pages that every organisation tab has. */
-const COMMON_SECTIONS = ['canvas', 'roles', 'cadence', 'metrics']
+const COMMON_SECTIONS = ['canvas', 'roles', 'cadence', 'metrics', 'risks']
 
 /** Where an organisation tab leads: the same topic when that tab has it, otherwise its overview. */
 export function sameTopicPath(targetOrg: string, pathname: string): string {

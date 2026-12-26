@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import {
-  ARTICLES, CADENCES, CANVAS_GROUPS, CANVASES, COMPONENTS, HOME, loadAllComponents, ORG_METRICS, ORGS, RACIS,
+  ARTICLES, CADENCES, CANVAS_GROUPS, CANVASES, COMPONENTS, HOME, loadAllComponents, ORG_METRICS, ORGS, RACIS, RISK_PAGES,
   SHARED_METRICS, SOURCES, TEMPLATES,
 } from '@/lib/content'
 import {
   articleSchema, cadenceSchema, canvasGroupSchema, canvasSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,
-  orgMetricsSchema, raciSchema, sharedMetricSchema, sourceSchema, templateSchema,
+  orgMetricsSchema, raciSchema, riskPageSchema, sharedMetricSchema, sourceSchema, templateSchema,
 } from '@/schema'
 import { contrast, findRuleBreaks, sharedSentences, similarity } from '@/schema/checks'
 
@@ -33,6 +33,7 @@ describe('every content file is valid', () => {
   it.each(CANVAS_GROUPS.map((g) => [g.label, g] as const))('canvas group %s', (_, g) => check(canvasGroupSchema, g))
   it.each(RACIS.map((r) => [r.orgId, r] as const))('RACI %s', (_, r) => check(raciSchema, r))
   it.each(CADENCES.map((c) => [c.orgId, c] as const))('cadence %s', (_, c) => check(cadenceSchema, c))
+  it.each(RISK_PAGES.map((r) => [r.orgId, r] as const))('risks %s', (_, r) => check(riskPageSchema, r))
   it.each(ORG_METRICS.map((m) => [m.orgId, m] as const))('metrics %s', (_, m) => check(orgMetricsSchema, m))
   it.each(SHARED_METRICS.map((m) => [m.id, m] as const))('shared metric %s', (_, m) => check(sharedMetricSchema, m))
   it.each(ARTICLES.map((a) => [`${a.orgId}/${a.slug}`, a] as const))('article %s', (_, a) => {
@@ -43,6 +44,8 @@ describe('every content file is valid', () => {
   })
   it.each(components.map((c) => [c.path, c] as const))('%s', (path, { content }) => {
     check(componentContentSchema, content)
+    const table = content.referenceTable
+    for (const r of table?.rows ?? []) expect(r).toHaveLength(table!.columns.length)
     expect(path).toBe(`../content/components/${content.orgId}/${content.componentId}.ts`)
   })
 })
@@ -125,6 +128,17 @@ describe('content fits together', () => {
     expect(SHARED_METRICS.filter((m) => m.sourceId === 'dora-metrics')).toHaveLength(5)
   })
 
+  it('has risks for every organisation, linked to real components', () => {
+    expect(RISK_PAGES.map((r) => r.orgId).sort()).toEqual(ORGS.map((o) => o.id).sort())
+    for (const r of RISK_PAGES) {
+      expectUnique([...r.antiPatterns, ...r.risks].map((x) => x.name))
+      for (const x of [...r.antiPatterns, ...r.risks]) {
+        expectUnique(x.componentIds)
+        for (const id of x.componentIds) expect(COMPONENTS.map((c) => c.id), x.name).toContain(id)
+      }
+    }
+  })
+
   it('uses every source and template it publishes', () => {
     const sources = new Set([...components.map((c) => c.content), ...ARTICLES, ...RACIS, ...CADENCES, ...ORG_METRICS].flatMap((x) => x.sourceIds))
     const templates = new Set(components.flatMap((c) => c.content.templateIds))
@@ -154,6 +168,7 @@ describe('tabs are genuinely different', () => {
     ...pairs(CANVASES).map(([a, b]) => [`canvas: ${a.orgId} and ${b.orgId}`, a.cells, b.cells] as const),
     ...pairs(RACIS).map(([a, b]) => [`RACI: ${a.orgId} and ${b.orgId}`, a, b] as const),
     ...pairs(CADENCES).map(([a, b]) => [`cadence: ${a.orgId} and ${b.orgId}`, a, b] as const),
+    ...pairs(RISK_PAGES).map(([a, b]) => [`risks: ${a.orgId} and ${b.orgId}`, a, b] as const),
     ...pairs(ORG_METRICS).map(([a, b]) => [`metrics: ${a.orgId} and ${b.orgId}`, a, b] as const),
   ]
   it.each(cases)('%s', (_, a, b) => {

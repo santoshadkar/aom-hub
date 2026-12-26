@@ -116,6 +116,10 @@ export const componentContentSchema = z.strictObject({
     diagram: teamDiagramSchema.optional(),
     valueStream: valueStreamSchema.optional(),
   }),
+  /** Detail that reads best as a table, such as AI by role or evidence by control. */
+  referenceTable: z
+    .strictObject({ title: text, caption: prose, columns: z.array(text).min(2), rows: z.array(z.array(text)).min(4) })
+    .optional(),
   antiPatterns: z
     .array(z.strictObject({ name: text, signal: prose, response: prose }))
     .min(4),
@@ -256,6 +260,38 @@ export const orgMetricsSchema = z.strictObject({
   sourceIds: z.array(slug),
 })
 
+export const riskPageSchema = z.strictObject({
+  orgId: orgIdSchema,
+  title: text,
+  execSummary: z.array(prose).min(1).max(3),
+  /** Patterns that cross several components. Single-component ones live in the component file. */
+  antiPatterns: z
+    .array(
+      z.strictObject({
+        name: text,
+        looksLike: prose,
+        whyItHappens: prose,
+        firstStep: prose,
+        componentIds: z.array(slug).min(1).max(3),
+      }),
+    )
+    .min(5),
+  risks: z
+    .array(
+      z.strictObject({
+        name: text,
+        cause: prose,
+        effect: prose,
+        earlySign: prose,
+        response: prose,
+        owner: text,
+        componentIds: z.array(slug).min(1).max(2),
+      }),
+    )
+    .min(6),
+  notes: z.array(prose).min(2),
+})
+
 export const homeSchema = z.strictObject({
   title: text,
   lead: prose,
@@ -284,6 +320,7 @@ export type MetricCategory = z.infer<typeof metricCategorySchema>
 export type Metric = z.infer<typeof metricSchema>
 export type SharedMetric = z.infer<typeof sharedMetricSchema>
 export type OrgMetrics = z.infer<typeof orgMetricsSchema>
+export type RiskPage = z.infer<typeof riskPageSchema>
 export type Template = z.infer<typeof templateSchema>
 export type Block = z.infer<typeof blockSchema>
 export type Article = z.infer<typeof articleSchema>

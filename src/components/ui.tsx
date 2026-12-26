@@ -90,6 +90,42 @@ export function DefinitionRows({ items }: { items: { term: string; detail: React
   )
 }
 
+/** The first cell of each row is its heading. Scrolls sideways on small screens. */
+export function DataTable({ caption, columns, rows }: { caption: string; columns: string[]; rows: string[][] }) {
+  return (
+    <div className="overflow-x-auto" tabIndex={0} role="group" aria-label={caption}>
+      <table className="w-full min-w-[36rem] border-collapse text-left">
+        <caption className="pb-3 text-left text-muted">
+          <span className="sticky left-0 block max-w-[calc(100vw-2rem)]">{caption}</span>
+        </caption>
+        <thead>
+          <tr className="border-b-2 border-accent">
+            {columns.map((c) => (
+              <th key={c} scope="col" className="py-2 pr-6 font-semibold">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([head, ...cells]) => (
+            <tr key={head} className="border-b border-line align-top">
+              <th scope="row" className="py-3 pr-6 font-semibold">
+                {head}
+              </th>
+              {cells.map((cell, i) => (
+                <td key={i} className="py-3 pr-6">
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 /** Lists what each outside source supports, and says plainly that everything else is opinion. */
 export function SourceList({ ids }: { ids: string[] }) {
   if (ids.length === 0)

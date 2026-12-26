@@ -2,7 +2,7 @@
  * Finds content files automatically. Dropping a valid file into src/content is enough to publish it.
  * Component pages load on demand; everything the menus need is loaded up front.
  */
-import type { Article, Cadence, Canvas, CanvasGroup, ComponentContent, ComponentDef, Home, Org, OrgId, OrgMetrics, Raci, SharedMetric, Source, Template } from '@/schema'
+import type { Article, Cadence, Canvas, CanvasGroup, ComponentContent, ComponentDef, Home, Org, OrgId, OrgMetrics, Raci, RiskPage, SharedMetric, Source, Template } from '@/schema'
 import { canvasGroups } from '@/content/site/canvas'
 import { componentDefs } from '@/content/site/components'
 import { sharedMetrics } from '@/content/metrics/shared'
@@ -41,6 +41,9 @@ export const ORG_METRICS: OrgMetrics[] = values(
   import.meta.glob<Module<OrgMetrics>>(['../content/metrics/*.ts', '!../content/metrics/shared.ts'], { eager: true }),
 )
 
+export const RISK_PAGES: RiskPage[] = values(import.meta.glob<Module<RiskPage>>('../content/risks/*.ts', { eager: true }))
+
+export const getRiskPage = (org: string | undefined) => RISK_PAGES.find((r) => r.orgId === org)
 export const getCadence = (org: string | undefined) => CADENCES.find((c) => c.orgId === org)
 export const getOrgMetrics = (org: string | undefined) => ORG_METRICS.find((m) => m.orgId === org)
 export const getCanvas = (org: string | undefined) => CANVASES.find((c) => c.orgId === org)

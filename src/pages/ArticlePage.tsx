@@ -1,6 +1,6 @@
 import { useLoaderData } from 'react-router'
 import { useOrg } from '@/components/OrgLayout'
-import { BulletList, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents } from '@/components/ui'
+import { BulletList, DataTable, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents } from '@/components/ui'
 import type { Article, Block } from '@/schema'
 
 function BlockView({ block }: { block: Block }) {
@@ -18,36 +18,7 @@ function BlockView({ block }: { block: Block }) {
     case 'definitions':
       return <DefinitionRows items={block.items} />
     case 'table':
-      return (
-        <div className="overflow-x-auto" tabIndex={0} role="group" aria-label={block.caption}>
-          <table className="w-full min-w-[36rem] border-collapse text-left">
-            <caption className="pb-3 text-left text-muted">{block.caption}</caption>
-            <thead>
-              <tr className="border-b-2 border-accent">
-                {block.columns.map((c) => (
-                  <th key={c} scope="col" className="py-2 pr-6 font-semibold">
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map(([head, ...cells]) => (
-                <tr key={head} className="border-b border-line align-top">
-                  <th scope="row" className="py-3 pr-6 font-semibold">
-                    {head}
-                  </th>
-                  {cells.map((cell) => (
-                    <td key={cell} className="py-3 pr-6">
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
+      return <DataTable caption={block.caption} columns={block.columns} rows={block.rows} />
   }
 }
 

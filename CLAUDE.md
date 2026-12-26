@@ -32,6 +32,7 @@ Do not guess library APIs: check the installed package's types or the official d
   - `raci/<org>.ts` roles, activities (one accountable role each) and old-to-new role changes
   - `cadence/<org>.ts` events with the weeks of a quarter and days of a two-week cycle they fall on
   - `metrics/<org>.ts` metrics for one organisation; `metrics/shared.ts` the DORA and Kanban Guide definitions
+  - `risks/<org>.ts` anti-patterns that cross components, and risks with early signs and owners
   - `orgs/`, `templates/`, `sources/index.ts`
 - `src/schema/index.ts` Zod schemas, the content contract. App code imports only types from it.
 - `src/schema/checks.ts` editorial checks (banned text, similarity, contrast)
@@ -61,6 +62,9 @@ Do not guess library APIs: check the installed package's types or the official d
    - DORA: change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate.
    - WSJF: only SAFe's public introduction has been read. lean.org was offline, so value stream mapping cites no source.
    - Team Topologies: second edition, 2025.
+   - NIST AI RMF: 1.0 is current. A 2.0 draft (9 December 2026) is open for comment until 8 February 2027: recheck then.
+   - EU AI Act: dates changed with the AI Omnibus (in force 27 July 2026). Listed high-risk uses: 2 December 2027.
+   - iso.org blocks automated reading, so no ISO standard is cited.
 4. Original summaries in plain English. Do not copy framework text or diagrams. Respect trademarks and licences.
 5. Metrics improve the system. Never rank individuals or compare teams by velocity.
 6. Each tab is written for its own context. Never copy a tab and rename it: tests fail above 0.1 similarity.
@@ -75,7 +79,7 @@ Stop for review after each. Run type check, tests and build, then commit. Do not
 - [x] 1 Shell, routing, theme, schema, Overview pages, Organisation and team design in all tabs
 - [x] 2a Components 1, 2, 4 to 7, canvas, RACI
 - [x] 2b Components 8 to 11, cadence, metrics
-- [ ] 2c Components 12 to 15, anti-patterns and risks
+- [x] 2c Components 12 to 15, anti-patterns and risks
 - [ ] 3 Framework selector, Compare, search, glossary, Home comparison and hybrids
 - [ ] 4 Maturity assessment (separate level descriptions per organisation type), roadmap generator
 - [ ] 5 AOM Builder, Markdown and PDF export (print stylesheet), 16 templates

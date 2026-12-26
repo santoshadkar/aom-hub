@@ -3,7 +3,7 @@ import { useOrg } from '@/components/OrgLayout'
 import { TeamDiagram } from '@/components/TeamDiagram'
 import { TemplateCard } from '@/components/TemplateCard'
 import { ValueStreamTimeline } from '@/components/ValueStreamTimeline'
-import { BulletList, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents } from '@/components/ui'
+import { BulletList, DataTable, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents, type TocItem } from '@/components/ui'
 import { getComponentDef, getTemplate } from '@/lib/content'
 import type { ComponentContent } from '@/schema'
 
@@ -13,6 +13,7 @@ const SECTIONS = [
   { id: 'options', label: 'Design options' },
   { id: 'default', label: 'Recommended default' },
   { id: 'steps', label: 'How to define it' },
+  { id: 'reference', label: 'Reference table' },
   { id: 'inputs-outputs', label: 'Inputs and outputs' },
   { id: 'owner', label: 'Owner' },
   { id: 'templates', label: 'Templates' },
@@ -48,7 +49,12 @@ export function ComponentPage() {
         </dl>
       </ExecSummary>
 
-      <WithContents items={SECTIONS.map((s) => ({ ...s }))}>
+      <WithContents
+        items={SECTIONS.flatMap((s): TocItem[] => {
+          if (s.id !== 'reference') return [{ ...s }]
+          return c.referenceTable ? [{ id: s.id, label: c.referenceTable.title }] : []
+        })}
+      >
         <Section id="purpose" title={title('purpose')}>
           <p className="max-w-prose">{c.purpose}</p>
         </Section>
@@ -115,6 +121,12 @@ export function ComponentPage() {
             ))}
           </ol>
         </Section>
+
+        {c.referenceTable && (
+          <Section id="reference" title={c.referenceTable.title}>
+            <DataTable {...c.referenceTable} />
+          </Section>
+        )}
 
         <Section id="inputs-outputs" title={title('inputs-outputs')}>
           <div className="grid gap-8 md:grid-cols-2">

@@ -1,7 +1,7 @@
 import { redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router'
 import { Layout } from './components/Layout'
 import { OrgLayout } from './components/OrgLayout'
-import { getArticle, getCadence, getCanvas, getOrg, getOrgMetrics, getRaci, loadComponent } from './lib/content'
+import { getArticle, getCadence, getCanvas, getOrg, getOrgMetrics, getRaci, getRiskPage, loadComponent } from './lib/content'
 import { ArticlePage } from './pages/ArticlePage'
 import { CadencePage } from './pages/CadencePage'
 import { CanvasPage } from './pages/CanvasPage'
@@ -10,6 +10,7 @@ import { ComponentPage } from './pages/ComponentPage'
 import { ErrorPage } from './pages/ErrorPage'
 import { HomePage } from './pages/HomePage'
 import { MetricsPage } from './pages/MetricsPage'
+import { RisksPage } from './pages/RisksPage'
 import { RolesPage } from './pages/RolesPage'
 import { SourcesPage } from './pages/SourcesPage'
 
@@ -51,6 +52,7 @@ export const routes: RouteObject[] = [
                   { path: 'roles', loader: ({ params }) => found(getRaci(params.org)), element: <RolesPage /> },
                   { path: 'cadence', loader: ({ params }) => found(getCadence(params.org)), element: <CadencePage /> },
                   { path: 'metrics', loader: ({ params }) => found(getOrgMetrics(params.org)), element: <MetricsPage /> },
+                  { path: 'risks', loader: ({ params }) => found(getRiskPage(params.org)), element: <RisksPage /> },
                   { path: 'components', element: <ComponentListPage /> },
                   { path: 'components/:componentId', loader: componentLoader, element: <ComponentPage /> },
                   { path: ':slug', loader: articleLoader, element: <ArticlePage /> },
