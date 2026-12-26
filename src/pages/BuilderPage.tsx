@@ -11,7 +11,8 @@ import {
   buildKey, EMPTY_BUILD, fillWithRecommendations, isBuild, isBuildEmpty, OWN, RECOMMENDED, statusOf,
   type Answer, type Build, type Details, type Status,
 } from '@/lib/builder'
-import { CANVAS_GROUPS, COMPONENTS, getCanvas, getComponentDef, type BuilderData } from '@/lib/content'
+import { CANVAS_GROUPS, COMPONENTS, getComponentDef, type BuilderData } from '@/lib/content'
+import { getCanvas } from '@/lib/pageContent'
 import { dateText, EMPTY_PLAN, isPlan, schedule, slotText } from '@/lib/roadmap'
 import { readStored } from '@/lib/storage'
 import { useSaved } from '@/lib/useSaved'
@@ -118,7 +119,7 @@ function Builder() {
             ))}
           </select>
         </div>
-        <ol className="sticky top-24 hidden space-y-0.5 text-sm lg:block">
+        <ol className="sticky top-24 -mx-1 hidden max-h-[calc(100dvh-7rem)] space-y-0.5 overflow-y-auto px-1 pb-1 text-sm lg:block">
           {STEPS.map((s) => {
             const state = statuses.get(s)?.state
             const { Icon, label: stateLabel } = STATE_UI[state ?? 'empty']

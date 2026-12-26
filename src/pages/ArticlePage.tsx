@@ -1,6 +1,7 @@
 import { useLoaderData } from 'react-router'
 import { useOrg } from '@/components/OrgLayout'
-import { BulletList, DataTable, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents } from '@/components/ui'
+import { SourceList } from '@/components/SourceList'
+import { BulletList, DataTable, DefinitionRows, ExecSummary, PageTitle, Section, WithContents } from '@/components/ui'
 import type { Article, Block } from '@/schema'
 
 function BlockView({ block }: { block: Block }) {

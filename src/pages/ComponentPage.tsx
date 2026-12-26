@@ -3,8 +3,10 @@ import { useOrg } from '@/components/OrgLayout'
 import { TeamDiagram } from '@/components/TeamDiagram'
 import { TemplateCard } from '@/components/TemplateCard'
 import { ValueStreamTimeline } from '@/components/ValueStreamTimeline'
-import { BulletList, DataTable, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents, type TocItem } from '@/components/ui'
-import { getComponentDef, getTemplate } from '@/lib/content'
+import { SourceList } from '@/components/SourceList'
+import { BulletList, DataTable, DefinitionRows, ExecSummary, PageTitle, Section, WithContents, type TocItem } from '@/components/ui'
+import { getComponentDef } from '@/lib/content'
+import { getTemplate } from '@/lib/templates'
 import type { ComponentContent } from '@/schema'
 
 const SECTIONS = [

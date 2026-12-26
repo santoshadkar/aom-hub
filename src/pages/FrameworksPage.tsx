@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useLoaderData } from 'react-router'
-import { BulletList, PageTitle, SourceLines } from '@/components/ui'
+import { SourceLines } from '@/components/SourceList'
+import { BulletList, PageTitle } from '@/components/ui'
 import { ORGS } from '@/lib/content'
 import { isComplete, recommend, type Answers, type Layer, type Recommendation } from '@/lib/selector'
 import { readStored, writeStored } from '@/lib/storage'

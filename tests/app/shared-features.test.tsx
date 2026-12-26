@@ -71,7 +71,12 @@ describe('search', () => {
     await waitFor(() => expect(document.activeElement).toBe(box))
     await user.type(box, 'bench')
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/results$/))
-    expect(router.state.location.search).toBe('?q=bench')
+    await waitFor(() => expect(router.state.location.search).toBe('?q=bench'))
+    // The filter keeps the text, and a link to an empty search clears it.
+    await user.selectOptions(screen.getByRole('combobox'), 'gcc')
+    await waitFor(() => expect(router.state.location.search).toBe('?q=bench&org=gcc'))
+    await user.click(screen.getByRole('link', { name: 'Search' }))
+    await waitFor(() => expect(screen.getByRole<HTMLInputElement>('searchbox').value).toBe(''))
   })
 })
 

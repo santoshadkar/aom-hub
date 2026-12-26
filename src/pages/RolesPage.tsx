@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useLoaderData } from 'react-router'
 import { useOrg } from '@/components/OrgLayout'
-import { BulletList, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents } from '@/components/ui'
+import { SourceList } from '@/components/SourceList'
+import { BulletList, DefinitionRows, ExecSummary, PageTitle, Section, WithContents } from '@/components/ui'
 import type { Raci } from '@/schema'
 
 const LETTERS = {
@@ -52,7 +53,7 @@ function Matrix({ raci }: { raci: Raci }) {
         <select
           value={only}
           onChange={(e) => setOnly(e.target.value)}
-          className="rounded-md border border-control bg-page px-3 py-2 font-normal"
+          className="max-w-full min-w-0 rounded-md border border-control bg-page px-3 py-2 font-normal"
         >
           <option value="">All roles</option>
           {raci.roles.map((r) => (

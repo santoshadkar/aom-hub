@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { ComparisonTable } from '@/components/ComparisonTable'
 import { accentStyle } from '@/components/Layout'
 import { PageTitle } from '@/components/ui'
-import { COMPARISON, getOrg, HOME, HYBRIDS, ORGS } from '@/lib/content'
+import { COMPARISON, HYBRIDS } from '@/lib/comparison'
+import { getOrg, HOME, ORGS } from '@/lib/content'
 
 export function HomePage() {
   return (

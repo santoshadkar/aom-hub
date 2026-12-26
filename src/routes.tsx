@@ -1,42 +1,29 @@
-import { redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router'
+import type { ComponentType } from 'react'
+import { redirect, type LoaderFunctionArgs, type Params, type RouteObject } from 'react-router'
 import { Layout } from './components/Layout'
 import { OrgLayout } from './components/OrgLayout'
-import { getArticle, getCadence, getCanvas, getOrg, getOrgMetrics, getRaci, getRiskPage, loadBuilder, loadComponent, loadComponentsOf, loadForAllOrgs, loadGlossary, loadMaturity, loadRoadmap, loadSelector } from './lib/content'
-import { loadIndex } from './lib/search'
-import { ArticlePage } from './pages/ArticlePage'
-import { AssessmentPage } from './pages/AssessmentPage'
-import { BuilderPage } from './pages/BuilderPage'
-import { BuilderStartPage } from './pages/BuilderStartPage'
-import { CadencePage } from './pages/CadencePage'
-import { CanvasPage } from './pages/CanvasPage'
-import { CompareComponentPage, ComparePage } from './pages/ComparePage'
-import { ComponentListPage } from './pages/ComponentListPage'
-import { ComponentPage } from './pages/ComponentPage'
+import {
+  getArticle, getOrg, loadBuilder, loadComponent, loadComponentsOf, loadForAllOrgs, loadGlossary, loadMaturity,
+  loadRoadmap, loadSelector,
+} from './lib/content'
 import { ErrorPage } from './pages/ErrorPage'
-import { FrameworksPage } from './pages/FrameworksPage'
-import { GlossaryPage } from './pages/GlossaryPage'
 import { HomePage } from './pages/HomePage'
-import { MetricsPage } from './pages/MetricsPage'
-import { RisksPage } from './pages/RisksPage'
-import { RoadmapPage } from './pages/RoadmapPage'
-import { RolesPage } from './pages/RolesPage'
-import { SearchPage } from './pages/SearchPage'
-import { SourcesPage } from './pages/SourcesPage'
-import { TemplatesPage } from './pages/TemplatesPage'
 
 const notFound = () => new Response('Not found', { status: 404 })
 
-function found<T>(value: T | undefined): T {
-  if (value === undefined) throw notFound()
-  return value
-}
+/** A loader that shows the "not found" page when there is nothing to load. */
+const load =
+  <T,>(get: (params: Params) => T | undefined | Promise<T | undefined>) =>
+  async ({ params }: LoaderFunctionArgs): Promise<T> => {
+    const value = await get(params)
+    if (value === undefined) throw notFound()
+    return value
+  }
 
-const componentLoader = async ({ params }: LoaderFunctionArgs) =>
-  found(await loadComponent(params.org ?? '', params.componentId ?? ''))
+/** The code of a page is downloaded on the first visit, at the same time as its content. */
+const page = (get: () => Promise<ComponentType>) => async () => ({ Component: await get() })
 
-const articleLoader = ({ params }: LoaderFunctionArgs) => found(getArticle(params.org, params.slug))
-
-const orgLoader = ({ params }: LoaderFunctionArgs) => found(getOrg(params.org))
+const content = () => import('./lib/pageContent')
 
 export const routes: RouteObject[] = [
   {
@@ -47,46 +34,92 @@ export const routes: RouteObject[] = [
         errorElement: <ErrorPage />,
         children: [
           { index: true, element: <HomePage /> },
-          { path: 'sources', element: <SourcesPage /> },
-          { path: 'frameworks', loader: loadSelector, element: <FrameworksPage /> },
-          { path: 'glossary', loader: loadGlossary, element: <GlossaryPage /> },
-          { path: 'builder', element: <BuilderStartPage /> },
-          { path: 'compare', element: <ComparePage /> },
+          { path: 'sources', lazy: page(async () => (await import('./pages/SourcesPage')).SourcesPage) },
+          { path: 'frameworks', loader: loadSelector, lazy: page(async () => (await import('./pages/FrameworksPage')).FrameworksPage) },
+          { path: 'glossary', loader: loadGlossary, lazy: page(async () => (await import('./pages/GlossaryPage')).GlossaryPage) },
+          { path: 'builder', lazy: page(async () => (await import('./pages/BuilderStartPage')).BuilderStartPage) },
+          { path: 'compare', lazy: page(async () => (await import('./pages/ComparePage')).ComparePage) },
           {
             path: 'compare/:componentId',
-            loader: async ({ params }) => found(await loadForAllOrgs(params.componentId ?? '')),
-            element: <CompareComponentPage />,
+            loader: load((p) => loadForAllOrgs(p.componentId ?? '')),
+            lazy: page(async () => (await import('./pages/ComparePage')).CompareComponentPage),
           },
-          // The index does not depend on the query, so typing must not load it again.
-          { path: 'search', loader: loadIndex, shouldRevalidate: () => false, element: <SearchPage /> },
+          {
+            path: 'search',
+            // Not awaited, so that the page appears before the index is ready.
+            loader: () => ({ index: import('./lib/search').then((s) => s.loadIndex()) }),
+            // The index does not depend on the query, so typing must not load it again.
+            shouldRevalidate: () => false,
+            lazy: page(async () => (await import('./pages/SearchPage')).SearchPage),
+          },
           {
             path: ':org',
             id: 'org',
-            loader: orgLoader,
+            loader: load((p) => getOrg(p.org)),
             element: <OrgLayout />,
             children: [
               {
                 errorElement: <ErrorPage />,
                 children: [
                   { index: true, loader: ({ params }) => redirect(`/${params.org}/overview`) },
-                  { path: 'canvas', loader: ({ params }) => found(getCanvas(params.org)), element: <CanvasPage /> },
-                  { path: 'roles', loader: ({ params }) => found(getRaci(params.org)), element: <RolesPage /> },
-                  { path: 'cadence', loader: ({ params }) => found(getCadence(params.org)), element: <CadencePage /> },
-                  { path: 'metrics', loader: ({ params }) => found(getOrgMetrics(params.org)), element: <MetricsPage /> },
-                  { path: 'risks', loader: ({ params }) => found(getRiskPage(params.org)), element: <RisksPage /> },
-                  { path: 'assessment', loader: async ({ params }) => found(await loadMaturity(params.org)), element: <AssessmentPage /> },
-                  { path: 'roadmap', loader: async ({ params }) => found(await loadRoadmap(params.org)), element: <RoadmapPage /> },
-                  { path: 'templates', loader: async ({ params }) => found(await loadComponentsOf(params.org)), element: <TemplatesPage /> },
+                  {
+                    path: 'canvas',
+                    loader: load(async (p) => (await content()).getCanvas(p.org)),
+                    lazy: page(async () => (await import('./pages/CanvasPage')).CanvasPage),
+                  },
+                  {
+                    path: 'roles',
+                    loader: load(async (p) => (await content()).getRaci(p.org)),
+                    lazy: page(async () => (await import('./pages/RolesPage')).RolesPage),
+                  },
+                  {
+                    path: 'cadence',
+                    loader: load(async (p) => (await content()).getCadence(p.org)),
+                    lazy: page(async () => (await import('./pages/CadencePage')).CadencePage),
+                  },
+                  {
+                    path: 'metrics',
+                    loader: load(async (p) => (await content()).getOrgMetrics(p.org)),
+                    lazy: page(async () => (await import('./pages/MetricsPage')).MetricsPage),
+                  },
+                  {
+                    path: 'risks',
+                    loader: load(async (p) => (await content()).getRiskPage(p.org)),
+                    lazy: page(async () => (await import('./pages/RisksPage')).RisksPage),
+                  },
+                  {
+                    path: 'assessment',
+                    loader: load((p) => loadMaturity(p.org)),
+                    lazy: page(async () => (await import('./pages/AssessmentPage')).AssessmentPage),
+                  },
+                  {
+                    path: 'roadmap',
+                    loader: load((p) => loadRoadmap(p.org)),
+                    lazy: page(async () => (await import('./pages/RoadmapPage')).RoadmapPage),
+                  },
+                  {
+                    path: 'templates',
+                    loader: load((p) => loadComponentsOf(p.org)),
+                    lazy: page(async () => (await import('./pages/TemplatesPage')).TemplatesPage),
+                  },
                   {
                     path: 'builder',
-                    loader: async ({ params }) => found(await loadBuilder(params.org)),
+                    loader: load((p) => loadBuilder(p.org)),
                     // Moving between steps changes only the query, so there is nothing to load again.
                     shouldRevalidate: ({ currentParams, nextParams }) => currentParams.org !== nextParams.org,
-                    element: <BuilderPage />,
+                    lazy: page(async () => (await import('./pages/BuilderPage')).BuilderPage),
                   },
-                  { path: 'components', element: <ComponentListPage /> },
-                  { path: 'components/:componentId', loader: componentLoader, element: <ComponentPage /> },
-                  { path: ':slug', loader: articleLoader, element: <ArticlePage /> },
+                  { path: 'components', lazy: page(async () => (await import('./pages/ComponentListPage')).ComponentListPage) },
+                  {
+                    path: 'components/:componentId',
+                    loader: load((p) => loadComponent(p.org ?? '', p.componentId ?? '')),
+                    lazy: page(async () => (await import('./pages/ComponentPage')).ComponentPage),
+                  },
+                  {
+                    path: ':slug',
+                    loader: load((p) => getArticle(p.org, p.slug)),
+                    lazy: page(async () => (await import('./pages/ArticlePage')).ArticlePage),
+                  },
                 ],
               },
             ],

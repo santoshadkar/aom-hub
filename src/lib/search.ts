@@ -1,9 +1,10 @@
 /** Search over all content, in the browser. The index is built the first time someone opens Search. */
 import type { ComponentContent, Framework, GlossaryTerm, Maturity, OrgId, Roadmap } from '@/schema'
-import {
-  ARTICLES, CADENCES, CANVASES, COMPARISON, getComponentDef, getOrg, HOME, HYBRIDS, loadAllComponents, loadGlossary,
-  loadRoadmap, loadSelector, ORG_METRICS, ORGS, RACIS, RISK_PAGES, SHARED_METRICS, SOURCES, TEMPLATES,
-} from './content'
+import { COMPARISON, HYBRIDS } from './comparison'
+import { ARTICLES, getComponentDef, getOrg, HOME, loadAllComponents, loadGlossary, loadRoadmap, loadSelector, ORGS } from './content'
+import { CADENCES, CANVASES, ORG_METRICS, RACIS, RISK_PAGES, SHARED_METRICS } from './pageContent'
+import { SOURCES } from './sources'
+import { TEMPLATES } from './templates'
 
 export type SearchDoc = {
   url: string

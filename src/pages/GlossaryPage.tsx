@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useLoaderData } from 'react-router'
 import { PageTitle } from '@/components/ui'
-import { getComponentDef, getSource } from '@/lib/content'
+import { getComponentDef } from '@/lib/content'
+import { getSource } from '@/lib/sources'
 import type { GlossaryTerm } from '@/schema'
 
 export function GlossaryPage() {

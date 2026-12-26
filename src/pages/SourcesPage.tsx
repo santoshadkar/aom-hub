@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/ui'
-import { SOURCES } from '@/lib/content'
+import { SOURCES } from '@/lib/sources'
 
 export function SourcesPage() {
   return (

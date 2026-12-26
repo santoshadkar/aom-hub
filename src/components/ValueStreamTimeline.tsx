@@ -15,10 +15,10 @@ export function ValueStreamTimeline({ stream }: { stream: ValueStream }) {
       </p>
       <ul className="mt-3 flex flex-wrap gap-x-6 text-sm text-muted" aria-label="Bar colours">
         <li className="flex items-center gap-2">
-          <span aria-hidden className="h-3 w-6 rounded-sm bg-control/45" /> Waiting before the step
+          <span aria-hidden className="h-3 w-6 rounded-sm bg-control/45 forced-color-adjust-none" /> Waiting before the step
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden className="h-3 w-6 rounded-sm bg-accent" /> Active work
+          <span aria-hidden className="h-3 w-6 rounded-sm bg-accent forced-color-adjust-none" /> Active work
         </li>
       </ul>
       <div className="mt-4 overflow-x-auto" tabIndex={0} role="group" aria-label={`Timeline: ${stream.title}`}>
@@ -42,8 +42,8 @@ export function ValueStreamTimeline({ stream }: { stream: ValueStream }) {
                 <td className="py-2 pr-6 text-right tabular-nums">{s.active}</td>
                 <td className="py-2">
                   <div aria-hidden className="flex h-4 gap-0.5" style={{ paddingLeft: share(starts[i] ?? 0) }}>
-                    {s.wait > 0 && <span className="rounded-sm bg-control/45" style={{ flexGrow: s.wait }} />}
-                    <span className="min-w-1 rounded-sm bg-accent" style={{ flexGrow: s.active }} />
+                    {s.wait > 0 && <span className="rounded-sm bg-control/45 forced-color-adjust-none" style={{ flexGrow: s.wait }} />}
+                    <span className="min-w-1 rounded-sm bg-accent forced-color-adjust-none" style={{ flexGrow: s.active }} />
                     <span style={{ flexGrow: total - (starts[i] ?? 0) - s.wait - s.active }} />
                   </div>
                 </td>

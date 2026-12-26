@@ -1,60 +1,35 @@
 /**
  * Finds content files automatically. Dropping a valid file into src/content is enough to publish it.
- * Component pages load on demand; everything the menus need is loaded up front.
+ * This module is part of the first download, so it holds only what menus and routing need. Everything else loads with
+ * its page: see `pageContent.ts`, `templates.ts`, `sources.ts` and `comparison.ts`.
  */
-import type { Article, Cadence, Canvas, CanvasGroup, Comparison, ComponentContent, ComponentDef, FocusActivities, Framework, GlossaryTerm, Home, Hybrid, Maturity, MaturityLevel, Org, OrgId, OrgMetrics, Raci, RiskPage, Roadmap, SelectorQuestion, SharedMetric, Source, Template } from '@/schema'
+import type {
+  Article, CanvasGroup, ComponentContent, ComponentDef, FocusActivities, Framework, GlossaryTerm, Home, Maturity, MaturityLevel,
+  Org, OrgId, Roadmap, SelectorQuestion,
+} from '@/schema'
 import { canvasGroups } from '@/content/site/canvas'
-import { comparison, hybrids } from '@/content/site/comparison'
 import { componentDefs } from '@/content/site/components'
-import { sharedMetrics } from '@/content/metrics/shared'
 import { home } from '@/content/site/home'
-import { sources } from '@/content/sources'
 
-type Module<T> = { default: T }
+export type Module<T> = { default: T }
 
 const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order
-const values = <T>(modules: Record<string, Module<T>>) => Object.values(modules).map((m) => m.default)
+export const values = <T>(modules: Record<string, Module<T>>) => Object.values(modules).map((m) => m.default)
 
 const componentLoaders = import.meta.glob<Module<ComponentContent>>('../content/components/*/*.ts')
 
 export const HOME: Home = home
-export const COMPARISON: Comparison = comparison
-export const HYBRIDS: Hybrid[] = hybrids
 export const CANVAS_GROUPS: CanvasGroup[] = canvasGroups
-export const SOURCES: Source[] = sources
 export const ORGS: Org[] = values(
   import.meta.glob<Module<Org>>('../content/orgs/*.ts', { eager: true }),
 ).sort(byOrder)
 export const COMPONENTS: ComponentDef[] = [...componentDefs].sort(byOrder)
-export const TEMPLATES: Template[] = values(
-  import.meta.glob<Module<Template>>('../content/templates/*.ts', { eager: true }),
-)
 export const ARTICLES: Article[] = values(
   import.meta.glob<Module<Article>>('../content/articles/*/*.ts', { eager: true }),
 ).sort(byOrder)
 
-export const CANVASES: Canvas[] = values(
-  import.meta.glob<Module<Canvas>>('../content/canvas/*.ts', { eager: true }),
-)
-export const RACIS: Raci[] = values(import.meta.glob<Module<Raci>>('../content/raci/*.ts', { eager: true }))
-
-export const CADENCES: Cadence[] = values(import.meta.glob<Module<Cadence>>('../content/cadence/*.ts', { eager: true }))
-export const SHARED_METRICS: SharedMetric[] = sharedMetrics
-export const ORG_METRICS: OrgMetrics[] = values(
-  import.meta.glob<Module<OrgMetrics>>(['../content/metrics/*.ts', '!../content/metrics/shared.ts'], { eager: true }),
-)
-
-export const RISK_PAGES: RiskPage[] = values(import.meta.glob<Module<RiskPage>>('../content/risks/*.ts', { eager: true }))
-
-export const getRiskPage = (org: string | undefined) => RISK_PAGES.find((r) => r.orgId === org)
-export const getCadence = (org: string | undefined) => CADENCES.find((c) => c.orgId === org)
-export const getOrgMetrics = (org: string | undefined) => ORG_METRICS.find((m) => m.orgId === org)
-export const getCanvas = (org: string | undefined) => CANVASES.find((c) => c.orgId === org)
-export const getRaci = (org: string | undefined) => RACIS.find((r) => r.orgId === org)
 export const getOrg = (id: string | undefined) => ORGS.find((o) => o.id === id)
 export const getComponentDef = (id: string | undefined) => COMPONENTS.find((c) => c.id === id)
-export const getSource = (id: string) => SOURCES.find((s) => s.id === id)
-export const getTemplate = (id: string) => TEMPLATES.find((t) => t.id === id)
 export const articlesFor = (org: OrgId) => ARTICLES.filter((a) => a.orgId === org)
 export const getArticle = (org: string | undefined, slug: string | undefined) =>
   ARTICLES.find((a) => a.orgId === org && a.slug === slug)

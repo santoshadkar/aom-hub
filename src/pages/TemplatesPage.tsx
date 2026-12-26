@@ -2,7 +2,8 @@ import { Link, useLoaderData } from 'react-router'
 import { useOrg } from '@/components/OrgLayout'
 import { TemplateCard } from '@/components/TemplateCard'
 import { PageTitle } from '@/components/ui'
-import { getComponentDef, TEMPLATES } from '@/lib/content'
+import { getComponentDef } from '@/lib/content'
+import { TEMPLATES } from '@/lib/templates'
 import type { ComponentContent } from '@/schema'
 
 export function TemplatesPage() {

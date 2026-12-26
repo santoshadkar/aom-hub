@@ -30,7 +30,7 @@ function ThemeSwitch() {
             title={label}
             aria-pressed={theme === t}
             onClick={() => choose(t)}
-            className="grid size-8 place-items-center rounded text-muted hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink"
+            className="grid size-8 place-items-center rounded text-muted hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink forced-color-adjust-none forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
           >
             <Icon size={16} aria-hidden />
           </button>

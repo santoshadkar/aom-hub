@@ -199,7 +199,7 @@ function RoadmapGenerator() {
                 </p>
                 <div className="h-5 rounded-sm bg-surface" aria-hidden>
                   <div
-                    className="h-full min-w-1 rounded-sm bg-accent"
+                    className="h-full min-w-1 rounded-sm bg-accent forced-color-adjust-none"
                     style={{ marginLeft: `${((s.firstWeek - 1) / total) * 100}%`, width: `${(s.weeks / total) * 100}%` }}
                   />
                 </div>

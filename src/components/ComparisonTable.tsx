@@ -1,5 +1,6 @@
 import { DataTable } from '@/components/ui'
-import { COMPARISON, ORGS } from '@/lib/content'
+import { COMPARISON } from '@/lib/comparison'
+import { ORGS } from '@/lib/content'
 
 export function ComparisonTable() {
   return (

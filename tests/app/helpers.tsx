@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import axe from 'axe-core'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
@@ -47,6 +47,7 @@ export function testPages(group: 'shared' | 'service' | 'gcc' | 'product') {
     it.each(pages)('%s has no axe violations and no broken internal links', async (path) => {
       const { heading, container } = await open(path)
       expect(heading.textContent).not.toBe('Page not found')
+      await waitFor(() => expect(container.querySelector('[data-loading]')).toBeNull())
       // Colour contrast needs a real browser; the palette is checked in tests/content.
       const { violations } = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } })
       expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([])

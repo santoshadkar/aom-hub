@@ -44,6 +44,28 @@
   --accent: var(--accent-dark);
 }
 
+/* Windows high contrast and similar modes: use the reader's own colours. Marks made of plain background also need
+   the class forced-color-adjust-none, or they disappear. */
+@media (forced-colors: active) {
+  :root,
+  .dark {
+    --page: Canvas;
+    --surface: Canvas;
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --line: GrayText;
+    --control: CanvasText;
+  }
+  .accent-scope,
+  .dark .accent-scope {
+    --accent: CanvasText;
+  }
+  /* Transparent borders become visible in this mode, which would mark every tab as the current one. */
+  .border-transparent {
+    border-color: Canvas;
+  }
+}
+
 @layer base {
   html {
     scroll-padding-top: 7.5rem;

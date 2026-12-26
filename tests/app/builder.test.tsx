@@ -2,7 +2,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
-import { getCanvas } from '@/lib/content'
+import { getCanvas } from '@/lib/pageContent'
 import { open } from './helpers'
 
 const saved = () => JSON.parse(localStorage.getItem('aom-hub:builder-product') ?? 'null')
@@ -12,7 +12,7 @@ it('goes from Home to an exported AOM without leaving the portal', async () => {
   const user = userEvent.setup()
   const { router } = await open('/')
   await user.click(screen.getByRole('link', { name: 'Open the Builder' }))
-  await user.click(within(await screen.findByRole('main')).getByRole('link', { name: /^Product-based.*Start$/ }))
+  await user.click(await screen.findByRole('link', { name: /^Product-based.*Start$/ }))
   await user.type(await screen.findByLabelText('Name'), 'Atlas')
   await user.click(screen.getByRole('button', { name: /^Fill empty components/ }))
   await user.click(screen.getByRole('button', { name: /^Next: Vision/ }))

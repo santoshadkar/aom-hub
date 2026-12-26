@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
-import {
-  ARTICLES, CADENCES, CANVAS_GROUPS, CANVASES, COMPARISON, COMPONENTS, HOME, HYBRIDS, loadAllComponents, loadGlossary, loadMaturity,
-  loadRoadmap, loadSelector, ORG_METRICS, ORGS, RACIS, RISK_PAGES,
-  SHARED_METRICS, SOURCES, TEMPLATES,
-} from '@/lib/content'
+import { COMPARISON, HYBRIDS } from '@/lib/comparison'
+import { ARTICLES, CANVAS_GROUPS, COMPONENTS, HOME, loadAllComponents, loadGlossary, loadMaturity, loadRoadmap, loadSelector, ORGS } from '@/lib/content'
+import { CADENCES, CANVASES, ORG_METRICS, RACIS, RISK_PAGES, SHARED_METRICS } from '@/lib/pageContent'
+import { SOURCES } from '@/lib/sources'
+import { TEMPLATES } from '@/lib/templates'
 import {
   articleSchema, cadenceSchema, canvasGroupSchema, canvasSchema, comparisonSchema, frameworkSchema, glossaryTermSchema, hybridSchema,
   focusActivitiesSchema, maturityLevelsSchema, maturitySchema, roadmapSchema, selectorQuestionSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,

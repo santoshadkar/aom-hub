@@ -1,6 +1,7 @@
 import { useLoaderData } from 'react-router'
 import { useOrg } from '@/components/OrgLayout'
-import { BulletList, ExecSummary, PageTitle, Section, SourceList, WithContents } from '@/components/ui'
+import { SourceList } from '@/components/SourceList'
+import { BulletList, ExecSummary, PageTitle, Section, WithContents } from '@/components/ui'
 import type { Cadence, CadenceLevel } from '@/schema'
 
 const LEVELS: { id: CadenceLevel; label: string }[] = [
@@ -54,7 +55,7 @@ function CalendarGrid(props: {
                   {columns.map((c) => (
                     <td key={c} className="px-0.5 last:pr-2">
                       {props.occurs(e).includes(c) && (
-                        <span className="block h-5 rounded-sm bg-accent">
+                        <span className="block h-5 rounded-sm bg-accent forced-color-adjust-none">
                           <span className="sr-only">Yes</span>
                         </span>
                       )}

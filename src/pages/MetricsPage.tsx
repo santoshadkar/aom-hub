@@ -1,7 +1,9 @@
 import { useLoaderData } from 'react-router'
 import { useOrg } from '@/components/OrgLayout'
-import { BulletList, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents } from '@/components/ui'
-import { getSource, SHARED_METRICS } from '@/lib/content'
+import { SourceList } from '@/components/SourceList'
+import { BulletList, DefinitionRows, ExecSummary, PageTitle, Section, WithContents } from '@/components/ui'
+import { SHARED_METRICS } from '@/lib/pageContent'
+import { getSource } from '@/lib/sources'
 import type { Metric, MetricCategory, OrgMetrics, SharedMetric } from '@/schema'
 
 const CATEGORIES: { id: MetricCategory; label: string }[] = [

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { getSource } from '@/lib/content'
 
 export function PageTitle({ children, documentTitle }: { children: ReactNode; documentTitle: string }) {
   return (
@@ -38,7 +37,8 @@ export function WithContents({ items, children }: { items: TocItem[]; children: 
   return (
     <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
       <nav aria-label="On this page" className="hidden lg:block">
-        <div className="sticky top-24">
+        {/* Scrolls by itself, so that a long list never hides the focused link below the screen. */}
+        <div className="sticky top-24 -mx-1 max-h-[calc(100dvh-7rem)] overflow-y-auto px-1 pb-1">
           <p className="text-sm font-bold">On this page</p>
           <ul className="mt-3 space-y-2 border-l border-line">
             {items.map((i) => (
@@ -124,44 +124,5 @@ export function DataTable({ caption, columns, rows }: { caption: string; columns
         </tbody>
       </table>
     </div>
-  )
-}
-
-/** Each source with its version or date and the day it was last checked. */
-export function SourceLines({ ids }: { ids: string[] }) {
-  return (
-    <ul className="space-y-3">
-      {ids.map((id) => {
-        const s = getSource(id)
-        return (
-          s && (
-            <li key={id}>
-              <a className="link font-medium" href={s.url} rel="noreferrer">
-                {s.title}
-              </a>
-              <span className="block text-sm text-muted">
-                {s.publisher}. {s.versionOrDate}. Last verified {s.lastVerified}.
-              </span>
-              <span className="block max-w-prose text-sm">{s.usedFor}</span>
-            </li>
-          )
-        )
-      })}
-    </ul>
-  )
-}
-
-/** Lists what each outside source supports, and says plainly that everything else is opinion. */
-export function SourceList({ ids }: { ids: string[] }) {
-  if (ids.length === 0)
-    return <p className="max-w-prose">No outside source is cited here. The content is our own professional opinion.</p>
-  return (
-    <>
-    <p className="mb-4 max-w-prose">
-      Terms and definitions come from the sources below. Recommendations, examples and measures are our own
-      professional opinion.
-    </p>
-    <SourceLines ids={ids} />
-    </>
   )
 }

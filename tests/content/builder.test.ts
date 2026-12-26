@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { buildDocument, documentToMarkdown, escapeMarkdown, type DocInput } from '@/lib/aomDocument'
 import { EMPTY_BUILD, fillWithRecommendations, isBuild, isBuildEmpty, OWN, statusOf, type Build } from '@/lib/builder'
-import { CANVAS_GROUPS, COMPONENTS, getCanvas, getComponentDef, getOrg, loadBuilder, ORGS } from '@/lib/content'
+import { CANVAS_GROUPS, COMPONENTS, getComponentDef, getOrg, loadBuilder, ORGS } from '@/lib/content'
+import { getCanvas } from '@/lib/pageContent'
 import { fileSlug } from '@/lib/download'
 
 const { contents } = (await loadBuilder('gcc'))!

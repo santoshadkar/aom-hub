@@ -4,7 +4,8 @@ import { ComparisonTable } from '@/components/ComparisonTable'
 import { HybridCase } from '@/components/HybridCase'
 import { accentStyle } from '@/components/Layout'
 import { BulletList, PageTitle } from '@/components/ui'
-import { COMPARISON, COMPONENTS, getComponentDef, HOME, HYBRIDS, ORGS } from '@/lib/content'
+import { COMPARISON, HYBRIDS } from '@/lib/comparison'
+import { COMPONENTS, getComponentDef, HOME, ORGS } from '@/lib/content'
 import type { ComponentContent } from '@/schema'
 
 /** What Compare shows for each organisation. The full page has more. */

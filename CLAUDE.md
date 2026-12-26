@@ -12,6 +12,7 @@ A senior leader should understand a page in two minutes; a coach can drill into 
 | `npm run typecheck` | TypeScript check |
 | `npm run validate` | Content checks only (`tests/content`) |
 | `npm test` | All tests: content, plus every page rendered with axe and link checks |
+| `npm run test:e2e` | Playwright on the production build in Microsoft Edge: journeys, axe on every page, keyboard, zoom, high contrast |
 | `npm run build` | Type check, content checks, then build to `dist/`. Bad content fails the build |
 | `npm run preview` | Serve `dist/` on port 3023 |
 
@@ -19,7 +20,7 @@ A senior leader should understand a page in two minutes; a coach can drill into 
 
 React 19, React Router 8 (data router, imported from `react-router`; the DOM `RouterProvider` comes from
 `react-router/dom`), Vite 8, TypeScript 7, Tailwind CSS 4 (configured in `src/index.css`), lucide-react.
-Dev only: Zod 4, Vitest, Testing Library, axe-core. No backend, no login, no runtime network calls, no CDNs.
+Dev only: Zod 4, Vitest, Testing Library, Playwright, axe-core. No backend, no login, no runtime network calls, no CDNs.
 Do not guess library APIs: check the installed package's types or the official docs.
 
 ## Structure
@@ -63,6 +64,11 @@ Do not guess library APIs: check the installed package's types or the official d
 - A page that keeps entries per organisation needs `key={org.id}`, or one tab shows the entries of another.
 - Durations are planning assumptions and are labelled as such. The assessment is not a benchmark.
 - PDF export is the browser's print window with the print styles in `src/index.css`. Check the result as a real PDF.
+- Pages load on demand (`src/routes.tsx`). `src/lib/content.ts` is in the first download: import large content from
+  `pageContent.ts`, `templates.ts`, `sources.ts` or `comparison.ts` instead, and only in pages.
+- The security policy in `vercel.json` forbids inline scripts and outside requests. The local preview sends it as well.
+- A text field keeps its own state. Never feed it from the address: fast typing would lose letters.
+- Marks made of plain background need `forced-color-adjust-none`, or they vanish in high contrast mode.
 - Meet WCAG 2.1 AA. Check new pages in a real browser at 375px and 1280px, in both themes: jsdom cannot see
   overflow or colour contrast.
 
@@ -100,4 +106,4 @@ Stop for review after each. Run type check, tests and build, then commit. Do not
 - [x] 3 Framework selector, Compare, search, glossary, Home comparison and hybrids
 - [x] 4 Maturity assessment (separate level descriptions per organisation type), roadmap generator
 - [x] 5 AOM Builder, Markdown and PDF export (print stylesheet), 16 templates
-- [ ] 6 Accessibility audit, end-to-end tests, performance, README, deployment
+- [x] 6 Accessibility audit, end-to-end tests, performance, README, deployment
