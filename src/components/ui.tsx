@@ -90,8 +90,16 @@ export function DefinitionRows({ items }: { items: { term: string; detail: React
   )
 }
 
+/** Lists what each outside source supports, and says plainly that everything else is opinion. */
 export function SourceList({ ids }: { ids: string[] }) {
+  if (ids.length === 0)
+    return <p className="max-w-prose">No outside source is cited here. The content is our own professional opinion.</p>
   return (
+    <>
+    <p className="mb-4 max-w-prose">
+      Terms and definitions come from the sources below. Recommendations, examples and measures are our own
+      professional opinion.
+    </p>
     <ul className="space-y-3">
       {ids.map((id) => {
         const s = getSource(id)
@@ -104,10 +112,12 @@ export function SourceList({ ids }: { ids: string[] }) {
               <span className="block text-sm text-muted">
                 {s.publisher}. {s.versionOrDate}. Last verified {s.lastVerified}.
               </span>
+              <span className="block max-w-prose text-sm">{s.usedFor}</span>
             </li>
           )
         )
       })}
     </ul>
+    </>
   )
 }

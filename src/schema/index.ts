@@ -69,6 +69,17 @@ export const teamDiagramSchema = z.strictObject({
   links: z.array(z.strictObject({ from: slug, to: slug, mode: interactionSchema })).min(1),
 })
 
+/** Illustrative timings only. `wait` is the time before work on the step begins. */
+export const valueStreamSchema = z.strictObject({
+  title: text,
+  description: prose,
+  unit: text,
+  steps: z
+    .array(z.strictObject({ name: text.max(34), owner: text.max(34), wait: z.number().min(0), active: z.number().positive() }))
+    .min(4)
+    .max(8),
+})
+
 export const componentContentSchema = z.strictObject({
   componentId: slug,
   orgId: orgIdSchema,
@@ -103,6 +114,7 @@ export const componentContentSchema = z.strictObject({
     context: prose,
     body: z.array(prose).min(2),
     diagram: teamDiagramSchema.optional(),
+    valueStream: valueStreamSchema.optional(),
   }),
   antiPatterns: z
     .array(z.strictObject({ name: text, signal: prose, response: prose }))
@@ -153,6 +165,42 @@ export const articleSchema = z.strictObject({
   sourceIds: z.array(slug),
 })
 
+/** How the canvas groups the 15 components. Every component appears exactly once. */
+export const canvasGroupSchema = z.strictObject({ label: text, componentIds: z.array(slug).min(2).max(4) })
+
+export const canvasSchema = z.strictObject({
+  orgId: orgIdSchema,
+  title: text,
+  execSummary: z.array(prose).min(1).max(3),
+  /** The recommended position on each component, in one or two sentences. */
+  cells: z.array(z.strictObject({ componentId: slug, position: prose.max(170) })),
+})
+
+export const raciSchema = z.strictObject({
+  orgId: orgIdSchema,
+  title: text,
+  execSummary: z.array(prose).min(1).max(3),
+  roles: z
+    .array(z.strictObject({ id: slug, name: text, short: text.max(18), purpose: prose, decides: prose }))
+    .min(6)
+    .max(10),
+  roleChanges: z.array(z.strictObject({ from: text, to: text, whatChanges: prose })).min(4),
+  /** One accountable role per activity, enforced by the shape of the data. */
+  activities: z
+    .array(
+      z.strictObject({
+        activity: text,
+        accountable: slug,
+        responsible: z.array(slug).min(1),
+        consulted: z.array(slug),
+        informed: z.array(slug),
+      }),
+    )
+    .min(10),
+  notes: z.array(prose).min(1),
+  sourceIds: z.array(slug),
+})
+
 export const homeSchema = z.strictObject({
   title: text,
   lead: prose,
@@ -171,6 +219,10 @@ export type ComponentContent = z.infer<typeof componentContentSchema>
 export type TeamKind = z.infer<typeof teamKindSchema>
 export type Interaction = z.infer<typeof interactionSchema>
 export type TeamDiagram = z.infer<typeof teamDiagramSchema>
+export type ValueStream = z.infer<typeof valueStreamSchema>
+export type CanvasGroup = z.infer<typeof canvasGroupSchema>
+export type Canvas = z.infer<typeof canvasSchema>
+export type Raci = z.infer<typeof raciSchema>
 export type Template = z.infer<typeof templateSchema>
 export type Block = z.infer<typeof blockSchema>
 export type Article = z.infer<typeof articleSchema>

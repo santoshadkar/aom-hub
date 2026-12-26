@@ -1,9 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
-import { ARTICLES, COMPONENTS, HOME, loadAllComponents, ORGS, SOURCES, TEMPLATES } from '@/lib/content'
 import {
-  articleSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema, sourceSchema, templateSchema,
+  ARTICLES, CANVAS_GROUPS, CANVASES, COMPONENTS, HOME, loadAllComponents, ORGS, RACIS, SOURCES, TEMPLATES,
+} from '@/lib/content'
+import {
+  articleSchema, canvasGroupSchema, canvasSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,
+  raciSchema, sourceSchema, templateSchema,
 } from '@/schema'
 import { contrast, findRuleBreaks, sharedSentences, similarity } from '@/schema/checks'
 
@@ -25,6 +28,9 @@ describe('every content file is valid', () => {
   it.each(COMPONENTS.map((c) => [c.id, c] as const))('definition %s', (_, c) => check(componentDefSchema, c))
   it.each(SOURCES.map((s) => [s.id, s] as const))('source %s', (_, s) => check(sourceSchema, s))
   it.each(TEMPLATES.map((t) => [t.id, t] as const))('template %s', (_, t) => check(templateSchema, t))
+  it.each(CANVASES.map((c) => [c.orgId, c] as const))('canvas %s', (_, c) => check(canvasSchema, c))
+  it.each(CANVAS_GROUPS.map((g) => [g.label, g] as const))('canvas group %s', (_, g) => check(canvasGroupSchema, g))
+  it.each(RACIS.map((r) => [r.orgId, r] as const))('RACI %s', (_, r) => check(raciSchema, r))
   it.each(ARTICLES.map((a) => [`${a.orgId}/${a.slug}`, a] as const))('article %s', (_, a) => {
     check(articleSchema, a)
     for (const s of a.sections)
@@ -52,7 +58,7 @@ describe('content fits together', () => {
       for (const id of content.templateIds) expect(has(TEMPLATES, id), `${path} template ${id}`).toBe(true)
       for (const id of content.sourceIds) expect(has(SOURCES, id), `${path} source ${id}`).toBe(true)
     }
-    for (const a of ARTICLES) for (const id of a.sourceIds) expect(has(SOURCES, id), a.slug).toBe(true)
+    for (const a of [...ARTICLES, ...RACIS]) for (const id of a.sourceIds) expect(has(SOURCES, id), a.title).toBe(true)
   })
 
   it('writes each component for all three organisations or none, and gives each an overview', () => {
@@ -60,6 +66,38 @@ describe('content fits together', () => {
     for (const group of perComponent) expect(group).toHaveLength(ORGS.length)
     // Other articles may belong to one organisation only, such as GCC maturity stages.
     for (const o of ORGS) expect(ARTICLES.some((x) => x.orgId === o.id && x.slug === 'overview'), o.id).toBe(true)
+  })
+
+  it('covers all 15 components once in every canvas', () => {
+    const all = COMPONENTS.map((c) => c.id).sort()
+    expect(CANVASES.map((c) => c.orgId).sort()).toEqual(ORGS.map((o) => o.id).sort())
+    expect(CANVAS_GROUPS.flatMap((g) => g.componentIds).sort()).toEqual(all)
+    for (const c of CANVASES) expect(c.cells.map((x) => x.componentId).sort(), c.orgId).toEqual(all)
+  })
+
+  it('has a sound RACI for every organisation', () => {
+    expect(RACIS.map((r) => r.orgId).sort()).toEqual(ORGS.map((o) => o.id).sort())
+    for (const r of RACIS) {
+      const ids = r.roles.map((x) => x.id)
+      expectUnique(ids)
+      const used = new Set<string>()
+      for (const a of r.activities) {
+        const label = `${r.orgId}: ${a.activity}`
+        const all = [a.accountable, ...a.responsible, ...a.consulted, ...a.informed]
+        for (const id of all) expect(ids, label).toContain(id)
+        all.forEach((id) => used.add(id))
+        // Only accountable and responsible may be the same role.
+        expectUnique([...new Set([a.accountable, ...a.responsible]), ...a.consulted, ...a.informed])
+      }
+      expect([...used].sort(), `${r.orgId}: every role takes part`).toEqual([...ids].sort())
+    }
+  })
+
+  it('uses every source and template it publishes', () => {
+    const sources = new Set([...components.map((c) => c.content), ...ARTICLES, ...RACIS].flatMap((x) => x.sourceIds))
+    const templates = new Set(components.flatMap((c) => c.content.templateIds))
+    expect(SOURCES.filter((s) => !sources.has(s.id)).map((s) => s.id)).toEqual([])
+    expect(TEMPLATES.filter((t) => !templates.has(t.id)).map((t) => t.id)).toEqual([])
   })
 
   it('draws diagram links only between neighbouring rows', () => {
@@ -81,6 +119,8 @@ describe('tabs are genuinely different', () => {
       .map(([a, b]) => [`${a.componentId}: ${a.orgId} and ${b.orgId}`, a, b] as const),
     ...pairs(ARTICLES).filter(([a, b]) => a.slug === b.slug)
       .map(([a, b]) => [`${a.slug}: ${a.orgId} and ${b.orgId}`, a, b] as const),
+    ...pairs(CANVASES).map(([a, b]) => [`canvas: ${a.orgId} and ${b.orgId}`, a.cells, b.cells] as const),
+    ...pairs(RACIS).map(([a, b]) => [`RACI: ${a.orgId} and ${b.orgId}`, a, b] as const),
   ]
   it.each(cases)('%s', (_, a, b) => {
     expect(sharedSentences(a, b)).toEqual([])

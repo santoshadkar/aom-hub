@@ -1,33 +1,29 @@
 import { redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router'
 import { Layout } from './components/Layout'
 import { OrgLayout } from './components/OrgLayout'
-import { getArticle, getOrg, loadComponent } from './lib/content'
+import { getArticle, getCanvas, getOrg, getRaci, loadComponent } from './lib/content'
 import { ArticlePage } from './pages/ArticlePage'
+import { CanvasPage } from './pages/CanvasPage'
 import { ComponentListPage } from './pages/ComponentListPage'
 import { ComponentPage } from './pages/ComponentPage'
 import { ErrorPage } from './pages/ErrorPage'
 import { HomePage } from './pages/HomePage'
+import { RolesPage } from './pages/RolesPage'
 import { SourcesPage } from './pages/SourcesPage'
 
 const notFound = () => new Response('Not found', { status: 404 })
 
-export async function componentLoader({ params }: LoaderFunctionArgs) {
-  const content = await loadComponent(params.org ?? '', params.componentId ?? '')
-  if (!content) throw notFound()
-  return content
+function found<T>(value: T | undefined): T {
+  if (value === undefined) throw notFound()
+  return value
 }
 
-export function articleLoader({ params }: LoaderFunctionArgs) {
-  const article = getArticle(params.org, params.slug)
-  if (!article) throw notFound()
-  return article
-}
+const componentLoader = async ({ params }: LoaderFunctionArgs) =>
+  found(await loadComponent(params.org ?? '', params.componentId ?? ''))
 
-function orgLoader({ params }: LoaderFunctionArgs) {
-  const org = getOrg(params.org)
-  if (!org) throw notFound()
-  return org
-}
+const articleLoader = ({ params }: LoaderFunctionArgs) => found(getArticle(params.org, params.slug))
+
+const orgLoader = ({ params }: LoaderFunctionArgs) => found(getOrg(params.org))
 
 export const routes: RouteObject[] = [
   {
@@ -49,6 +45,8 @@ export const routes: RouteObject[] = [
                 errorElement: <ErrorPage />,
                 children: [
                   { index: true, loader: ({ params }) => redirect(`/${params.org}/overview`) },
+                  { path: 'canvas', loader: ({ params }) => found(getCanvas(params.org)), element: <CanvasPage /> },
+                  { path: 'roles', loader: ({ params }) => found(getRaci(params.org)), element: <RolesPage /> },
                   { path: 'components', element: <ComponentListPage /> },
                   { path: 'components/:componentId', loader: componentLoader, element: <ComponentPage /> },
                   { path: ':slug', loader: articleLoader, element: <ArticlePage /> },

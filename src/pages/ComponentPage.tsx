@@ -2,6 +2,7 @@ import { useLoaderData } from 'react-router'
 import { useOrg } from '@/components/OrgLayout'
 import { TeamDiagram } from '@/components/TeamDiagram'
 import { TemplateCard } from '@/components/TemplateCard'
+import { ValueStreamTimeline } from '@/components/ValueStreamTimeline'
 import { BulletList, DefinitionRows, ExecSummary, PageTitle, Section, SourceList, WithContents } from '@/components/ui'
 import { getComponentDef, getTemplate } from '@/lib/content'
 import type { ComponentContent } from '@/schema'
@@ -157,6 +158,7 @@ export function ComponentPage() {
             ))}
           </div>
           {c.example.diagram && <TeamDiagram diagram={c.example.diagram} />}
+          {c.example.valueStream && <ValueStreamTimeline stream={c.example.valueStream} />}
         </Section>
 
         <Section id="anti-patterns" title={title('anti-patterns')}>
@@ -191,10 +193,6 @@ export function ComponentPage() {
         </Section>
 
         <Section id="sources" title={title('sources')}>
-          <p className="mb-4 max-w-prose">
-            Team type and interaction names come from the sources below. The recommendations, examples and measures on
-            this page are our own professional opinion.
-          </p>
           <SourceList ids={c.sourceIds} />
         </Section>
       </WithContents>

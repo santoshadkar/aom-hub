@@ -28,6 +28,8 @@ Do not guess library APIs: check the installed package's types or the official d
   - `site/components.ts` the 15 component definitions; `site/home.ts` Home text
   - `components/<org>/<component-id>.ts` one component for one organisation (loaded on demand)
   - `articles/<org>/<slug>.ts` a block-based page; adding a file adds it to that tab's menu
+  - `canvas/<org>.ts` recommended position on all 15 components; grouping is in `site/canvas.ts`
+  - `raci/<org>.ts` roles, activities (one accountable role each) and old-to-new role changes
   - `orgs/`, `templates/`, `sources/index.ts`
 - `src/schema/index.ts` Zod schemas, the content contract. App code imports only types from it.
 - `src/schema/checks.ts` editorial checks (banned text, similarity, contrast)
@@ -41,6 +43,9 @@ Do not guess library APIs: check the installed package's types or the official d
 - Schemas for a feature are added in the phase that builds it.
 - Accent colours come from `src/content/orgs`. Use the `accent`, `tint`, `ink`, `muted`, `line` colour tokens.
 - Diagrams are hand-built SVG with a visible text description. Links join neighbouring rows only.
+- Keep each canvas position in step with the recommended default of its component.
+- A scrolling box that holds `sr-only` text needs `relative`, or the page overflows on phones.
+- Page tests are split by organisation (`tests/app/pages.*.test.tsx`) so that they run in parallel.
 - Meet WCAG 2.1 AA. Check new pages in a real browser at 375px and 1280px, in both themes: jsdom cannot see
   overflow or colour contrast.
 
@@ -52,6 +57,7 @@ Do not guess library APIs: check the installed package's types or the official d
    - Scrum Guide: November 2020. Kanban Guide: May 2025 (the Open Guide to Kanban is a separate document).
    - SAFe: Core SAFe and AI-Native SAFe sit side by side. Never call the current framework "SAFe 6.0".
    - DORA: change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate.
+   - WSJF: only SAFe's public introduction has been read. lean.org was offline, so value stream mapping cites no source.
    - Team Topologies: second edition, 2025.
 4. Original summaries in plain English. Do not copy framework text or diagrams. Respect trademarks and licences.
 5. Metrics improve the system. Never rank individuals or compare teams by velocity.
@@ -65,7 +71,7 @@ Do not guess library APIs: check the installed package's types or the official d
 Stop for review after each. Run type check, tests and build, then commit. Do not push or deploy unless asked.
 
 - [x] 1 Shell, routing, theme, schema, Overview pages, Organisation and team design in all tabs
-- [ ] 2a Components 1, 2, 4 to 7, canvas, RACI
+- [x] 2a Components 1, 2, 4 to 7, canvas, RACI
 - [ ] 2b Components 8 to 11, cadence, metrics
 - [ ] 2c Components 12 to 15, anti-patterns and risks
 - [ ] 3 Framework selector, Compare, search, glossary, Home comparison and hybrids

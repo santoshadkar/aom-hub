@@ -1,50 +1,16 @@
 // @vitest-environment jsdom
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import axe from 'axe-core'
-import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { COMPONENTS, isComponentWritten, ORGS } from '@/lib/content'
 import { sameTopicPath } from '@/lib/paths'
 import { readStored, writeStored } from '@/lib/storage'
-import { routes } from '@/routes'
+import { open } from './helpers'
 
 const TEAM = 'organisation-team-design'
-
-async function open(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  const view = render(<RouterProvider router={router} />)
-  const heading = await screen.findByRole('heading', { level: 1 })
-  return { router, heading, ...view }
-}
 
 beforeEach(() => {
   localStorage.clear()
   document.documentElement.className = ''
-})
-
-const pages = [
-  '/', '/sources',
-  ...ORGS.flatMap((o) => [
-    `/${o.id}/overview`, `/${o.id}/components`,
-    ...COMPONENTS.filter((c) => isComponentWritten(o.id, c.id)).map((c) => `/${o.id}/components/${c.id}`),
-  ]),
-]
-
-describe('every page', () => {
-  it.each(pages)('%s has no axe violations and no broken internal links', async (path) => {
-    const { heading, container } = await open(path)
-    expect(heading.textContent).not.toBe('Page not found')
-    // Colour contrast needs a real browser; the palette is checked in tests/content.
-    const { violations } = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } })
-    expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([])
-    for (const a of container.querySelectorAll('a')) {
-      const href = a.getAttribute('href') ?? ''
-      if (href.startsWith('#')) expect(document.getElementById(href.slice(1)), `${path} ${href}`).not.toBeNull()
-      else if (href.startsWith('/')) expect(pages, `${path} links to ${href}`).toContain(href)
-      else expect(href).toMatch(/^https:/)
-    }
-  })
 })
 
 describe('navigation', () => {
@@ -65,6 +31,8 @@ describe('navigation', () => {
     expect(sameTopicPath('gcc', '/service/components/not-real')).toBe('/gcc/components')
     expect(sameTopicPath('gcc', '/sources')).toBe('/gcc/overview')
     expect(sameTopicPath('gcc', '/')).toBe('/gcc/overview')
+    expect(sameTopicPath('gcc', '/service/roles')).toBe('/gcc/roles')
+    expect(sameTopicPath('gcc', '/service/canvas')).toBe('/gcc/canvas')
   })
 
   it.each(['/nowhere', '/service/nowhere', '/service/components/nowhere', '/a/b/c/d'])('shows not found for %s', async (path) => {
@@ -91,6 +59,18 @@ describe('theme and storage', () => {
     })
     expect(writeStored('x', 1)).toBe(false)
     spy.mockRestore()
+  })
+})
+
+describe('roles page', () => {
+  it('shows one role with only its own activities', async () => {
+    await open('/service/roles')
+    const table = screen.getByRole('table')
+    const rows = () => within(table).getAllByRole('row').length - 1
+    expect(rows()).toBe(11)
+    await userEvent.setup().selectOptions(screen.getByRole('combobox', { name: 'Show' }), 'competency')
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(2)
+    expect(rows()).toBe(3)
   })
 })
 

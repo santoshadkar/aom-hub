@@ -2,7 +2,8 @@
  * Finds content files automatically. Dropping a valid file into src/content is enough to publish it.
  * Component pages load on demand; everything the menus need is loaded up front.
  */
-import type { Article, ComponentContent, ComponentDef, Home, Org, OrgId, Source, Template } from '@/schema'
+import type { Article, Canvas, CanvasGroup, ComponentContent, ComponentDef, Home, Org, OrgId, Raci, Source, Template } from '@/schema'
+import { canvasGroups } from '@/content/site/canvas'
 import { componentDefs } from '@/content/site/components'
 import { home } from '@/content/site/home'
 import { sources } from '@/content/sources'
@@ -15,6 +16,7 @@ const values = <T>(modules: Record<string, Module<T>>) => Object.values(modules)
 const componentLoaders = import.meta.glob<Module<ComponentContent>>('../content/components/*/*.ts')
 
 export const HOME: Home = home
+export const CANVAS_GROUPS: CanvasGroup[] = canvasGroups
 export const SOURCES: Source[] = sources
 export const ORGS: Org[] = values(
   import.meta.glob<Module<Org>>('../content/orgs/*.ts', { eager: true }),
@@ -27,6 +29,13 @@ export const ARTICLES: Article[] = values(
   import.meta.glob<Module<Article>>('../content/articles/*/*.ts', { eager: true }),
 ).sort(byOrder)
 
+export const CANVASES: Canvas[] = values(
+  import.meta.glob<Module<Canvas>>('../content/canvas/*.ts', { eager: true }),
+)
+export const RACIS: Raci[] = values(import.meta.glob<Module<Raci>>('../content/raci/*.ts', { eager: true }))
+
+export const getCanvas = (org: string | undefined) => CANVASES.find((c) => c.orgId === org)
+export const getRaci = (org: string | undefined) => RACIS.find((r) => r.orgId === org)
 export const getOrg = (id: string | undefined) => ORGS.find((o) => o.id === id)
 export const getComponentDef = (id: string | undefined) => COMPONENTS.find((c) => c.id === id)
 export const getSource = (id: string) => SOURCES.find((s) => s.id === id)

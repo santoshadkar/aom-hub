@@ -11,7 +11,9 @@ export function OrgLayout() {
   const org = useOrg()
   const items = [
     ...articlesFor(org.id).map((a) => ({ to: `/${org.id}/${a.slug}`, label: a.navTitle })),
+    { to: `/${org.id}/canvas`, label: 'Canvas' },
     { to: `/${org.id}/components`, label: 'The 15 components' },
+    { to: `/${org.id}/roles`, label: 'Roles and RACI' },
   ]
   return (
     <div className="accent-scope" style={accentStyle(org)}>

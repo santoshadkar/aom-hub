@@ -8,5 +8,6 @@ export function sameTopicPath(targetOrg: string, pathname: string): string {
       ? `/${targetOrg}/components/${item}`
       : `/${targetOrg}/components`
   }
+  if (section === 'canvas' || section === 'roles') return `/${targetOrg}/${section}`
   return `/${targetOrg}/${section && getArticle(targetOrg, section) ? section : 'overview'}`
 }
