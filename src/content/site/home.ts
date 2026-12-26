@@ -11,6 +11,9 @@ export const home: Home = {
   ],
   selectorHeading: 'Which organisation are you?',
   selectorIntro: 'Pick the closest match. You can switch at any time and compare the same topic across types.',
+  builderHeading: 'Build your own operating model',
+  builderText:
+    'Work through the 15 components step by step, choose your options and note who is accountable. You get one document that also shows what is still undecided, ready to export as PDF or Markdown.',
   hybridHeading: 'If you are a mix',
   hybridNote:
     'Many organisations are a mix, such as a service firm with its own product or a vendor working inside a capability centre. Start with the type that pays for the work, then read the second type for the teams that differ.',

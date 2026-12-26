@@ -5,7 +5,7 @@ import { SaveBar } from '@/components/SaveBar'
 import { BulletList, DefinitionRows, ExecSummary, PageTitle, Section, WithContents } from '@/components/ui'
 import { isScores, topGaps } from '@/lib/assessment'
 import { COMPONENTS, getComponentDef } from '@/lib/content'
-import { EMPTY_PLAN, isPlan, isWeeks, MAX_FOCUS, MAX_WEEKS, parseDate, schedule, type Plan, type Slot } from '@/lib/roadmap'
+import { EMPTY_PLAN, isPlan, isWeeks, MAX_FOCUS, MAX_WEEKS, parseDate, schedule, slotText, weeksText, type Plan } from '@/lib/roadmap'
 import { readStored } from '@/lib/storage'
 import { useSaved } from '@/lib/useSaved'
 import type { FocusActivities, Maturity, Roadmap } from '@/schema'
@@ -13,10 +13,6 @@ import type { FocusActivities, Maturity, Roadmap } from '@/schema'
 export type RoadmapData = { roadmap: Roadmap; focusActivities: FocusActivities; maturity: Maturity }
 
 const FIELD = 'mt-1 block rounded-md border border-control bg-page px-3 py-2'
-const weeksText = (n: number) => `${n} ${n === 1 ? 'week' : 'weeks'}`
-const dateText = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-const slotText = (s: Slot) =>
-  s.from && s.to ? `${dateText(s.from)} to ${dateText(s.to)}` : s.weeks === 1 ? `Week ${s.firstWeek}` : `Weeks ${s.firstWeek} to ${s.lastWeek}`
 
 /** Keeps what the reader types, and passes on only whole numbers in range. */
 function WeeksInput({ id, value, label, onChange }: { id: string; value: number; label: string; onChange: (n: number) => void }) {

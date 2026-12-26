@@ -75,7 +75,7 @@ export default {
     supportedBy: ['Head of the GCC', 'Business unit leaders', 'Group strategy', 'HR leaders at both sites'],
     note: 'We place accountability at headquarters on purpose, because only that role can release scope. The head of the centre drives the work and drafts the vision.',
   },
-  templateIds: ['okr-sheet', 'hq-gcc-partnership-charter'],
+  templateIds: ['aom-canvas', 'okr-sheet', 'hq-gcc-partnership-charter'],
   example: {
     illustrative: true,
     title: 'An engineering group rethinks its analytics centre',

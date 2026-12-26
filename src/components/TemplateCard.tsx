@@ -1,5 +1,6 @@
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy, Download } from 'lucide-react'
 import { useState } from 'react'
+import { downloadText } from '@/lib/download'
 import { templateToMarkdown } from '@/lib/templateMarkdown'
 import type { OrgId, Template } from '@/schema'
 
@@ -39,6 +40,14 @@ export function TemplateCard({ template, org }: { template: Template; org: OrgId
           >
             {status === 'copied' ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
             Copy as Markdown
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadText(`${template.id}-${org}.md`, templateToMarkdown(template, org), 'text/markdown')}
+            className="flex items-center gap-2 rounded-md border border-control px-4 py-2 text-sm font-medium hover:bg-surface"
+          >
+            <Download size={16} aria-hidden />
+            Download
           </button>
           <p role="status" className="text-sm text-muted">
             {status === 'copied' && 'Copied. Paste it into your document or wiki.'}

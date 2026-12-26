@@ -33,6 +33,12 @@ export const isPlan = (v: unknown): v is Plan =>
 
 export type Slot = { id: PhaseId; weeks: number; firstWeek: number; lastWeek: number; from?: Date; to?: Date }
 
+export const weeksText = (n: number) => `${n} ${n === 1 ? 'week' : 'weeks'}`
+export const dateText = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+export const slotText = (s: Slot) =>
+  s.from && s.to ? `${dateText(s.from)} to ${dateText(s.to)}` : s.weeks === 1 ? `Week ${s.firstWeek}` : `Weeks ${s.firstWeek} to ${s.lastWeek}`
+
 /** Phases follow each other without a gap. Dates appear only when a start date is set. */
 export function schedule(roadmap: Roadmap, plan: Plan): Slot[] {
   const start = parseDate(plan.start)

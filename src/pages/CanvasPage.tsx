@@ -15,7 +15,12 @@ export function CanvasPage() {
     <>
       <PageTitle documentTitle={`Canvas, ${org.shortName}`}>{canvas.title}</PageTitle>
       <ExecSummary paragraphs={canvas.execSummary} />
-      <div className="mt-10 overflow-hidden rounded-lg border border-line">
+      <p className="mt-6">
+        <Link className="link" to={`/${org.id}/builder`}>
+          Write your own canvas in the Builder
+        </Link>
+      </p>
+      <div className="mt-6 overflow-hidden rounded-lg border border-line">
         {CANVAS_GROUPS.map((group) => (
           <section
             key={group.label}

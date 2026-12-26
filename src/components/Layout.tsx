@@ -41,6 +41,7 @@ function ThemeSwitch() {
 }
 
 const SHARED_PAGES = [
+  { to: '/builder', label: 'Builder' },
   { to: '/frameworks', label: 'Frameworks' },
   { to: '/compare', label: 'Compare' },
   { to: '/glossary', label: 'Glossary' },
@@ -126,7 +127,7 @@ export function Layout() {
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-4 py-2">
-            <nav aria-label="Shared pages" className="hidden lg:block">
+            <nav aria-label="Shared pages" className="hidden xl:block">
               <ul className="flex gap-5">
                 <SharedLinks className="" />
               </ul>
@@ -141,7 +142,7 @@ export function Layout() {
             </NavLink>
             <ThemeSwitch />
             {/* The key closes the menu when the page changes. */}
-            <details key={pathname} className="relative lg:hidden">
+            <details key={pathname} className="relative xl:hidden">
               <summary
                 aria-label="More pages"
                 className="grid size-9 cursor-pointer list-none place-items-center rounded text-muted hover:text-ink [&::-webkit-details-marker]:hidden"
@@ -160,7 +161,7 @@ export function Layout() {
           </div>
         </div>
       </header>
-      <main id="main" tabIndex={-1} aria-busy={busy} className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 outline-none sm:px-6">
+      <main id="main" tabIndex={-1} aria-busy={busy} className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 outline-none sm:px-6 print:max-w-none print:p-0">
         <Outlet />
       </main>
       <footer className="border-t border-line">

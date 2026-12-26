@@ -73,6 +73,19 @@ export async function loadForAllOrgs(id: string): Promise<ComponentContent[] | u
   return list.every((c) => c !== undefined) ? list : undefined
 }
 
+/** All 15 components of one organisation, in order. */
+export async function loadComponentsOf(org: string | undefined): Promise<ComponentContent[] | undefined> {
+  if (!getOrg(org)) return undefined
+  const list = await Promise.all(COMPONENTS.map((c) => loadComponent(org!, c.id)))
+  return list.filter((c) => c !== undefined)
+}
+
+export type BuilderData = { contents: ComponentContent[]; roadmap: Roadmap; maturity: Maturity }
+export async function loadBuilder(org: string | undefined): Promise<BuilderData | undefined> {
+  const [contents, plan] = await Promise.all([loadComponentsOf(org), loadRoadmap(org)])
+  return contents && plan && { contents, roadmap: plan.roadmap, maturity: plan.maturity }
+}
+
 export async function loadSelector(): Promise<{ frameworks: Framework[]; questions: SelectorQuestion[] }> {
   const [f, q] = await Promise.all([import('@/content/site/frameworks'), import('@/content/site/selector')])
   return { frameworks: f.frameworks, questions: q.selectorQuestions }

@@ -1,7 +1,7 @@
 /** Search over all content, in the browser. The index is built the first time someone opens Search. */
 import type { ComponentContent, Framework, GlossaryTerm, Maturity, OrgId, Roadmap } from '@/schema'
 import {
-  ARTICLES, CADENCES, CANVASES, COMPARISON, getComponentDef, getOrg, HYBRIDS, loadAllComponents, loadGlossary,
+  ARTICLES, CADENCES, CANVASES, COMPARISON, getComponentDef, getOrg, HOME, HYBRIDS, loadAllComponents, loadGlossary,
   loadRoadmap, loadSelector, ORG_METRICS, ORGS, RACIS, RISK_PAGES, SHARED_METRICS, SOURCES, TEMPLATES,
 } from './content'
 
@@ -93,8 +93,8 @@ export function buildIndex({ components, frameworks, glossary, maturity, roadmap
       add(r.orgId, `roadmap#${p.id}`, 'Roadmap', `${p.name} phase`, [p.purpose, p.activities, p.entry, p.exit, p.roles, p.deliverables, p.risks])
   for (const t of TEMPLATES)
     for (const o of ORGS) {
-      const home = components.find((c) => c.orgId === o.id && c.templateIds.includes(t.id))
-      if (home) add(o.id, `components/${home.componentId}#templates`, 'Template', t.name, [t.purpose, t.fields, t.orgNotes[o.id]])
+      const used = components.some((c) => c.orgId === o.id && c.templateIds.includes(t.id))
+      if (used) add(o.id, `templates#${t.id}`, 'Template', t.name, [t.purpose, t.fields, t.orgNotes[o.id]])
     }
 
   const shared = (url: string, place: string, title: string, value: unknown) => docs.push({ url, place, title, text: textOf(value) })
@@ -102,6 +102,7 @@ export function buildIndex({ components, frameworks, glossary, maturity, roadmap
     shared(`/frameworks#${f.id}`, 'Frameworks', f.name, [f.summary, f.keyIdeas, f.suits, f.doesNotSuit, f.startWith, f.editions ?? []])
   for (const g of glossary) shared(`/glossary#${g.id}`, 'Glossary', g.term, g.definition)
   for (const h of HYBRIDS) shared(`/compare#${h.id}`, 'Hybrid case', h.name, [h.situation, h.startWhy, h.borrow.map((b) => b.why), h.tensions, h.firstStep])
+  shared('/builder', 'Builder', HOME.builderHeading, HOME.builderText)
   shared('/compare#overall', 'Compare', COMPARISON.heading, COMPARISON.rows)
   for (const s of SOURCES) shared('/sources', 'Sources', s.title, [s.publisher, s.versionOrDate, s.usedFor])
   return docs

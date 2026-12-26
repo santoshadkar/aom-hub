@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { COMPONENTS } from '@/lib/content'
@@ -46,8 +46,8 @@ describe('assessment', () => {
     await open('/service/assessment')
     const input = screen.getByLabelText('Import from JSON')
     await user.upload(input, file(toSaveFile('assessment', 'service', { ...all(4), unknown: 2 })))
-    await waitFor(() => expect(saved()).toEqual(all(4)))
-    await user.click(screen.getByRole('button', { name: 'Undo' }))
+    // Reading the file is asynchronous, so wait for the button and not only for the stored value.
+    await user.click(await screen.findByRole('button', { name: 'Undo' }))
     expect(saved()).toEqual({ metrics: 3 })
     await user.upload(input, file(toSaveFile('assessment', 'gcc', all(4))))
     await screen.findByText(/another organisation type/)

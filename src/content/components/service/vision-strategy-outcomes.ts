@@ -75,7 +75,7 @@ export default {
     supportedBy: ['Head of Delivery', 'Head of Sales', 'Finance lead', 'Account leads'],
     note: 'It must sit with someone who answers for revenue as well as delivery. Otherwise sales and delivery will each follow their own version.',
   },
-  templateIds: ['okr-sheet'],
+  templateIds: ['aom-canvas', 'okr-sheet'],
   example: {
     illustrative: true,
     title: 'A testing services firm changes its promise',

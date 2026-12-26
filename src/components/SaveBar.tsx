@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { downloadText } from '@/lib/download'
 import { parseSaveFile, toSaveFile, type SaveKind } from '@/lib/saveFile'
 import type { OrgId } from '@/schema'
 
@@ -22,12 +23,7 @@ export function SaveBar<T>({ kind, org, data, hasData, isValid, saved, onImport,
   const [message, setMessage] = useState('')
 
   const exportFile = () => {
-    const url = URL.createObjectURL(new Blob([toSaveFile(kind, org, data)], { type: 'application/json' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `aom-hub-${kind}-${org}.json`
-    link.click()
-    URL.revokeObjectURL(url)
+    downloadText(`aom-hub-${kind}-${org}.json`, toSaveFile(kind, org, data), 'application/json')
     setMessage('Exported. Look in your downloads folder.')
   }
   const importFile = async (file: File) => {

@@ -302,6 +302,8 @@ export const homeSchema = z.strictObject({
   selectorHeading: text,
   selectorIntro: prose,
   hybridHeading: text,
+  builderHeading: text,
+  builderText: prose,
   hybridNote: prose,
 })
 

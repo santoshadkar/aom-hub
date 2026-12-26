@@ -75,6 +75,27 @@
 }
 
 @media print {
+  @page {
+    margin: 18mm;
+  }
+  /* Paper is white, whatever theme is on the screen. */
+  :root,
+  .dark {
+    --page: #ffffff;
+    --surface: #f5f6f8;
+    --ink: #1c2430;
+    --muted: #525c6b;
+    --line: #dde1e7;
+    --control: #7b8594;
+    color-scheme: light;
+  }
+  .accent-scope,
+  .dark .accent-scope {
+    --accent: var(--accent-light);
+  }
+  body {
+    font-size: 10.5pt;
+  }
   header,
   nav,
   footer,

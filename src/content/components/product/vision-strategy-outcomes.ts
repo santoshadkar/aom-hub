@@ -74,7 +74,7 @@ export default {
     supportedBy: ['Chief Executive', 'Chief Technology Officer', 'Product directors', 'Customer research lead'],
     note: 'In a young company this is often the founder. Name the date or size at which it will pass to a product leader.',
   },
-  templateIds: ['okr-sheet'],
+  templateIds: ['aom-canvas', 'okr-sheet'],
   example: {
     illustrative: true,
     title: 'A language learning app picks its bets',

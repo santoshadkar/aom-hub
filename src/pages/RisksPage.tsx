@@ -76,7 +76,7 @@ export function RisksPage() {
           <p className="max-w-prose">
             Typical risks for this type of organisation. Judge the likelihood and effect of each one for yourself, and
             record them in the{' '}
-            <Link className="link" to={`/${org.id}/components/risk-compliance-quality#templates`}>
+            <Link className="link" to={`/${org.id}/templates#risk-register`}>
               risk register template
             </Link>
             .

@@ -28,10 +28,12 @@ export function OrgLayout() {
     { to: `/${org.id}/risks`, label: 'Risks' },
     { to: `/${org.id}/assessment`, label: 'Assessment' },
     { to: `/${org.id}/roadmap`, label: 'Roadmap' },
+    { to: `/${org.id}/templates`, label: 'Templates' },
+    { to: `/${org.id}/builder`, label: 'Builder' },
   ]
   return (
     <div className="accent-scope" style={accentStyle(org)}>
-      <nav ref={menu} aria-label={`${org.name} sections`} className="-mt-4 mb-10 overflow-x-auto border-b border-line">
+      <nav ref={menu} aria-label={`${org.name} sections`} className="-mt-4 mb-10 overflow-x-auto border-b border-line print:hidden">
         <ul className="flex gap-6">
           {items.map((item) => (
             <li key={item.to}>

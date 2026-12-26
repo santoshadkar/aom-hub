@@ -35,6 +35,16 @@ export function HomePage() {
         </ul>
       </section>
 
+      <section aria-labelledby="builder" className="mt-16">
+        <h2 id="builder" className="text-2xl font-bold tracking-tight">
+          {HOME.builderHeading}
+        </h2>
+        <p className="mt-2 max-w-prose text-muted">{HOME.builderText}</p>
+        <Link to="/builder" className="mt-5 inline-block rounded-md bg-accent px-5 py-2.5 font-semibold text-page hover:opacity-90">
+          Open the Builder
+        </Link>
+      </section>
+
       <section aria-labelledby="definition" className="mt-16">
         <h2 id="definition" className="text-2xl font-bold tracking-tight">
           {HOME.definitionHeading}
