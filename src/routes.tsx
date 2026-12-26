@@ -1,17 +1,22 @@
 import { redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router'
 import { Layout } from './components/Layout'
 import { OrgLayout } from './components/OrgLayout'
-import { getArticle, getCadence, getCanvas, getOrg, getOrgMetrics, getRaci, getRiskPage, loadComponent } from './lib/content'
+import { getArticle, getCadence, getCanvas, getOrg, getOrgMetrics, getRaci, getRiskPage, loadComponent, loadForAllOrgs, loadGlossary, loadSelector } from './lib/content'
+import { loadIndex } from './lib/search'
 import { ArticlePage } from './pages/ArticlePage'
 import { CadencePage } from './pages/CadencePage'
 import { CanvasPage } from './pages/CanvasPage'
+import { CompareComponentPage, ComparePage } from './pages/ComparePage'
 import { ComponentListPage } from './pages/ComponentListPage'
 import { ComponentPage } from './pages/ComponentPage'
 import { ErrorPage } from './pages/ErrorPage'
+import { FrameworksPage } from './pages/FrameworksPage'
+import { GlossaryPage } from './pages/GlossaryPage'
 import { HomePage } from './pages/HomePage'
 import { MetricsPage } from './pages/MetricsPage'
 import { RisksPage } from './pages/RisksPage'
 import { RolesPage } from './pages/RolesPage'
+import { SearchPage } from './pages/SearchPage'
 import { SourcesPage } from './pages/SourcesPage'
 
 const notFound = () => new Response('Not found', { status: 404 })
@@ -38,6 +43,16 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <HomePage /> },
           { path: 'sources', element: <SourcesPage /> },
+          { path: 'frameworks', loader: loadSelector, element: <FrameworksPage /> },
+          { path: 'glossary', loader: loadGlossary, element: <GlossaryPage /> },
+          { path: 'compare', element: <ComparePage /> },
+          {
+            path: 'compare/:componentId',
+            loader: async ({ params }) => found(await loadForAllOrgs(params.componentId ?? '')),
+            element: <CompareComponentPage />,
+          },
+          // The index does not depend on the query, so typing must not load it again.
+          { path: 'search', loader: loadIndex, shouldRevalidate: () => false, element: <SearchPage /> },
           {
             path: ':org',
             id: 'org',

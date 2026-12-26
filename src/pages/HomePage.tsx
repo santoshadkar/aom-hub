@@ -1,8 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
+import { ComparisonTable } from '@/components/ComparisonTable'
 import { accentStyle } from '@/components/Layout'
 import { PageTitle } from '@/components/ui'
-import { HOME, ORGS } from '@/lib/content'
+import { COMPARISON, getOrg, HOME, HYBRIDS, ORGS } from '@/lib/content'
 
 export function HomePage() {
   return (
@@ -32,7 +33,6 @@ export function HomePage() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 max-w-prose text-muted">{HOME.hybridNote}</p>
       </section>
 
       <section aria-labelledby="definition" className="mt-16">
@@ -44,6 +44,39 @@ export function HomePage() {
             <p key={p}>{p}</p>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="comparison" className="mt-16">
+        <h2 id="comparison" className="text-2xl font-bold tracking-tight">
+          {COMPARISON.heading}
+        </h2>
+        <p className="mt-2 mb-6 max-w-prose text-muted">{COMPARISON.intro}</p>
+        <ComparisonTable />
+        <p className="mt-4">
+          <Link className="link" to="/compare">
+            Compare any component for all three types
+          </Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="hybrids" className="mt-16">
+        <h2 id="hybrids" className="text-2xl font-bold tracking-tight">
+          {HOME.hybridHeading}
+        </h2>
+        <p className="mt-2 max-w-prose text-muted">{HOME.hybridNote}</p>
+        <ul className="mt-6 divide-y divide-line border-y border-line">
+          {HYBRIDS.map((h) => (
+            <li key={h.id} className="grid gap-x-8 gap-y-1 py-5 md:grid-cols-[2fr_3fr]">
+              <div>
+                <Link className="link font-semibold" to={`/compare#${h.id}`}>
+                  {h.name}
+                </Link>
+                <p className="text-sm text-muted">Start with {getOrg(h.startWith)?.name}</p>
+              </div>
+              <p className="max-w-prose">{h.situation}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   )

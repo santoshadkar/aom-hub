@@ -11,6 +11,7 @@ export const home: Home = {
   ],
   selectorHeading: 'Which organisation are you?',
   selectorIntro: 'Pick the closest match. You can switch at any time and compare the same topic across types.',
+  hybridHeading: 'If you are a mix',
   hybridNote:
     'Many organisations are a mix, such as a service firm with its own product or a vendor working inside a capability centre. Start with the type that pays for the work, then read the second type for the teams that differ.',
 }

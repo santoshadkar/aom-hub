@@ -126,16 +126,9 @@ export function DataTable({ caption, columns, rows }: { caption: string; columns
   )
 }
 
-/** Lists what each outside source supports, and says plainly that everything else is opinion. */
-export function SourceList({ ids }: { ids: string[] }) {
-  if (ids.length === 0)
-    return <p className="max-w-prose">No outside source is cited here. The content is our own professional opinion.</p>
+/** Each source with its version or date and the day it was last checked. */
+export function SourceLines({ ids }: { ids: string[] }) {
   return (
-    <>
-    <p className="mb-4 max-w-prose">
-      Terms and definitions come from the sources below. Recommendations, examples and measures are our own
-      professional opinion.
-    </p>
     <ul className="space-y-3">
       {ids.map((id) => {
         const s = getSource(id)
@@ -154,6 +147,20 @@ export function SourceList({ ids }: { ids: string[] }) {
         )
       })}
     </ul>
+  )
+}
+
+/** Lists what each outside source supports, and says plainly that everything else is opinion. */
+export function SourceList({ ids }: { ids: string[] }) {
+  if (ids.length === 0)
+    return <p className="max-w-prose">No outside source is cited here. The content is our own professional opinion.</p>
+  return (
+    <>
+    <p className="mb-4 max-w-prose">
+      Terms and definitions come from the sources below. Recommendations, examples and measures are our own
+      professional opinion.
+    </p>
+    <SourceLines ids={ids} />
     </>
   )
 }

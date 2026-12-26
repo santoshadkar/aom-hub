@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from 'lucide-react'
+import { Menu, Monitor, Moon, Search, Sun } from 'lucide-react'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
 import { ORGS } from '@/lib/content'
@@ -39,14 +39,32 @@ function ThemeSwitch() {
   )
 }
 
-/** Moves focus to the new page's heading, so keyboard and screen reader users start in the right place. */
+const SHARED_PAGES = [
+  { to: '/frameworks', label: 'Frameworks' },
+  { to: '/compare', label: 'Compare' },
+  { to: '/glossary', label: 'Glossary' },
+  { to: '/sources', label: 'Sources' },
+]
+
+function SharedLinks({ className }: { className: string }) {
+  return SHARED_PAGES.map((p) => (
+    <li key={p.to}>
+      <NavLink to={p.to} className={`text-sm font-medium text-muted hover:text-ink aria-[current=page]:text-ink ${className}`}>
+        {p.label}
+      </NavLink>
+    </li>
+  ))
+}
+
+/** Moves focus to the new page's heading (or its main field), so keyboard and screen reader users start in the right place. */
 function useFocusHeadingOnNavigate() {
   const { pathname } = useLocation()
   const previous = useRef(pathname)
   useEffect(() => {
     if (previous.current === pathname) return
     previous.current = pathname
-    document.querySelector('h1')?.focus({ preventScroll: true })
+    const target = document.querySelector<HTMLElement>('[data-autofocus]') ?? document.querySelector('h1')
+    target?.focus({ preventScroll: true })
   }, [pathname])
 }
 
@@ -90,10 +108,37 @@ export function Layout() {
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-4 py-2">
-            <NavLink to="/sources" className="text-sm font-medium text-muted hover:text-ink aria-[current=page]:text-ink">
-              Sources
+            <nav aria-label="Shared pages" className="hidden lg:block">
+              <ul className="flex gap-5">
+                <SharedLinks className="" />
+              </ul>
+            </nav>
+            <NavLink
+              to="/search"
+              aria-label="Search"
+              title="Search"
+              className="grid size-9 place-items-center rounded text-muted hover:text-ink aria-[current=page]:text-ink"
+            >
+              <Search size={18} aria-hidden />
             </NavLink>
             <ThemeSwitch />
+            {/* The key closes the menu when the page changes. */}
+            <details key={pathname} className="relative lg:hidden">
+              <summary
+                aria-label="More pages"
+                className="grid size-9 cursor-pointer list-none place-items-center rounded text-muted hover:text-ink [&::-webkit-details-marker]:hidden"
+              >
+                <Menu size={20} aria-hidden />
+              </summary>
+              <nav
+                aria-label="Shared pages"
+                className="absolute right-0 z-50 mt-2 w-44 rounded-md border border-line bg-page py-2 shadow-lg"
+              >
+                <ul>
+                  <SharedLinks className="block px-4 py-2" />
+                </ul>
+              </nav>
+            </details>
           </div>
         </div>
       </header>

@@ -1,4 +1,4 @@
-import { useLoaderData } from 'react-router'
+import { Link, useLoaderData } from 'react-router'
 import { useOrg } from '@/components/OrgLayout'
 import { TeamDiagram } from '@/components/TeamDiagram'
 import { TemplateCard } from '@/components/TemplateCard'
@@ -34,7 +34,12 @@ export function ComponentPage() {
   return (
     <article>
       <PageTitle documentTitle={`${def.name}, ${org.shortName}`}>{def.name}</PageTitle>
-      <p className="mt-3 text-muted">{org.name}</p>
+      <p className="mt-3 text-muted">
+        {org.name}.{' '}
+        <Link className="link" to={`/compare/${def.id}`}>
+          Compare with the other types
+        </Link>
+      </p>
 
       <ExecSummary paragraphs={c.execSummary}>
         <dl className="space-y-4 lg:border-l lg:border-accent/30 lg:pl-8">

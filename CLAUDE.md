@@ -26,6 +26,8 @@ Do not guess library APIs: check the installed package's types or the official d
 
 - `src/content/` all content, as typed `.ts` files. Found automatically by `src/lib/content.ts`.
   - `site/components.ts` the 15 component definitions; `site/home.ts` Home text
+  - `site/comparison.ts` the side-by-side table and the hybrid cases, used by Home and Compare
+  - `site/frameworks.ts` and `site/selector.ts` the framework selector; `site/glossary.ts` terms, alphabetical
   - `components/<org>/<component-id>.ts` one component for one organisation (loaded on demand)
   - `articles/<org>/<slug>.ts` a block-based page; adding a file adds it to that tab's menu
   - `canvas/<org>.ts` recommended position on all 15 components; grouping is in `site/canvas.ts`
@@ -36,6 +38,8 @@ Do not guess library APIs: check the installed package's types or the official d
   - `orgs/`, `templates/`, `sources/index.ts`
 - `src/schema/index.ts` Zod schemas, the content contract. App code imports only types from it.
 - `src/schema/checks.ts` editorial checks (banned text, similarity, contrast)
+- `src/lib/selector.ts` ranks frameworks by the scores in the content file. No advice lives in the code.
+- `src/lib/search.ts` the search index, built on first use. A new content type must be added to `buildIndex`.
 - `src/lib/` content loading, storage, theme, paths. `src/lib/storage.ts` is the only user of localStorage.
 - `src/components/`, `src/pages/`, `src/routes.tsx` presentation only
 
@@ -62,6 +66,9 @@ Do not guess library APIs: check the installed package's types or the official d
    - DORA: change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate.
    - WSJF: only SAFe's public introduction has been read. lean.org was offline, so value stream mapping cites no source.
    - Team Topologies: second edition, 2025.
+   - Nexus Guide: January 2021. LeSS Rules: November 2024. Scrum@Scale Guide: 2.1, February 2022.
+   - AI-Native SAFe was introduced in June 2026. Core SAFe remains supported. Most SAFe articles need a login.
+   - The Spotify model is a 2012 snapshot to adapt, not a framework. The selector must never recommend it.
    - NIST AI RMF: 1.0 is current. A 2.0 draft (9 December 2026) is open for comment until 8 February 2027: recheck then.
    - EU AI Act: dates changed with the AI Omnibus (in force 27 July 2026). Listed high-risk uses: 2 December 2027.
    - iso.org blocks automated reading, so no ISO standard is cited.
@@ -80,7 +87,7 @@ Stop for review after each. Run type check, tests and build, then commit. Do not
 - [x] 2a Components 1, 2, 4 to 7, canvas, RACI
 - [x] 2b Components 8 to 11, cadence, metrics
 - [x] 2c Components 12 to 15, anti-patterns and risks
-- [ ] 3 Framework selector, Compare, search, glossary, Home comparison and hybrids
+- [x] 3 Framework selector, Compare, search, glossary, Home comparison and hybrids
 - [ ] 4 Maturity assessment (separate level descriptions per organisation type), roadmap generator
 - [ ] 5 AOM Builder, Markdown and PDF export (print stylesheet), 16 templates
 - [ ] 6 Accessibility audit, end-to-end tests, performance, README, deployment

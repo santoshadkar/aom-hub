@@ -5,7 +5,8 @@ const COMMON_SECTIONS = ['canvas', 'roles', 'cadence', 'metrics', 'risks']
 
 /** Where an organisation tab leads: the same topic when that tab has it, otherwise its overview. */
 export function sameTopicPath(targetOrg: string, pathname: string): string {
-  const [, , section, item] = pathname.split('/')
+  const [, first, section, item] = pathname.split('/')
+  if (first === 'compare' && section) return sameTopicPath(targetOrg, `/${targetOrg}/components/${section}`)
   if (section === 'components') {
     return item && isComponentWritten(targetOrg, item)
       ? `/${targetOrg}/components/${item}`

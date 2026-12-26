@@ -2,11 +2,12 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import {
-  ARTICLES, CADENCES, CANVAS_GROUPS, CANVASES, COMPONENTS, HOME, loadAllComponents, ORG_METRICS, ORGS, RACIS, RISK_PAGES,
+  ARTICLES, CADENCES, CANVAS_GROUPS, CANVASES, COMPARISON, COMPONENTS, HOME, HYBRIDS, loadAllComponents, loadGlossary, loadSelector, ORG_METRICS, ORGS, RACIS, RISK_PAGES,
   SHARED_METRICS, SOURCES, TEMPLATES,
 } from '@/lib/content'
 import {
-  articleSchema, cadenceSchema, canvasGroupSchema, canvasSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,
+  articleSchema, cadenceSchema, canvasGroupSchema, canvasSchema, comparisonSchema, frameworkSchema, glossaryTermSchema, hybridSchema,
+  selectorQuestionSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,
   orgMetricsSchema, raciSchema, riskPageSchema, sharedMetricSchema, sourceSchema, templateSchema,
 } from '@/schema'
 import { contrast, findRuleBreaks, sharedSentences, similarity } from '@/schema/checks'
@@ -15,6 +16,8 @@ import { contrast, findRuleBreaks, sharedSentences, similarity } from '@/schema/
 const MAX_SIMILARITY = 0.1
 
 const components = await loadAllComponents()
+const { frameworks, questions } = await loadSelector()
+const glossary = await loadGlossary()
 
 function check(schema: z.ZodType, value: unknown) {
   const result = schema.safeParse(value)
@@ -25,6 +28,11 @@ const expectUnique = (ids: (string | number)[]) => expect(new Set(ids).size).toB
 
 describe('every content file is valid', () => {
   it('home', () => check(homeSchema, HOME))
+  it('comparison', () => check(comparisonSchema, COMPARISON))
+  it.each(HYBRIDS.map((h) => [h.id, h] as const))('hybrid %s', (_, h) => check(hybridSchema, h))
+  it.each(frameworks.map((f) => [f.id, f] as const))('framework %s', (_, f) => check(frameworkSchema, f))
+  it.each(questions.map((q) => [q.id, q] as const))('selector question %s', (_, q) => check(selectorQuestionSchema, q))
+  it('glossary', () => glossary.forEach((t) => check(glossaryTermSchema, t)))
   it.each(ORGS.map((o) => [o.id, o] as const))('organisation %s', (_, o) => check(orgSchema, o))
   it.each(COMPONENTS.map((c) => [c.id, c] as const))('definition %s', (_, c) => check(componentDefSchema, c))
   it.each(SOURCES.map((s) => [s.id, s] as const))('source %s', (_, s) => check(sourceSchema, s))
@@ -54,7 +62,7 @@ describe('content fits together', () => {
   it('has the 15 components and three organisations, with no duplicate ids', () => {
     expect(COMPONENTS.map((c) => c.order)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1))
     expect(ORGS.map((o) => o.id)).toEqual(['service', 'gcc', 'product'])
-    for (const list of [COMPONENTS, SOURCES, TEMPLATES]) expectUnique(list.map((x) => x.id))
+    for (const list of [COMPONENTS, SOURCES, TEMPLATES, HYBRIDS, frameworks, questions, glossary]) expectUnique(list.map((x) => x.id))
     expectUnique(ARTICLES.map((a) => `${a.orgId}/${a.slug}`))
   })
 
@@ -65,6 +73,16 @@ describe('content fits together', () => {
       for (const id of content.templateIds) expect(has(TEMPLATES, id), `${path} template ${id}`).toBe(true)
       for (const id of content.sourceIds) expect(has(SOURCES, id), `${path} source ${id}`).toBe(true)
     }
+    for (const f of frameworks) for (const id of f.sourceIds) expect(has(SOURCES, id), `${f.id} ${id}`).toBe(true)
+    for (const g of glossary) {
+      if (g.componentId) expect(has(COMPONENTS, g.componentId), g.id).toBe(true)
+      if (g.sourceId) expect(has(SOURCES, g.sourceId), g.id).toBe(true)
+    }
+    for (const h of HYBRIDS)
+      for (const b of h.borrow) {
+        expect(has(COMPONENTS, b.componentId), h.id).toBe(true)
+        expect(b.orgId, `${h.id} borrows from another tab`).not.toBe(h.startWith)
+      }
     for (const m of SHARED_METRICS) expect(has(SOURCES, m.sourceId), m.id).toBe(true)
     for (const a of [...ARTICLES, ...RACIS, ...CADENCES, ...ORG_METRICS]) for (const id of a.sourceIds) expect(has(SOURCES, id), a.title).toBe(true)
   })
@@ -140,7 +158,7 @@ describe('content fits together', () => {
   })
 
   it('uses every source and template it publishes', () => {
-    const sources = new Set([...components.map((c) => c.content), ...ARTICLES, ...RACIS, ...CADENCES, ...ORG_METRICS].flatMap((x) => x.sourceIds))
+    const sources = new Set([...components.map((c) => c.content), ...ARTICLES, ...RACIS, ...CADENCES, ...ORG_METRICS, ...frameworks].flatMap((x) => x.sourceIds))
     const templates = new Set(components.flatMap((c) => c.content.templateIds))
     expect(SOURCES.filter((s) => !sources.has(s.id)).map((s) => s.id)).toEqual([])
     expect(TEMPLATES.filter((t) => !templates.has(t.id)).map((t) => t.id)).toEqual([])

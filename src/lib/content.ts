@@ -2,8 +2,9 @@
  * Finds content files automatically. Dropping a valid file into src/content is enough to publish it.
  * Component pages load on demand; everything the menus need is loaded up front.
  */
-import type { Article, Cadence, Canvas, CanvasGroup, ComponentContent, ComponentDef, Home, Org, OrgId, OrgMetrics, Raci, RiskPage, SharedMetric, Source, Template } from '@/schema'
+import type { Article, Cadence, Canvas, CanvasGroup, Comparison, ComponentContent, ComponentDef, Framework, GlossaryTerm, Home, Hybrid, Org, OrgId, OrgMetrics, Raci, RiskPage, SelectorQuestion, SharedMetric, Source, Template } from '@/schema'
 import { canvasGroups } from '@/content/site/canvas'
+import { comparison, hybrids } from '@/content/site/comparison'
 import { componentDefs } from '@/content/site/components'
 import { sharedMetrics } from '@/content/metrics/shared'
 import { home } from '@/content/site/home'
@@ -17,6 +18,8 @@ const values = <T>(modules: Record<string, Module<T>>) => Object.values(modules)
 const componentLoaders = import.meta.glob<Module<ComponentContent>>('../content/components/*/*.ts')
 
 export const HOME: Home = home
+export const COMPARISON: Comparison = comparison
+export const HYBRIDS: Hybrid[] = hybrids
 export const CANVAS_GROUPS: CanvasGroup[] = canvasGroups
 export const SOURCES: Source[] = sources
 export const ORGS: Org[] = values(
@@ -63,6 +66,18 @@ export const isComponentWritten = (org: string, id: string) => componentPath(org
 export async function loadComponent(org: string, id: string): Promise<ComponentContent | undefined> {
   return (await componentLoaders[componentPath(org, id)]?.())?.default
 }
+
+/** One component in every organisation type, in tab order. Undefined unless all of them exist. */
+export async function loadForAllOrgs(id: string): Promise<ComponentContent[] | undefined> {
+  const list = await Promise.all(ORGS.map((o) => loadComponent(o.id, id)))
+  return list.every((c) => c !== undefined) ? list : undefined
+}
+
+export async function loadSelector(): Promise<{ frameworks: Framework[]; questions: SelectorQuestion[] }> {
+  const [f, q] = await Promise.all([import('@/content/site/frameworks'), import('@/content/site/selector')])
+  return { frameworks: f.frameworks, questions: q.selectorQuestions }
+}
+export const loadGlossary = async (): Promise<GlossaryTerm[]> => (await import('@/content/site/glossary')).glossary
 
 /** Every component file with its path, for validation. */
 export async function loadAllComponents(): Promise<{ path: string; content: ComponentContent }[]> {

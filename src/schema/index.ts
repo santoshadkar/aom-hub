@@ -299,7 +299,71 @@ export const homeSchema = z.strictObject({
   definition: z.array(prose).min(1),
   selectorHeading: text,
   selectorIntro: prose,
+  hybridHeading: text,
   hybridNote: prose,
+})
+
+/** The side-by-side view on Home and Compare. One cell per organisation in every row. */
+export const comparisonSchema = z.strictObject({
+  heading: text,
+  intro: prose,
+  rows: z.array(z.strictObject({ dimension: text, service: text, gcc: text, product: text })).min(8),
+})
+
+export const hybridSchema = z.strictObject({
+  id: slug,
+  name: text,
+  situation: prose,
+  /** The tab to read first. */
+  startWith: orgIdSchema,
+  startWhy: prose,
+  /** Components to read in another tab as well. */
+  borrow: z.array(z.strictObject({ componentId: slug, orgId: orgIdSchema, why: prose })).min(3),
+  tensions: z.array(prose).min(2),
+  firstStep: prose,
+})
+
+export const glossaryTermSchema = z.strictObject({
+  id: slug,
+  term: text,
+  definition: prose,
+  /** The component that explains the idea in depth. */
+  componentId: slug.optional(),
+  sourceId: slug.optional(),
+})
+
+export const selectorQuestionSchema = z.strictObject({
+  id: slug,
+  question: text,
+  help: prose,
+  options: z.array(z.strictObject({ id: slug, label: text })).min(3),
+})
+
+/** Whether and why an answer speaks for (above 0) or against (below 0) a choice. */
+const fitSchema = z.strictObject({
+  question: slug,
+  answer: slug,
+  score: z.number().int().min(-4).max(4).refine((n) => n !== 0),
+  reason: prose,
+})
+
+export const frameworkSchema = z.strictObject({
+  id: slug,
+  name: text,
+  /** Layers are chosen separately. A reference entry is described but never recommended. */
+  layer: z.enum(['team', 'scale', 'reference']),
+  kind: z.enum(['Framework', 'Method', 'Thinking model', 'Example to adapt', 'Our combination']),
+  summary: prose,
+  keyIdeas: z.array(prose).min(3),
+  suits: z.array(prose).min(2),
+  doesNotSuit: z.array(prose).min(2),
+  startWith: prose,
+  /** Versions of the same framework that are offered side by side. */
+  editions: z.array(z.strictObject({ name: text, description: prose, chooseWhen: prose })).min(2).optional(),
+  fit: z.array(fitSchema),
+  /** Answers that rule the choice out completely. */
+  ruledOutBy: z.array(z.strictObject({ question: slug, answer: slug, reason: prose })),
+  sourceIds: z.array(slug),
 })
 
 export type OrgId = z.infer<typeof orgIdSchema>
@@ -321,6 +385,11 @@ export type Metric = z.infer<typeof metricSchema>
 export type SharedMetric = z.infer<typeof sharedMetricSchema>
 export type OrgMetrics = z.infer<typeof orgMetricsSchema>
 export type RiskPage = z.infer<typeof riskPageSchema>
+export type Comparison = z.infer<typeof comparisonSchema>
+export type Hybrid = z.infer<typeof hybridSchema>
+export type GlossaryTerm = z.infer<typeof glossaryTermSchema>
+export type SelectorQuestion = z.infer<typeof selectorQuestionSchema>
+export type Framework = z.infer<typeof frameworkSchema>
 export type Template = z.infer<typeof templateSchema>
 export type Block = z.infer<typeof blockSchema>
 export type Article = z.infer<typeof articleSchema>
