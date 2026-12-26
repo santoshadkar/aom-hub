@@ -3,6 +3,8 @@
 A web portal for designing an **Agile Operating Model (AOM)** for three types of organisation: service-based firms,
 Global Capability Centres (GCCs) and product-based companies.
 
+**Live site:** https://aom-hub-ashy.vercel.app
+
 It is a static site. There is no server, no login and no tracking. What people enter stays in their own browser.
 
 ## What it offers
@@ -64,12 +66,12 @@ high-risk uses start on 2 December 2027.
 
 ## Publish it
 
-The site is ready for Vercel. `vercel.json` holds the build settings, the rule that sends every address to the app, and
-the security headers.
+Every push to the main branch publishes a new version on Vercel. `vercel.json` holds the build settings, the rule that
+sends every address to the app, and the security headers.
 
-1. Put the code in a Git repository.
-2. In Vercel, import that repository. The settings are detected.
-3. Every push to the main branch then publishes a new version.
+To check a published site, set `E2E_URL` to its address and run `npx playwright test journeys`.
+
+To publish a copy of your own, import the repository in Vercel. The settings are detected.
 
 Other static hosts work too. They must send unknown addresses to `index.html`, and should send the same headers.
 
