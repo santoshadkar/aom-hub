@@ -150,8 +150,9 @@ export function SearchPage() {
           </select>
         </div>
       </form>
-      {/* The form works at once. The index is large, so it arrives a little later on a slow connection. */}
-      <Suspense fallback={<p role="status" data-loading className="mt-4 text-muted">Loading the content to search</p>}>
+      {/* The form works at once. The index is large, so it arrives a little later on a slow connection.
+          The tall placeholder keeps the footer from jumping. */}
+      <Suspense fallback={<p role="status" data-loading className="mt-4 min-h-dvh text-muted">Loading the content to search</p>}>
         <Results index={index} query={wanted} org={org} limit={limit} onMore={() => setLimit(limit + PAGE)} />
       </Suspense>
     </>
