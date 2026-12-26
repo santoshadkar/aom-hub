@@ -1,5 +1,8 @@
 import { getArticle, isComponentWritten } from './content'
 
+/** Pages that every organisation tab has. */
+const COMMON_SECTIONS = ['canvas', 'roles', 'cadence', 'metrics']
+
 /** Where an organisation tab leads: the same topic when that tab has it, otherwise its overview. */
 export function sameTopicPath(targetOrg: string, pathname: string): string {
   const [, , section, item] = pathname.split('/')
@@ -8,6 +11,6 @@ export function sameTopicPath(targetOrg: string, pathname: string): string {
       ? `/${targetOrg}/components/${item}`
       : `/${targetOrg}/components`
   }
-  if (section === 'canvas' || section === 'roles') return `/${targetOrg}/${section}`
+  if (section && COMMON_SECTIONS.includes(section)) return `/${targetOrg}/${section}`
   return `/${targetOrg}/${section && getArticle(targetOrg, section) ? section : 'overview'}`
 }

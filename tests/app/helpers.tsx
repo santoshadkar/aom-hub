@@ -13,7 +13,7 @@ export async function open(path: string) {
 }
 
 const orgPages = (id: string) => [
-  `/${id}/overview`, `/${id}/canvas`, `/${id}/components`, `/${id}/roles`,
+  `/${id}/overview`, `/${id}/canvas`, `/${id}/components`, `/${id}/roles`, `/${id}/cadence`, `/${id}/metrics`,
   ...COMPONENTS.filter((c) => isComponentWritten(id, c.id)).map((c) => `/${id}/components/${c.id}`),
 ]
 const sharedPages = ['/', '/sources']

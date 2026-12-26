@@ -10,7 +10,7 @@ export const sources: Source[] = [
     versionOrDate: 'November 2020',
     lastVerified: '2026-12-26',
     licence: 'Creative Commons Attribution Share-Alike',
-    usedFor: 'Team size and cross-functional teams, and that the Product Owner is one person accountable for the value of the product.',
+    usedFor: 'Team size, the Product Owner as one accountable person, Sprint events and length, and the Definition of Done.',
   },
   {
     id: 'team-topologies-key-concepts',
@@ -50,7 +50,7 @@ export const sources: Source[] = [
     versionOrDate: 'May 2025 (v2025.5)',
     lastVerified: '2026-12-26',
     licence: 'Creative Commons. The page names both Attribution ShareAlike 4.0 and Attribution 4.0.',
-    usedFor: 'The meaning of work in progress (WIP), and controlling it so that new work is pulled when there is capacity.',
+    usedFor: 'Controlling work in progress (WIP) so that work is pulled when there is capacity, and the four flow measures.',
   },
   {
     id: 'safe-wsjf',
@@ -61,5 +61,15 @@ export const sources: Source[] = [
     lastVerified: '2026-12-26',
     licence: 'Copyrighted. Only the public introduction was read, because the full article needs a login.',
     usedFor: 'The definition of WSJF as relative cost of delay divided by relative job duration.',
+  },
+  {
+    id: 'dora-metrics',
+    title: 'DORA\'s software delivery performance metrics',
+    publisher: 'DORA, a program run by Google Cloud',
+    url: 'https://dora.dev/guides/dora-metrics/',
+    versionOrDate: 'Page updated 5 January 2026',
+    lastVerified: '2026-12-26',
+    licence: 'Creative Commons Attribution 4.0, unless the site says otherwise',
+    usedFor: 'The names and definitions of the five delivery metrics, and the advice not to compare unlike applications.',
   },
 ]

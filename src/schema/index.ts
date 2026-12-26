@@ -201,6 +201,61 @@ export const raciSchema = z.strictObject({
   sourceIds: z.array(slug),
 })
 
+export const cadenceLevelSchema = z.enum(['team', 'group', 'leadership'])
+
+export const cadenceSchema = z.strictObject({
+  orgId: orgIdSchema,
+  title: text,
+  execSummary: z.array(prose).min(1).max(3),
+  events: z
+    .array(
+      z.strictObject({
+        id: slug,
+        name: text.max(44),
+        level: cadenceLevelSchema,
+        rhythm: text,
+        length: text,
+        who: text,
+        purpose: prose,
+        output: prose,
+        /** Weeks of a 13-week quarter in which the event happens. */
+        weeks: z.array(z.number().int().min(1).max(13)).min(1),
+        /** Working days of a two-week cycle. Leave out for events that do not happen every cycle. */
+        cycleDays: z.array(z.number().int().min(1).max(10)).min(1).optional(),
+      }),
+    )
+    .min(8),
+  notes: z.array(prose).min(2),
+  sourceIds: z.array(slug),
+})
+
+export const metricCategorySchema = z.enum(['outcome', 'flow', 'quality', 'delivery', 'team-health'])
+
+export const metricSchema = z.strictObject({
+  id: slug,
+  name: text,
+  category: metricCategorySchema,
+  definition: prose,
+  howToMeasure: prose,
+  /** How the number could mislead or be gamed, and what to read beside it. */
+  watchOut: prose,
+})
+
+/** Metrics with the same definition everywhere. Each organisation says how it uses them. */
+export const sharedMetricSchema = metricSchema.extend({ sourceId: slug })
+
+export const orgMetricsSchema = z.strictObject({
+  orgId: orgIdSchema,
+  title: text,
+  execSummary: z.array(prose).min(1).max(3),
+  /** The few to begin with, by metric id. */
+  startWith: z.array(z.strictObject({ metricId: slug, why: prose })).min(3).max(6),
+  metrics: z.array(metricSchema).min(6),
+  sharedNotes: z.array(z.strictObject({ metricId: slug, note: prose })),
+  rules: z.array(prose).min(3),
+  sourceIds: z.array(slug),
+})
+
 export const homeSchema = z.strictObject({
   title: text,
   lead: prose,
@@ -223,6 +278,12 @@ export type ValueStream = z.infer<typeof valueStreamSchema>
 export type CanvasGroup = z.infer<typeof canvasGroupSchema>
 export type Canvas = z.infer<typeof canvasSchema>
 export type Raci = z.infer<typeof raciSchema>
+export type CadenceLevel = z.infer<typeof cadenceLevelSchema>
+export type Cadence = z.infer<typeof cadenceSchema>
+export type MetricCategory = z.infer<typeof metricCategorySchema>
+export type Metric = z.infer<typeof metricSchema>
+export type SharedMetric = z.infer<typeof sharedMetricSchema>
+export type OrgMetrics = z.infer<typeof orgMetricsSchema>
 export type Template = z.infer<typeof templateSchema>
 export type Block = z.infer<typeof blockSchema>
 export type Article = z.infer<typeof articleSchema>

@@ -2,9 +2,10 @@
  * Finds content files automatically. Dropping a valid file into src/content is enough to publish it.
  * Component pages load on demand; everything the menus need is loaded up front.
  */
-import type { Article, Canvas, CanvasGroup, ComponentContent, ComponentDef, Home, Org, OrgId, Raci, Source, Template } from '@/schema'
+import type { Article, Cadence, Canvas, CanvasGroup, ComponentContent, ComponentDef, Home, Org, OrgId, OrgMetrics, Raci, SharedMetric, Source, Template } from '@/schema'
 import { canvasGroups } from '@/content/site/canvas'
 import { componentDefs } from '@/content/site/components'
+import { sharedMetrics } from '@/content/metrics/shared'
 import { home } from '@/content/site/home'
 import { sources } from '@/content/sources'
 
@@ -34,6 +35,14 @@ export const CANVASES: Canvas[] = values(
 )
 export const RACIS: Raci[] = values(import.meta.glob<Module<Raci>>('../content/raci/*.ts', { eager: true }))
 
+export const CADENCES: Cadence[] = values(import.meta.glob<Module<Cadence>>('../content/cadence/*.ts', { eager: true }))
+export const SHARED_METRICS: SharedMetric[] = sharedMetrics
+export const ORG_METRICS: OrgMetrics[] = values(
+  import.meta.glob<Module<OrgMetrics>>(['../content/metrics/*.ts', '!../content/metrics/shared.ts'], { eager: true }),
+)
+
+export const getCadence = (org: string | undefined) => CADENCES.find((c) => c.orgId === org)
+export const getOrgMetrics = (org: string | undefined) => ORG_METRICS.find((m) => m.orgId === org)
 export const getCanvas = (org: string | undefined) => CANVASES.find((c) => c.orgId === org)
 export const getRaci = (org: string | undefined) => RACIS.find((r) => r.orgId === org)
 export const getOrg = (id: string | undefined) => ORGS.find((o) => o.id === id)

@@ -14,6 +14,8 @@ export function OrgLayout() {
     { to: `/${org.id}/canvas`, label: 'Canvas' },
     { to: `/${org.id}/components`, label: 'The 15 components' },
     { to: `/${org.id}/roles`, label: 'Roles and RACI' },
+    { to: `/${org.id}/cadence`, label: 'Cadence' },
+    { to: `/${org.id}/metrics`, label: 'Metrics' },
   ]
   return (
     <div className="accent-scope" style={accentStyle(org)}>

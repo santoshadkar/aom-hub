@@ -30,6 +30,8 @@ Do not guess library APIs: check the installed package's types or the official d
   - `articles/<org>/<slug>.ts` a block-based page; adding a file adds it to that tab's menu
   - `canvas/<org>.ts` recommended position on all 15 components; grouping is in `site/canvas.ts`
   - `raci/<org>.ts` roles, activities (one accountable role each) and old-to-new role changes
+  - `cadence/<org>.ts` events with the weeks of a quarter and days of a two-week cycle they fall on
+  - `metrics/<org>.ts` metrics for one organisation; `metrics/shared.ts` the DORA and Kanban Guide definitions
   - `orgs/`, `templates/`, `sources/index.ts`
 - `src/schema/index.ts` Zod schemas, the content contract. App code imports only types from it.
 - `src/schema/checks.ts` editorial checks (banned text, similarity, contrast)
@@ -72,7 +74,7 @@ Stop for review after each. Run type check, tests and build, then commit. Do not
 
 - [x] 1 Shell, routing, theme, schema, Overview pages, Organisation and team design in all tabs
 - [x] 2a Components 1, 2, 4 to 7, canvas, RACI
-- [ ] 2b Components 8 to 11, cadence, metrics
+- [x] 2b Components 8 to 11, cadence, metrics
 - [ ] 2c Components 12 to 15, anti-patterns and risks
 - [ ] 3 Framework selector, Compare, search, glossary, Home comparison and hybrids
 - [ ] 4 Maturity assessment (separate level descriptions per organisation type), roadmap generator

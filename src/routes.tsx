@@ -1,13 +1,15 @@
 import { redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router'
 import { Layout } from './components/Layout'
 import { OrgLayout } from './components/OrgLayout'
-import { getArticle, getCanvas, getOrg, getRaci, loadComponent } from './lib/content'
+import { getArticle, getCadence, getCanvas, getOrg, getOrgMetrics, getRaci, loadComponent } from './lib/content'
 import { ArticlePage } from './pages/ArticlePage'
+import { CadencePage } from './pages/CadencePage'
 import { CanvasPage } from './pages/CanvasPage'
 import { ComponentListPage } from './pages/ComponentListPage'
 import { ComponentPage } from './pages/ComponentPage'
 import { ErrorPage } from './pages/ErrorPage'
 import { HomePage } from './pages/HomePage'
+import { MetricsPage } from './pages/MetricsPage'
 import { RolesPage } from './pages/RolesPage'
 import { SourcesPage } from './pages/SourcesPage'
 
@@ -47,6 +49,8 @@ export const routes: RouteObject[] = [
                   { index: true, loader: ({ params }) => redirect(`/${params.org}/overview`) },
                   { path: 'canvas', loader: ({ params }) => found(getCanvas(params.org)), element: <CanvasPage /> },
                   { path: 'roles', loader: ({ params }) => found(getRaci(params.org)), element: <RolesPage /> },
+                  { path: 'cadence', loader: ({ params }) => found(getCadence(params.org)), element: <CadencePage /> },
+                  { path: 'metrics', loader: ({ params }) => found(getOrgMetrics(params.org)), element: <MetricsPage /> },
                   { path: 'components', element: <ComponentListPage /> },
                   { path: 'components/:componentId', loader: componentLoader, element: <ComponentPage /> },
                   { path: ':slug', loader: articleLoader, element: <ArticlePage /> },

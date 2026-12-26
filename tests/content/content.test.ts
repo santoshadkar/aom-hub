@@ -2,11 +2,12 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import {
-  ARTICLES, CANVAS_GROUPS, CANVASES, COMPONENTS, HOME, loadAllComponents, ORGS, RACIS, SOURCES, TEMPLATES,
+  ARTICLES, CADENCES, CANVAS_GROUPS, CANVASES, COMPONENTS, HOME, loadAllComponents, ORG_METRICS, ORGS, RACIS,
+  SHARED_METRICS, SOURCES, TEMPLATES,
 } from '@/lib/content'
 import {
-  articleSchema, canvasGroupSchema, canvasSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,
-  raciSchema, sourceSchema, templateSchema,
+  articleSchema, cadenceSchema, canvasGroupSchema, canvasSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,
+  orgMetricsSchema, raciSchema, sharedMetricSchema, sourceSchema, templateSchema,
 } from '@/schema'
 import { contrast, findRuleBreaks, sharedSentences, similarity } from '@/schema/checks'
 
@@ -31,6 +32,9 @@ describe('every content file is valid', () => {
   it.each(CANVASES.map((c) => [c.orgId, c] as const))('canvas %s', (_, c) => check(canvasSchema, c))
   it.each(CANVAS_GROUPS.map((g) => [g.label, g] as const))('canvas group %s', (_, g) => check(canvasGroupSchema, g))
   it.each(RACIS.map((r) => [r.orgId, r] as const))('RACI %s', (_, r) => check(raciSchema, r))
+  it.each(CADENCES.map((c) => [c.orgId, c] as const))('cadence %s', (_, c) => check(cadenceSchema, c))
+  it.each(ORG_METRICS.map((m) => [m.orgId, m] as const))('metrics %s', (_, m) => check(orgMetricsSchema, m))
+  it.each(SHARED_METRICS.map((m) => [m.id, m] as const))('shared metric %s', (_, m) => check(sharedMetricSchema, m))
   it.each(ARTICLES.map((a) => [`${a.orgId}/${a.slug}`, a] as const))('article %s', (_, a) => {
     check(articleSchema, a)
     for (const s of a.sections)
@@ -58,7 +62,8 @@ describe('content fits together', () => {
       for (const id of content.templateIds) expect(has(TEMPLATES, id), `${path} template ${id}`).toBe(true)
       for (const id of content.sourceIds) expect(has(SOURCES, id), `${path} source ${id}`).toBe(true)
     }
-    for (const a of [...ARTICLES, ...RACIS]) for (const id of a.sourceIds) expect(has(SOURCES, id), a.title).toBe(true)
+    for (const m of SHARED_METRICS) expect(has(SOURCES, m.sourceId), m.id).toBe(true)
+    for (const a of [...ARTICLES, ...RACIS, ...CADENCES, ...ORG_METRICS]) for (const id of a.sourceIds) expect(has(SOURCES, id), a.title).toBe(true)
   })
 
   it('writes each component for all three organisations or none, and gives each an overview', () => {
@@ -93,8 +98,35 @@ describe('content fits together', () => {
     }
   })
 
+  it('has a sound cadence for every organisation', () => {
+    expect(CADENCES.map((c) => c.orgId).sort()).toEqual(ORGS.map((o) => o.id).sort())
+    for (const c of CADENCES) {
+      expectUnique(c.events.map((e) => e.id))
+      expect(new Set(c.events.map((e) => e.level)).size, c.orgId).toBe(3)
+      for (const e of c.events) {
+        expectUnique(e.weeks)
+        // An event that appears in the two-week view must happen at least every second week.
+        if (e.cycleDays) expect(e.weeks.length, `${c.orgId} ${e.id}`).toBeGreaterThanOrEqual(6)
+      }
+    }
+  })
+
+  it('has sound metrics for every organisation', () => {
+    expect(ORG_METRICS.map((m) => m.orgId).sort()).toEqual(ORGS.map((o) => o.id).sort())
+    const shared = SHARED_METRICS.map((m) => m.id)
+    for (const m of ORG_METRICS) {
+      const ids = [...m.metrics.map((x) => x.id), ...shared]
+      expectUnique(ids)
+      expect(m.sharedNotes.map((n) => n.metricId).sort(), m.orgId).toEqual([...shared].sort())
+      for (const s of m.startWith) expect(ids, m.orgId).toContain(s.metricId)
+      const categories = new Set([...m.metrics, ...SHARED_METRICS].map((x) => x.category))
+      expect(categories.size, `${m.orgId} covers every category`).toBe(5)
+    }
+    expect(SHARED_METRICS.filter((m) => m.sourceId === 'dora-metrics')).toHaveLength(5)
+  })
+
   it('uses every source and template it publishes', () => {
-    const sources = new Set([...components.map((c) => c.content), ...ARTICLES, ...RACIS].flatMap((x) => x.sourceIds))
+    const sources = new Set([...components.map((c) => c.content), ...ARTICLES, ...RACIS, ...CADENCES, ...ORG_METRICS].flatMap((x) => x.sourceIds))
     const templates = new Set(components.flatMap((c) => c.content.templateIds))
     expect(SOURCES.filter((s) => !sources.has(s.id)).map((s) => s.id)).toEqual([])
     expect(TEMPLATES.filter((t) => !templates.has(t.id)).map((t) => t.id)).toEqual([])
@@ -121,6 +153,8 @@ describe('tabs are genuinely different', () => {
       .map(([a, b]) => [`${a.slug}: ${a.orgId} and ${b.orgId}`, a, b] as const),
     ...pairs(CANVASES).map(([a, b]) => [`canvas: ${a.orgId} and ${b.orgId}`, a.cells, b.cells] as const),
     ...pairs(RACIS).map(([a, b]) => [`RACI: ${a.orgId} and ${b.orgId}`, a, b] as const),
+    ...pairs(CADENCES).map(([a, b]) => [`cadence: ${a.orgId} and ${b.orgId}`, a, b] as const),
+    ...pairs(ORG_METRICS).map(([a, b]) => [`metrics: ${a.orgId} and ${b.orgId}`, a, b] as const),
   ]
   it.each(cases)('%s', (_, a, b) => {
     expect(sharedSentences(a, b)).toEqual([])
