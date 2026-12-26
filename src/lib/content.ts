@@ -1,0 +1,51 @@
+/**
+ * Finds content files automatically. Dropping a valid file into src/content is enough to publish it.
+ * Component pages load on demand; everything the menus need is loaded up front.
+ */
+import type { Article, ComponentContent, ComponentDef, Home, Org, OrgId, Source, Template } from '@/schema'
+import { componentDefs } from '@/content/site/components'
+import { home } from '@/content/site/home'
+import { sources } from '@/content/sources'
+
+type Module<T> = { default: T }
+
+const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order
+const values = <T>(modules: Record<string, Module<T>>) => Object.values(modules).map((m) => m.default)
+
+const componentLoaders = import.meta.glob<Module<ComponentContent>>('../content/components/*/*.ts')
+
+export const HOME: Home = home
+export const SOURCES: Source[] = sources
+export const ORGS: Org[] = values(
+  import.meta.glob<Module<Org>>('../content/orgs/*.ts', { eager: true }),
+).sort(byOrder)
+export const COMPONENTS: ComponentDef[] = [...componentDefs].sort(byOrder)
+export const TEMPLATES: Template[] = values(
+  import.meta.glob<Module<Template>>('../content/templates/*.ts', { eager: true }),
+)
+export const ARTICLES: Article[] = values(
+  import.meta.glob<Module<Article>>('../content/articles/*/*.ts', { eager: true }),
+).sort(byOrder)
+
+export const getOrg = (id: string | undefined) => ORGS.find((o) => o.id === id)
+export const getComponentDef = (id: string | undefined) => COMPONENTS.find((c) => c.id === id)
+export const getSource = (id: string) => SOURCES.find((s) => s.id === id)
+export const getTemplate = (id: string) => TEMPLATES.find((t) => t.id === id)
+export const articlesFor = (org: OrgId) => ARTICLES.filter((a) => a.orgId === org)
+export const getArticle = (org: string | undefined, slug: string | undefined) =>
+  ARTICLES.find((a) => a.orgId === org && a.slug === slug)
+
+const componentPath = (org: string, id: string) => `../content/components/${org}/${id}.ts`
+
+export const isComponentWritten = (org: string, id: string) => componentPath(org, id) in componentLoaders
+
+export async function loadComponent(org: string, id: string): Promise<ComponentContent | undefined> {
+  return (await componentLoaders[componentPath(org, id)]?.())?.default
+}
+
+/** Every component file with its path, for validation. */
+export async function loadAllComponents(): Promise<{ path: string; content: ComponentContent }[]> {
+  return Promise.all(
+    Object.entries(componentLoaders).map(async ([path, load]) => ({ path, content: (await load()).default })),
+  )
+}

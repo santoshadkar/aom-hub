@@ -1,0 +1,74 @@
+# AOM Hub
+
+Static portal for designing an Agile Operating Model (AOM) for three organisation types: Service-based, GCC and
+Product-based. Audience: agile coaches, transformation leads, senior leaders, POs, SMs, delivery managers.
+A senior leader should understand a page in two minutes; a coach can drill into full detail.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server on http://localhost:3023 |
+| `npm run typecheck` | TypeScript check |
+| `npm run validate` | Content checks only (`tests/content`) |
+| `npm test` | All tests: content, plus every page rendered with axe and link checks |
+| `npm run build` | Type check, content checks, then build to `dist/`. Bad content fails the build |
+| `npm run preview` | Serve `dist/` on port 3023 |
+
+## Stack
+
+React 19, React Router 8 (data router, imported from `react-router`; the DOM `RouterProvider` comes from
+`react-router/dom`), Vite 8, TypeScript 7, Tailwind CSS 4 (configured in `src/index.css`), lucide-react.
+Dev only: Zod 4, Vitest, Testing Library, axe-core. No backend, no login, no runtime network calls, no CDNs.
+Do not guess library APIs: check the installed package's types or the official docs.
+
+## Structure
+
+- `src/content/` all content, as typed `.ts` files. Found automatically by `src/lib/content.ts`.
+  - `site/components.ts` the 15 component definitions; `site/home.ts` Home text
+  - `components/<org>/<component-id>.ts` one component for one organisation (loaded on demand)
+  - `articles/<org>/<slug>.ts` a block-based page; adding a file adds it to that tab's menu
+  - `orgs/`, `templates/`, `sources/index.ts`
+- `src/schema/index.ts` Zod schemas, the content contract. App code imports only types from it.
+- `src/schema/checks.ts` editorial checks (banned text, similarity, contrast)
+- `src/lib/` content loading, storage, theme, paths. `src/lib/storage.ts` is the only user of localStorage.
+- `src/components/`, `src/pages/`, `src/routes.tsx` presentation only
+
+## Conventions
+
+- No guidance prose in `.tsx`. Interface labels are fine; anything a coach might edit belongs in `src/content`.
+- Adding a component or article must need no UI change. Unwritten components show "(not yet written)" by themselves.
+- Schemas for a feature are added in the phase that builds it.
+- Accent colours come from `src/content/orgs`. Use the `accent`, `tint`, `ink`, `muted`, `line` colour tokens.
+- Diagrams are hand-built SVG with a visible text description. Links join neighbouring rows only.
+- Meet WCAG 2.1 AA. Check new pages in a real browser at 375px and 1280px, in both themes: jsdom cannot see
+  overflow or colour contrast.
+
+## Content rules (strict)
+
+1. No invented statistics, benchmarks, case studies, quotes, book titles or URLs. No source means no figure.
+2. Recommendations are labelled as recommendations. Examples are labelled illustrative. No real company or client data.
+3. Open the official source before writing about it, then record version or date and `lastVerified` in `sources`.
+   - Scrum Guide: November 2020. Kanban Guide: May 2025 (the Open Guide to Kanban is a separate document).
+   - SAFe: Core SAFe and AI-Native SAFe sit side by side. Never call the current framework "SAFe 6.0".
+   - DORA: change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate.
+   - Team Topologies: second edition, 2025.
+4. Original summaries in plain English. Do not copy framework text or diagrams. Respect trademarks and licences.
+5. Metrics improve the system. Never rank individuals or compare teams by velocity.
+6. Each tab is written for its own context. Never copy a tab and rename it: tests fail above 0.1 similarity.
+7. GCC content is location-neutral, with `regionalNote` where a region matters. All content is sector-neutral, with
+   `regulatedNote` where regulation changes the advice.
+8. No long dashes. Short, concrete sentences.
+
+## Build phases
+
+Stop for review after each. Run type check, tests and build, then commit. Do not push or deploy unless asked.
+
+- [x] 1 Shell, routing, theme, schema, Overview pages, Organisation and team design in all tabs
+- [ ] 2a Components 1, 2, 4 to 7, canvas, RACI
+- [ ] 2b Components 8 to 11, cadence, metrics
+- [ ] 2c Components 12 to 15, anti-patterns and risks
+- [ ] 3 Framework selector, Compare, search, glossary, Home comparison and hybrids
+- [ ] 4 Maturity assessment (separate level descriptions per organisation type), roadmap generator
+- [ ] 5 AOM Builder, Markdown and PDF export (print stylesheet), 16 templates
+- [ ] 6 Accessibility audit, end-to-end tests, performance, README, deployment

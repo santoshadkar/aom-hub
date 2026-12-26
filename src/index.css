@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-tint: color-mix(in srgb, var(--accent) 9%, var(--page));
+}
+
+/* Contrast of every pair below is checked in tests/content/content.test.ts. */
+:root {
+  --page: #ffffff;
+  --surface: #f5f6f8;
+  --ink: #1c2430;
+  --muted: #525c6b;
+  --line: #dde1e7;
+  --control: #7b8594;
+  --accent-light: #344256;
+  --accent-dark: #b9c5d6;
+  color-scheme: light;
+}
+.dark {
+  --page: #12171f;
+  --surface: #1a212b;
+  --ink: #e8ebf0;
+  --muted: #a7b0bd;
+  --line: #2e3744;
+  --control: #7e8998;
+  color-scheme: dark;
+}
+/* Set on each organisation's area; the two source colours come from its content file. */
+.accent-scope {
+  --accent: var(--accent-light);
+}
+.dark .accent-scope {
+  --accent: var(--accent-dark);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+  h1:focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent, var(--ink));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .link {
+    @apply text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  footer,
+  button {
+    display: none !important;
+  }
+}
