@@ -35,12 +35,16 @@ Do not guess library APIs: check the installed package's types or the official d
   - `cadence/<org>.ts` events with the weeks of a quarter and days of a two-week cycle they fall on
   - `metrics/<org>.ts` metrics for one organisation; `metrics/shared.ts` the DORA and Kanban Guide definitions
   - `risks/<org>.ts` anti-patterns that cross components, and risks with early signs and owners
+  - `maturity/<org>.ts` five level descriptions, two actions per component and the order that settles ties
+  - `roadmap/<org>.ts` the five phases; `site/focus-activities.ts` what a focus component adds to each phase
   - `orgs/`, `templates/`, `sources/index.ts`
 - `src/schema/index.ts` Zod schemas, the content contract. App code imports only types from it.
 - `src/schema/checks.ts` editorial checks (banned text, similarity, contrast)
 - `src/lib/selector.ts` ranks frameworks by the scores in the content file. No advice lives in the code.
+- `src/lib/assessment.ts`, `roadmap.ts` gaps and dates, as pure functions. `useSaved.ts` keeps entries in the browser, with undo.
+- `src/lib/saveFile.ts` JSON export and import. Everything in an imported file is checked before use.
 - `src/lib/search.ts` the search index, built on first use. A new content type must be added to `buildIndex`.
-- `src/lib/` content loading, storage, theme, paths. `src/lib/storage.ts` is the only user of localStorage.
+- `src/lib/` content loading, storage, theme, paths. `src/lib/storage.ts` is the only user of localStorage; `scroll.ts` handles jumps to sections.
 - `src/components/`, `src/pages/`, `src/routes.tsx` presentation only
 
 ## Conventions
@@ -53,6 +57,9 @@ Do not guess library APIs: check the installed package's types or the official d
 - Keep each canvas position in step with the recommended default of its component.
 - A scrolling box that holds `sr-only` text needs `relative`, or the page overflows on phones.
 - Page tests are split by organisation (`tests/app/pages.*.test.tsx`) so that they run in parallel.
+- Links inside a page use `<Link to="#id">`, never `<a href="#id">`: plain hash links return to an old scroll position.
+- A page that keeps entries per organisation needs `key={org.id}`, or one tab shows the entries of another.
+- Durations are planning assumptions and are labelled as such. The assessment is not a benchmark.
 - Meet WCAG 2.1 AA. Check new pages in a real browser at 375px and 1280px, in both themes: jsdom cannot see
   overflow or colour contrast.
 
@@ -88,6 +95,6 @@ Stop for review after each. Run type check, tests and build, then commit. Do not
 - [x] 2b Components 8 to 11, cadence, metrics
 - [x] 2c Components 12 to 15, anti-patterns and risks
 - [x] 3 Framework selector, Compare, search, glossary, Home comparison and hybrids
-- [ ] 4 Maturity assessment (separate level descriptions per organisation type), roadmap generator
+- [x] 4 Maturity assessment (separate level descriptions per organisation type), roadmap generator
 - [ ] 5 AOM Builder, Markdown and PDF export (print stylesheet), 16 templates
 - [ ] 6 Accessibility audit, end-to-end tests, performance, README, deployment

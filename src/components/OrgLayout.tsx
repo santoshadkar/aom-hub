@@ -1,4 +1,5 @@
-import { NavLink, Outlet, useRouteLoaderData } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { NavLink, Outlet, useLocation, useRouteLoaderData } from 'react-router'
 import { articlesFor } from '@/lib/content'
 import type { Org } from '@/schema'
 import { accentStyle } from './Layout'
@@ -9,6 +10,14 @@ export function useOrg(): Org {
 
 export function OrgLayout() {
   const org = useOrg()
+  const { pathname } = useLocation()
+  const menu = useRef<HTMLElement>(null)
+  // On small screens the menu scrolls sideways, so bring the current page into view.
+  useEffect(() => {
+    const box = menu.current
+    const current = box?.querySelector<HTMLElement>('[aria-current=page]')
+    if (box && current) box.scrollLeft += current.getBoundingClientRect().left - box.getBoundingClientRect().left - 24
+  }, [pathname])
   const items = [
     ...articlesFor(org.id).map((a) => ({ to: `/${org.id}/${a.slug}`, label: a.navTitle })),
     { to: `/${org.id}/canvas`, label: 'Canvas' },
@@ -17,10 +26,12 @@ export function OrgLayout() {
     { to: `/${org.id}/cadence`, label: 'Cadence' },
     { to: `/${org.id}/metrics`, label: 'Metrics' },
     { to: `/${org.id}/risks`, label: 'Risks' },
+    { to: `/${org.id}/assessment`, label: 'Assessment' },
+    { to: `/${org.id}/roadmap`, label: 'Roadmap' },
   ]
   return (
     <div className="accent-scope" style={accentStyle(org)}>
-      <nav aria-label={`${org.name} sections`} className="-mt-4 mb-10 overflow-x-auto border-b border-line">
+      <nav ref={menu} aria-label={`${org.name} sections`} className="-mt-4 mb-10 overflow-x-auto border-b border-line">
         <ul className="flex gap-6">
           {items.map((item) => (
             <li key={item.to}>

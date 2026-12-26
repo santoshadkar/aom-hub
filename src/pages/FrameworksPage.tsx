@@ -258,9 +258,9 @@ export function FrameworksPage() {
         <ul className="mt-4 mb-10 flex flex-wrap gap-x-6 gap-y-2">
           {frameworks.map((f) => (
             <li key={f.id}>
-              <a className="link" href={`#${f.id}`}>
+              <Link className="link" to={`#${f.id}`}>
                 {f.name}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

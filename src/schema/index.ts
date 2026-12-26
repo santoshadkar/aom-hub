@@ -39,6 +39,8 @@ export const componentDefSchema = z.strictObject({
   id: slug,
   order: z.number().int().min(1),
   name: text,
+  /** One word, for charts. */
+  short: text.max(12),
   summary: prose,
 })
 
@@ -303,6 +305,57 @@ export const homeSchema = z.strictObject({
   hybridNote: prose,
 })
 
+/** Names of the five levels, shared by all types. The behaviour at each level differs by type. */
+export const maturityLevelsSchema = z.array(z.strictObject({ level: z.number().int(), name: text, meaning: prose })).length(5)
+
+export const maturitySchema = z.strictObject({
+  orgId: orgIdSchema,
+  title: text,
+  execSummary: z.array(prose).min(1).max(3),
+  items: z.array(
+    z.strictObject({
+      componentId: slug,
+      /** Behaviour at levels 1 to 5, in that order. */
+      levels: z.array(prose.max(190)).length(5),
+      /** Suggested action from level 1 or 2, and from level 3 or 4. */
+      early: prose,
+      later: prose,
+    }),
+  ),
+  /** All components, most important first. Decides which gap comes first when scores are equal. */
+  priority: z.array(slug),
+  priorityReason: prose,
+})
+
+export const phaseIdSchema = z.enum(['discover', 'design', 'pilot', 'scale', 'sustain'])
+
+export const roadmapSchema = z.strictObject({
+  orgId: orgIdSchema,
+  title: text,
+  execSummary: z.array(prose).min(1).max(3),
+  phases: z
+    .array(
+      z.strictObject({
+        id: phaseIdSchema,
+        name: text,
+        purpose: prose,
+        /** Planning assumption. The reader can change it. */
+        weeks: z.number().int().min(1).max(52),
+        entry: z.array(prose).min(2),
+        activities: z.array(prose).min(4),
+        roles: z.array(z.strictObject({ role: text, does: prose })).min(3),
+        deliverables: z.array(prose).min(3),
+        exit: z.array(prose).min(3),
+        risks: z.array(z.strictObject({ risk: prose, response: prose })).min(2),
+      }),
+    )
+    .length(5),
+  notes: z.array(prose).min(2),
+})
+
+/** What a chosen focus component adds to each phase. {component} and {action} are filled in. */
+export const focusActivitiesSchema = z.strictObject({ discover: prose, design: prose, pilot: prose, scale: prose, sustain: prose })
+
 /** The side-by-side view on Home and Compare. One cell per organisation in every row. */
 export const comparisonSchema = z.strictObject({
   heading: text,
@@ -385,6 +438,11 @@ export type Metric = z.infer<typeof metricSchema>
 export type SharedMetric = z.infer<typeof sharedMetricSchema>
 export type OrgMetrics = z.infer<typeof orgMetricsSchema>
 export type RiskPage = z.infer<typeof riskPageSchema>
+export type MaturityLevel = z.infer<typeof maturityLevelsSchema>[number]
+export type Maturity = z.infer<typeof maturitySchema>
+export type PhaseId = z.infer<typeof phaseIdSchema>
+export type Roadmap = z.infer<typeof roadmapSchema>
+export type FocusActivities = z.infer<typeof focusActivitiesSchema>
 export type Comparison = z.infer<typeof comparisonSchema>
 export type Hybrid = z.infer<typeof hybridSchema>
 export type GlossaryTerm = z.infer<typeof glossaryTermSchema>

@@ -2,7 +2,7 @@
  * Finds content files automatically. Dropping a valid file into src/content is enough to publish it.
  * Component pages load on demand; everything the menus need is loaded up front.
  */
-import type { Article, Cadence, Canvas, CanvasGroup, Comparison, ComponentContent, ComponentDef, Framework, GlossaryTerm, Home, Hybrid, Org, OrgId, OrgMetrics, Raci, RiskPage, SelectorQuestion, SharedMetric, Source, Template } from '@/schema'
+import type { Article, Cadence, Canvas, CanvasGroup, Comparison, ComponentContent, ComponentDef, FocusActivities, Framework, GlossaryTerm, Home, Hybrid, Maturity, MaturityLevel, Org, OrgId, OrgMetrics, Raci, RiskPage, Roadmap, SelectorQuestion, SharedMetric, Source, Template } from '@/schema'
 import { canvasGroups } from '@/content/site/canvas'
 import { comparison, hybrids } from '@/content/site/comparison'
 import { componentDefs } from '@/content/site/components'
@@ -77,6 +77,24 @@ export async function loadSelector(): Promise<{ frameworks: Framework[]; questio
   const [f, q] = await Promise.all([import('@/content/site/frameworks'), import('@/content/site/selector')])
   return { frameworks: f.frameworks, questions: q.selectorQuestions }
 }
+const maturityLoaders = import.meta.glob<Module<Maturity>>('../content/maturity/*.ts')
+const roadmapLoaders = import.meta.glob<Module<Roadmap>>('../content/roadmap/*.ts')
+
+export async function loadMaturity(org: string | undefined): Promise<{ maturity: Maturity; levels: MaturityLevel[] } | undefined> {
+  const load = maturityLoaders[`../content/maturity/${org}.ts`]
+  if (!load) return undefined
+  const [m, l] = await Promise.all([load(), import('@/content/site/maturity-levels')])
+  return { maturity: m.default, levels: l.maturityLevels }
+}
+export async function loadRoadmap(
+  org: string | undefined,
+): Promise<{ roadmap: Roadmap; focusActivities: FocusActivities; maturity: Maturity } | undefined> {
+  const load = roadmapLoaders[`../content/roadmap/${org}.ts`]
+  if (!load) return undefined
+  const [r, f, m] = await Promise.all([load(), import('@/content/site/focus-activities'), loadMaturity(org)])
+  return m && { roadmap: r.default, focusActivities: f.focusActivities, maturity: m.maturity }
+}
+
 export const loadGlossary = async (): Promise<GlossaryTerm[]> => (await import('@/content/site/glossary')).glossary
 
 /** Every component file with its path, for validation. */

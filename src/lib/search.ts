@@ -1,8 +1,8 @@
 /** Search over all content, in the browser. The index is built the first time someone opens Search. */
-import type { ComponentContent, Framework, GlossaryTerm, OrgId } from '@/schema'
+import type { ComponentContent, Framework, GlossaryTerm, Maturity, OrgId, Roadmap } from '@/schema'
 import {
   ARTICLES, CADENCES, CANVASES, COMPARISON, getComponentDef, getOrg, HYBRIDS, loadAllComponents, loadGlossary,
-  loadSelector, ORG_METRICS, ORGS, RACIS, RISK_PAGES, SHARED_METRICS, SOURCES, TEMPLATES,
+  loadRoadmap, loadSelector, ORG_METRICS, ORGS, RACIS, RISK_PAGES, SHARED_METRICS, SOURCES, TEMPLATES,
 } from './content'
 
 export type SearchDoc = {
@@ -41,7 +41,15 @@ const COMPONENT_SECTIONS: { id: string; label: string; pick: (c: ComponentConten
   { id: 'measures', label: 'Measures of success', pick: (c) => c.measures },
 ]
 
-export function buildIndex(components: ComponentContent[], frameworks: Framework[], glossary: GlossaryTerm[]): SearchDoc[] {
+type Input = {
+  components: ComponentContent[]
+  frameworks: Framework[]
+  glossary: GlossaryTerm[]
+  maturity: Maturity[]
+  roadmaps: Roadmap[]
+}
+
+export function buildIndex({ components, frameworks, glossary, maturity, roadmaps }: Input): SearchDoc[] {
   const docs: SearchDoc[] = []
   const short = (org: OrgId) => getOrg(org)?.shortName ?? org
   const add = (org: OrgId, page: string, place: string, title: string, value: unknown) => {
@@ -75,6 +83,14 @@ export function buildIndex(components: ComponentContent[], frameworks: Framework
     for (const x of r.antiPatterns) add(r.orgId, 'risks#patterns', 'Anti-patterns', x.name, [x.looksLike, x.whyItHappens, x.firstStep])
     for (const x of r.risks) add(r.orgId, 'risks#risks', 'Risks', x.name, [x.cause, x.effect, x.earlySign, x.response, x.owner])
   }
+  for (const m of maturity)
+    for (const i of m.items) {
+      const name = getComponentDef(i.componentId)?.name ?? i.componentId
+      add(m.orgId, `assessment#${i.componentId}`, 'Maturity assessment', `${name}: maturity levels`, [i.levels, i.early, i.later])
+    }
+  for (const r of roadmaps)
+    for (const p of r.phases)
+      add(r.orgId, `roadmap#${p.id}`, 'Roadmap', `${p.name} phase`, [p.purpose, p.activities, p.entry, p.exit, p.roles, p.deliverables, p.risks])
   for (const t of TEMPLATES)
     for (const o of ORGS) {
       const home = components.find((c) => c.orgId === o.id && c.templateIds.includes(t.id))
@@ -93,8 +109,22 @@ export function buildIndex(components: ComponentContent[], frameworks: Framework
 
 let index: Promise<SearchDoc[]> | undefined
 export function loadIndex(): Promise<SearchDoc[]> {
-  index ??= Promise.all([loadAllComponents(), loadSelector(), loadGlossary()])
-    .then(([components, { frameworks }, glossary]) => buildIndex(components.map((c) => c.content), frameworks, glossary))
+  index ??= Promise.all([
+    loadAllComponents(),
+    loadSelector(),
+    loadGlossary(),
+    Promise.all(ORGS.map((o) => loadRoadmap(o.id))),
+  ])
+    .then(([components, { frameworks }, glossary, plans]) => {
+      const loaded = plans.filter((p) => p !== undefined)
+      return buildIndex({
+        components: components.map((c) => c.content),
+        frameworks,
+        glossary,
+        maturity: loaded.map((p) => p.maturity),
+        roadmaps: loaded.map((p) => p.roadmap),
+      })
+    })
     .catch((error: unknown) => {
       // Let the next visit try again, for example after a lost connection.
       index = undefined

@@ -15,6 +15,7 @@ export async function open(path: string) {
 
 const orgPages = (id: string) => [
   `/${id}/overview`, `/${id}/canvas`, `/${id}/components`, `/${id}/roles`, `/${id}/cadence`, `/${id}/metrics`, `/${id}/risks`,
+  `/${id}/assessment`, `/${id}/roadmap`,
   ...COMPONENTS.filter((c) => isComponentWritten(id, c.id)).map((c) => `/${id}/components/${c.id}`),
 ]
 const sharedPages = [
@@ -39,11 +40,15 @@ export function testPages(group: 'shared' | 'service' | 'gcc' | 'product') {
         expect(allPages, `search result ${url}`).toContain(page)
         if (page === path && hash) expect(document.getElementById(hash), `search result ${url}`).not.toBeNull()
       }
-      // A hash link to another page is checked by its path.
       for (const a of container.querySelectorAll('a')) {
         const href = a.getAttribute('href') ?? ''
-        if (href.startsWith('#')) expect(document.getElementById(href.slice(1)), `${path} ${href}`).not.toBeNull()
-        else if (href.startsWith('/')) expect(allPages, `${path} links to ${href}`).toContain(href.split('#')[0])
+        // Plain hash links bypass the router and break scrolling. Only the skip link may be one.
+        if (href.startsWith('#')) expect(href, `${path} needs <Link to="${href}">`).toBe('#main')
+        else if (href.startsWith('/')) {
+          const [page, hash] = href.split('#')
+          expect(allPages, `${path} links to ${href}`).toContain(page)
+          if (page === path && hash) expect(document.getElementById(hash), `${path} ${href}`).not.toBeNull()
+        }
         else expect(href).toMatch(/^https:/)
       }
     })

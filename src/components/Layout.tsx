@@ -3,6 +3,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
 import { ORGS } from '@/lib/content'
 import { sameTopicPath } from '@/lib/paths'
+import { SCROLL_KEY } from '@/lib/scroll'
 import { THEMES, useTheme, type Theme } from '@/lib/theme'
 import type { Org } from '@/schema'
 
@@ -56,26 +57,43 @@ function SharedLinks({ className }: { className: string }) {
   ))
 }
 
-/** Moves focus to the new page's heading (or its main field), so keyboard and screen reader users start in the right place. */
-function useFocusHeadingOnNavigate() {
-  const { pathname } = useLocation()
-  const previous = useRef(pathname)
+/**
+ * Moves focus after navigation, so keyboard and screen reader users start in the right place:
+ * to the chosen section, or on a new page to its main field or heading.
+ */
+function useFocusOnNavigate() {
+  const { pathname, hash, key } = useLocation()
+  const previous = useRef({ pathname, key })
   useEffect(() => {
-    if (previous.current === pathname) return
-    previous.current = pathname
-    const target = document.querySelector<HTMLElement>('[data-autofocus]') ?? document.querySelector('h1')
-    target?.focus({ preventScroll: true })
-  }, [pathname])
+    const last = previous.current
+    if (last.key === key) return
+    previous.current = { pathname, key }
+    const section = hash ? document.getElementById(hash.slice(1)) : null
+    if (section) {
+      if (section.tabIndex < 0) section.tabIndex = -1
+      section.focus({ preventScroll: true })
+    } else if (last.pathname !== pathname) {
+      const target = document.querySelector<HTMLElement>('[data-autofocus]') ?? document.querySelector('h1')
+      target?.focus({ preventScroll: true })
+    }
+  }, [pathname, hash, key])
 }
 
 export function Layout() {
   const { pathname } = useLocation()
   const busy = useNavigation().state === 'loading'
-  useFocusHeadingOnNavigate()
+  useFocusOnNavigate()
 
   return (
     <div className="accent-scope flex min-h-dvh flex-col">
-      <a href="#main" className="sr-only z-50 bg-page p-3 focus:not-sr-only focus:absolute">
+      <a
+        href="#main"
+        // A plain hash link would share one remembered scroll position. See forgetScrollOnFreshVisit.
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+        className="sr-only z-50 bg-page p-3 focus:not-sr-only focus:absolute">
         Skip to content
       </a>
       <header className="sticky top-0 z-40 border-b border-line bg-page">
@@ -152,7 +170,7 @@ export function Layout() {
         </p>
       </footer>
       {/* Every fresh load has the key 'default', so use the address there or pages share one position. */}
-      <ScrollRestoration getKey={(l) => (l.key === 'default' ? l.pathname + l.hash : l.key)} />
+      <ScrollRestoration storageKey={SCROLL_KEY} getKey={(l) => (l.key === 'default' ? l.pathname + l.hash : l.key)} />
     </div>
   )
 }

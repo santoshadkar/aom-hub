@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { getSource } from '@/lib/content'
 
 export function PageTitle({ children, documentTitle }: { children: ReactNode; documentTitle: string }) {
@@ -42,9 +43,9 @@ export function WithContents({ items, children }: { items: TocItem[]; children: 
           <ul className="mt-3 space-y-2 border-l border-line">
             {items.map((i) => (
               <li key={i.id}>
-                <a href={`#${i.id}`} className="-ml-px block border-l border-transparent pl-4 text-sm text-muted hover:border-accent hover:text-ink">
+                <Link to={`#${i.id}`} className="-ml-px block border-l border-transparent pl-4 text-sm text-muted hover:border-accent hover:text-ink">
                   {i.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

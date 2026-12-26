@@ -2,12 +2,13 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import {
-  ARTICLES, CADENCES, CANVAS_GROUPS, CANVASES, COMPARISON, COMPONENTS, HOME, HYBRIDS, loadAllComponents, loadGlossary, loadSelector, ORG_METRICS, ORGS, RACIS, RISK_PAGES,
+  ARTICLES, CADENCES, CANVAS_GROUPS, CANVASES, COMPARISON, COMPONENTS, HOME, HYBRIDS, loadAllComponents, loadGlossary, loadMaturity,
+  loadRoadmap, loadSelector, ORG_METRICS, ORGS, RACIS, RISK_PAGES,
   SHARED_METRICS, SOURCES, TEMPLATES,
 } from '@/lib/content'
 import {
   articleSchema, cadenceSchema, canvasGroupSchema, canvasSchema, comparisonSchema, frameworkSchema, glossaryTermSchema, hybridSchema,
-  selectorQuestionSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,
+  focusActivitiesSchema, maturityLevelsSchema, maturitySchema, roadmapSchema, selectorQuestionSchema, componentContentSchema, componentDefSchema, homeSchema, orgSchema,
   orgMetricsSchema, raciSchema, riskPageSchema, sharedMetricSchema, sourceSchema, templateSchema,
 } from '@/schema'
 import { contrast, findRuleBreaks, sharedSentences, similarity } from '@/schema/checks'
@@ -18,6 +19,8 @@ const MAX_SIMILARITY = 0.1
 const components = await loadAllComponents()
 const { frameworks, questions } = await loadSelector()
 const glossary = await loadGlossary()
+const roadmaps = await Promise.all(ORGS.map(async (o) => (await loadRoadmap(o.id))!))
+const maturities = await Promise.all(ORGS.map(async (o) => (await loadMaturity(o.id))!))
 
 function check(schema: z.ZodType, value: unknown) {
   const result = schema.safeParse(value)
@@ -32,6 +35,14 @@ describe('every content file is valid', () => {
   it.each(HYBRIDS.map((h) => [h.id, h] as const))('hybrid %s', (_, h) => check(hybridSchema, h))
   it.each(frameworks.map((f) => [f.id, f] as const))('framework %s', (_, f) => check(frameworkSchema, f))
   it.each(questions.map((q) => [q.id, q] as const))('selector question %s', (_, q) => check(selectorQuestionSchema, q))
+  it.each(maturities.map((m) => [m.maturity.orgId, m] as const))('maturity %s', (_, m) => {
+    check(maturitySchema, m.maturity)
+    check(maturityLevelsSchema, m.levels)
+  })
+  it.each(roadmaps.map((r) => [r.roadmap.orgId, r] as const))('roadmap %s', (_, r) => {
+    check(roadmapSchema, r.roadmap)
+    check(focusActivitiesSchema, r.focusActivities)
+  })
   it('glossary', () => glossary.forEach((t) => check(glossaryTermSchema, t)))
   it.each(ORGS.map((o) => [o.id, o] as const))('organisation %s', (_, o) => check(orgSchema, o))
   it.each(COMPONENTS.map((c) => [c.id, c] as const))('definition %s', (_, c) => check(componentDefSchema, c))
@@ -157,6 +168,18 @@ describe('content fits together', () => {
     }
   })
 
+  it('assesses all 15 components for every organisation, with phases in order', () => {
+    const all = COMPONENTS.map((c) => c.id)
+    expect(maturities.map((m) => m.maturity.orgId)).toEqual(ORGS.map((o) => o.id))
+    for (const { maturity, levels } of maturities) {
+      expect(maturity.items.map((i) => i.componentId)).toEqual(all)
+      expect([...maturity.priority].sort()).toEqual([...all].sort())
+      expect(levels.map((l) => l.level)).toEqual([1, 2, 3, 4, 5])
+    }
+    for (const { roadmap } of roadmaps)
+      expect(roadmap.phases.map((p) => p.id)).toEqual(['discover', 'design', 'pilot', 'scale', 'sustain'])
+  })
+
   it('uses every source and template it publishes', () => {
     const sources = new Set([...components.map((c) => c.content), ...ARTICLES, ...RACIS, ...CADENCES, ...ORG_METRICS, ...frameworks].flatMap((x) => x.sourceIds))
     const templates = new Set(components.flatMap((c) => c.content.templateIds))
@@ -187,6 +210,8 @@ describe('tabs are genuinely different', () => {
     ...pairs(RACIS).map(([a, b]) => [`RACI: ${a.orgId} and ${b.orgId}`, a, b] as const),
     ...pairs(CADENCES).map(([a, b]) => [`cadence: ${a.orgId} and ${b.orgId}`, a, b] as const),
     ...pairs(RISK_PAGES).map(([a, b]) => [`risks: ${a.orgId} and ${b.orgId}`, a, b] as const),
+    ...pairs(maturities.map((m) => m.maturity)).map(([a, b]) => [`maturity: ${a.orgId} and ${b.orgId}`, a, b] as const),
+    ...pairs(roadmaps.map((r) => r.roadmap)).map(([a, b]) => [`roadmap: ${a.orgId} and ${b.orgId}`, a, b] as const),
     ...pairs(ORG_METRICS).map(([a, b]) => [`metrics: ${a.orgId} and ${b.orgId}`, a, b] as const),
   ]
   it.each(cases)('%s', (_, a, b) => {

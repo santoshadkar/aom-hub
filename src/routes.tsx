@@ -1,9 +1,10 @@
 import { redirect, type LoaderFunctionArgs, type RouteObject } from 'react-router'
 import { Layout } from './components/Layout'
 import { OrgLayout } from './components/OrgLayout'
-import { getArticle, getCadence, getCanvas, getOrg, getOrgMetrics, getRaci, getRiskPage, loadComponent, loadForAllOrgs, loadGlossary, loadSelector } from './lib/content'
+import { getArticle, getCadence, getCanvas, getOrg, getOrgMetrics, getRaci, getRiskPage, loadComponent, loadForAllOrgs, loadGlossary, loadMaturity, loadRoadmap, loadSelector } from './lib/content'
 import { loadIndex } from './lib/search'
 import { ArticlePage } from './pages/ArticlePage'
+import { AssessmentPage } from './pages/AssessmentPage'
 import { CadencePage } from './pages/CadencePage'
 import { CanvasPage } from './pages/CanvasPage'
 import { CompareComponentPage, ComparePage } from './pages/ComparePage'
@@ -15,6 +16,7 @@ import { GlossaryPage } from './pages/GlossaryPage'
 import { HomePage } from './pages/HomePage'
 import { MetricsPage } from './pages/MetricsPage'
 import { RisksPage } from './pages/RisksPage'
+import { RoadmapPage } from './pages/RoadmapPage'
 import { RolesPage } from './pages/RolesPage'
 import { SearchPage } from './pages/SearchPage'
 import { SourcesPage } from './pages/SourcesPage'
@@ -68,6 +70,8 @@ export const routes: RouteObject[] = [
                   { path: 'cadence', loader: ({ params }) => found(getCadence(params.org)), element: <CadencePage /> },
                   { path: 'metrics', loader: ({ params }) => found(getOrgMetrics(params.org)), element: <MetricsPage /> },
                   { path: 'risks', loader: ({ params }) => found(getRiskPage(params.org)), element: <RisksPage /> },
+                  { path: 'assessment', loader: async ({ params }) => found(await loadMaturity(params.org)), element: <AssessmentPage /> },
+                  { path: 'roadmap', loader: async ({ params }) => found(await loadRoadmap(params.org)), element: <RoadmapPage /> },
                   { path: 'components', element: <ComponentListPage /> },
                   { path: 'components/:componentId', loader: componentLoader, element: <ComponentPage /> },
                   { path: ':slug', loader: articleLoader, element: <ArticlePage /> },

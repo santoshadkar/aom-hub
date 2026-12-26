@@ -27,12 +27,20 @@ describe('navigation', () => {
     await waitFor(() => expect(document.activeElement?.tagName).toBe('H1'))
   })
 
+  it('moves focus to a section chosen from the page contents', async () => {
+    const { router } = await open('/gcc/risks')
+    const contents = screen.getByRole('navigation', { name: 'On this page' })
+    await userEvent.setup().click(within(contents).getByRole('link', { name: 'Risks to watch' }))
+    expect(router.state.location.hash).toBe('#risks')
+    await waitFor(() => expect(document.activeElement?.id).toBe('risks'))
+  })
+
   it('falls back when the other tab lacks the topic', () => {
     expect(sameTopicPath('gcc', '/service/components/not-real')).toBe('/gcc/components')
     expect(sameTopicPath('gcc', '/sources')).toBe('/gcc/overview')
     expect(sameTopicPath('gcc', '/')).toBe('/gcc/overview')
     expect(sameTopicPath('gcc', '/service/roles')).toBe('/gcc/roles')
-    for (const s of ['canvas', 'cadence', 'metrics', 'risks']) expect(sameTopicPath('gcc', `/service/${s}`)).toBe(`/gcc/${s}`)
+    for (const s of ['canvas', 'cadence', 'metrics', 'risks', 'assessment', 'roadmap']) expect(sameTopicPath('gcc', `/service/${s}`)).toBe(`/gcc/${s}`)
   })
 
   it.each(['/nowhere', '/service/nowhere', '/service/components/nowhere', '/a/b/c/d'])('shows not found for %s', async (path) => {
