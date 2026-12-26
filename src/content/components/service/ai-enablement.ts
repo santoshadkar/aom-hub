@@ -16,6 +16,7 @@ export default {
     { question: 'If work takes half the time, what do we charge?', whyItMatters: 'Pricing by the hour punishes the firm for improving. Clients will notice sooner or later.' },
     { question: 'Who checks a result, and are they able to notice a mistake?', whyItMatters: 'Fluent text hides errors. A reviewer without knowledge of the subject offers no protection.' },
     { question: 'How will juniors learn if AI does their usual tasks?', whyItMatters: 'Today\'s simple work trains the experts whom clients will need in five years.' },
+    { question: 'How will AI change the size of a pod, and what will we say to a client who asks for fewer people?', whyItMatters: 'If price depends on the number of people, each gain becomes a discount. Decide on your position before the question comes.' },
   ],
   options: [
     {
@@ -58,19 +59,33 @@ export default {
     { title: 'Test on real tasks', detail: 'Compare a few tasks with and without AI, including the time needed for checking and repair.' },
     { title: 'Protect learning', detail: 'Let juniors attempt a task first, compare it with the AI result and explain the differences.' },
   ],
-  referenceTable: {
-    title: 'AI by role',
-    caption: 'Where AI may help in a client engagement, once the client has agreed, and what stays with a person',
-    columns: ['Role', 'AI can help to', 'A person must'],
-    rows: [
-      ['Account lead', 'Prepare a meeting from approved notes', 'Judge the relationship and make every promise'],
-      ['Proxy Product Owner', 'Draft stories and examples from a conversation', 'Confirm the meaning with the client'],
-      ['Delivery lead', 'Notice patterns in delays and risks', 'Decide on staffing, terms and what to tell the client'],
-      ['Developer', 'Suggest code, tests and explanations of old systems', 'Understand, test and take responsibility for each change'],
-      ['Tester', 'Propose test cases and data without real names', 'Choose what matters and investigate surprises'],
-      ['Scrum Master', 'Summarise themes from a retrospective, with the pod\'s consent', 'Read the room and protect confidences'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'AI by role',
+      caption: 'Where AI may help in a client engagement, once the client has agreed, and what stays with a person',
+      columns: ['Role', 'AI can help to', 'A person must'],
+      rows: [
+        ['Account lead', 'Prepare a meeting from approved notes', 'Judge the relationship and make every promise'],
+        ['Proxy Product Owner', 'Draft stories and examples from a conversation', 'Confirm the meaning with the client'],
+        ['Delivery lead', 'Notice patterns in delays and risks', 'Decide on staffing, terms and what to tell the client'],
+        ['Developer', 'Suggest code, tests and explanations of old systems', 'Understand, test and take responsibility for each change'],
+        ['Tester', 'Propose test cases and data without real names', 'Choose what matters and investigate surprises'],
+        ['Scrum Master', 'Summarise themes from a retrospective, with the pod\'s consent', 'Read the room and protect confidences'],
+      ],
+    },
+    {
+      title: 'Effect on team size and skills',
+      caption: 'Our opinion on how pods may change. Test it on your own work before you change a team or a contract',
+      columns: ['Area', 'What may change', 'Take care'],
+      rows: [
+        ['Pod size', 'A smaller pod may cover the same scope, or the same pod may do more', 'Reduce only after several cycles of evidence, including review time'],
+        ['Mix of experience', 'More review and design, and less routine work', 'Keep places for juniors, or there will be no seniors later'],
+        ['Skills to build', 'Clear problem descriptions, testing, security and judging results', 'Plan learning time in the contract'],
+        ['Role borders', 'Analysts, developers and testers take over parts of each other\'s work', 'Keep one named person for each result'],
+        ['Offer to the client', 'From hours to capacity or outcomes', 'Agree on how gains are shared before you measure them'],
+      ],
+    },
+  ],
   inputs: [
     'Contract terms on data, IP and subcontracted services',
     'Present AI use reported by pods',
@@ -82,6 +97,7 @@ export default {
     'Standard contract clause on AI use',
     'Approved tool list with permitted data',
     'Review duty for each type of result',
+    'Position on pod size, skills and pricing when AI is used',
   ],
   owner: {
     accountable: 'Head of Delivery, with one named AI lead',

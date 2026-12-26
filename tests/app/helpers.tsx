@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import axe from 'axe-core'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { COMPONENTS, isComponentWritten, ORGS } from '@/lib/content'
+import { ARTICLES, COMPONENTS, isComponentWritten, ORGS } from '@/lib/content'
 import { loadIndex } from '@/lib/search'
 import { routes } from '@/routes'
 
@@ -14,7 +14,8 @@ export async function open(path: string) {
 }
 
 const orgPages = (id: string) => [
-  `/${id}/overview`, `/${id}/canvas`, `/${id}/components`, `/${id}/roles`, `/${id}/cadence`, `/${id}/metrics`, `/${id}/risks`,
+  ...ARTICLES.filter((a) => a.orgId === id).map((a) => `/${id}/${a.slug}`),
+  `/${id}/canvas`, `/${id}/components`, `/${id}/roles`, `/${id}/cadence`, `/${id}/metrics`, `/${id}/risks`,
   `/${id}/assessment`, `/${id}/roadmap`, `/${id}/templates`,
   `/${id}/builder`, `/${id}/builder?step=metrics`, `/${id}/builder?step=document`,
   ...COMPONENTS.filter((c) => isComponentWritten(id, c.id)).map((c) => `/${id}/components/${c.id}`),

@@ -57,19 +57,21 @@ export default {
     { title: 'Reduce real data', detail: 'Work with invented or masked data, and record every exception with an end date.' },
     { title: 'Rehearse a bad day', detail: 'Once a year for each major account, play through a data incident and the loss of a site, with the client present.' },
   ],
-  referenceTable: {
-    title: 'Controls and evidence',
-    caption: 'A recommended baseline for every pod, and where its proof comes from',
-    columns: ['Control', 'What the pod does', 'Evidence'],
-    rows: [
-      ['Client separation', 'Keeps files, chats and environments apart for each account', 'Access lists, reviewed every month'],
-      ['Segregation of duties', 'A colleague reviews and approves each change', 'Review record in the code tool'],
-      ['Data privacy', 'Uses masked data unless an exception is approved', 'Register of exceptions with end dates'],
-      ['Joining and leaving', 'Gives and removes access on the correct day', 'Dated checklist for each person'],
-      ['Service continuity', 'Keeps a tested backup and a second person for each key task', 'Result of the last restore and rehearsal'],
-      ['Incident notice', 'Informs the client within the time in the contract', 'Incident log with times'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'Controls and evidence',
+      caption: 'A recommended baseline for every pod, and where its proof comes from',
+      columns: ['Control', 'What the pod does', 'Evidence'],
+      rows: [
+        ['Client separation', 'Keeps files, chats and environments apart for each account', 'Access lists, reviewed every month'],
+        ['Segregation of duties', 'A colleague reviews and approves each change', 'Review record in the code tool'],
+        ['Data privacy', 'Uses masked data unless an exception is approved', 'Register of exceptions with end dates'],
+        ['Joining and leaving', 'Gives and removes access on the correct day', 'Dated checklist for each person'],
+        ['Service continuity', 'Keeps a tested backup and a second person for each key task', 'Result of the last restore and rehearsal'],
+        ['Incident notice', 'Informs the client within the time in the contract', 'Incident log with times'],
+      ],
+    },
+  ],
   inputs: [
     'Contract clauses on security, privacy and audit',
     'Client policies that apply to suppliers',

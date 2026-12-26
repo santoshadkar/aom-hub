@@ -34,7 +34,6 @@ const COMPONENT_SECTIONS: { id: string; label: string; pick: (c: ComponentConten
   { id: 'options', label: 'Design options', pick: (c) => c.options },
   { id: 'default', label: 'Recommended default', pick: (c) => [c.recommendedDefault, c.regulatedNote, c.regionalNote] },
   { id: 'steps', label: 'How to define it', pick: (c) => c.steps },
-  { id: 'reference', label: 'Reference table', pick: (c) => c.referenceTable },
   { id: 'inputs-outputs', label: 'Inputs and outputs', pick: (c) => [c.inputs, c.outputs] },
   { id: 'owner', label: 'Owner', pick: (c) => c.owner },
   { id: 'example', label: 'Illustrative example', pick: (c) => [c.example.title, c.example.context, c.example.body] },
@@ -60,10 +59,11 @@ export function buildIndex({ components, frameworks, glossary, maturity, roadmap
 
   for (const c of components) {
     const name = getComponentDef(c.componentId)?.name ?? c.componentId
-    for (const s of COMPONENT_SECTIONS) {
-      const title = s.id === 'reference' ? (c.referenceTable?.title ?? s.label) : s.label
-      add(c.orgId, `components/${c.componentId}#${s.id}`, name, `${name}: ${title}`, s.pick(c))
-    }
+    for (const s of COMPONENT_SECTIONS)
+      add(c.orgId, `components/${c.componentId}#${s.id}`, name, `${name}: ${s.label}`, s.pick(c))
+    c.referenceTables?.forEach((t, i) =>
+      add(c.orgId, `components/${c.componentId}#reference-${i + 1}`, name, `${name}: ${t.title}`, [t.caption, t.rows]),
+    )
   }
   for (const a of ARTICLES)
     for (const s of a.sections) add(a.orgId, `${a.slug}#${s.id}`, a.navTitle, s.heading, s.blocks)

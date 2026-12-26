@@ -16,6 +16,7 @@ export default {
     { question: 'Which promises do our terms, website and sales team make?', whyItMatters: 'Claims about security or availability become obligations as soon as a customer relies on them.' },
     { question: 'Who thinks about misuse of a new feature?', whyItMatters: 'Teams naturally imagine friendly users. Somebody has to imagine the others.' },
     { question: 'Can people with disabilities use the main journeys?', whyItMatters: 'Exclusion harms customers and is unlawful in many markets.' },
+    { question: 'How long could customers manage without us, and what would we lose for ever?', whyItMatters: 'The answers decide how much to invest in business continuity, and where to begin.' },
   ],
   options: [
     {
@@ -54,20 +55,35 @@ export default {
     { title: 'Define three levels', detail: 'For example: ordinary, careful and critical. Give two examples of each from your own product.' },
     { title: 'Ask early', detail: 'Add four questions to discovery: which data, who could be harmed, how could it be misused, and who might be excluded?' },
     { title: 'Automate the basics', detail: 'Check dependencies, secrets, access rules and accessibility on each change.' },
+    { title: 'Plan for the bad day', detail: 'For the main customer journeys, agree how long an outage and how much lost data you could accept. Test the recovery, and do not trust an untested backup.' },
     { title: 'Keep a customer trust pack', detail: 'Maintain answers to common security and privacy questions, reviewed each quarter.' },
     { title: 'Learn from incidents', detail: 'Write an open account of each serious incident, and change a check or design rule as a result.' },
   ],
-  referenceTable: {
-    title: 'Three levels of care',
-    caption: 'A recommended way to match safeguards with possible harm',
-    columns: ['Level', 'Typical change', 'What is needed'],
-    rows: [
-      ['Ordinary', 'Text, layout or a small improvement', 'Automated checks and a review by a colleague'],
-      ['Careful', 'New personal data, or sharing between customers', 'Privacy questions answered, and a launch to a few customers first'],
-      ['Critical', 'Payment, identity, health information or features for children', 'Expert help from the first sketch, a misuse session and a tested way back'],
-      ['Emergency repair', 'An urgent fix for a live problem', 'The same path at high speed, with a review on the following day'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'Three levels of care',
+      caption: 'A recommended way to match safeguards with possible harm',
+      columns: ['Level', 'Typical change', 'What is needed'],
+      rows: [
+        ['Ordinary', 'Text, layout or a small improvement', 'Automated checks and a review by a colleague'],
+        ['Careful', 'New personal data, or sharing between customers', 'Privacy questions answered, and a launch to a few customers first'],
+        ['Critical', 'Payment, identity, health information or features for children', 'Expert help from the first sketch, a misuse session and a tested way back'],
+        ['Emergency repair', 'An urgent fix for a live problem', 'The same path at high speed, with a review on the following day'],
+      ],
+    },
+    {
+      title: 'Keeping the product running',
+      caption: 'Recommended preparation for business continuity in a product company',
+      columns: ['What could happen', 'Prepare', 'Practise'],
+      rows: [
+        ['A release breaks a main journey', 'A switch or a quick way back for each change', 'Use it on an ordinary day'],
+        ['Data is lost or damaged', 'Backups kept apart from the live system', 'Restore one into a test system every quarter'],
+        ['A cloud region or supplier fails', 'A reduced service that covers the main journeys', 'Switch to it once a year'],
+        ['Key people are away', 'Two people for each critical task, and short instructions', 'Let the second person do it'],
+        ['A security incident', 'Contacts, customer messages and legal duties ready in advance', 'Play it through with support, legal and engineering'],
+      ],
+    },
+  ],
   inputs: [
     'Data map showing what is collected and why',
     'Questions from customers\' security teams',
@@ -79,6 +95,7 @@ export default {
     'Early questions included in discovery work',
     'Customer trust pack with an owner',
     'Register of accepted risks with review dates',
+    'Continuity plan for the main journeys, with the date of the last test',
   ],
   owner: {
     accountable: 'Chief Technology Officer',

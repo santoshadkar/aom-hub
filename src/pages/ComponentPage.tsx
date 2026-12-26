@@ -15,7 +15,7 @@ const SECTIONS = [
   { id: 'options', label: 'Design options' },
   { id: 'default', label: 'Recommended default' },
   { id: 'steps', label: 'How to define it' },
-  { id: 'reference', label: 'Reference table' },
+  { id: 'reference', label: 'Reference tables' },
   { id: 'inputs-outputs', label: 'Inputs and outputs' },
   { id: 'owner', label: 'Owner' },
   { id: 'templates', label: 'Templates' },
@@ -25,6 +25,8 @@ const SECTIONS = [
   { id: 'sources', label: 'Sources' },
 ] as const
 type SectionId = (typeof SECTIONS)[number]['id']
+/** Search links to the same ids: see src/lib/search.ts. */
+const tableId = (i: number) => `reference-${i + 1}`
 const title = (id: SectionId) => SECTIONS.find((s) => s.id === id)!.label
 
 export function ComponentPage() {
@@ -59,7 +61,7 @@ export function ComponentPage() {
       <WithContents
         items={SECTIONS.flatMap((s): TocItem[] => {
           if (s.id !== 'reference') return [{ ...s }]
-          return c.referenceTable ? [{ id: s.id, label: c.referenceTable.title }] : []
+          return (c.referenceTables ?? []).map((t, i) => ({ id: tableId(i), label: t.title }))
         })}
       >
         <Section id="purpose" title={title('purpose')}>
@@ -129,11 +131,11 @@ export function ComponentPage() {
           </ol>
         </Section>
 
-        {c.referenceTable && (
-          <Section id="reference" title={c.referenceTable.title}>
-            <DataTable {...c.referenceTable} />
+        {c.referenceTables?.map((t, i) => (
+          <Section key={t.title} id={tableId(i)} title={t.title}>
+            <DataTable {...t} />
           </Section>
-        )}
+        ))}
 
         <Section id="inputs-outputs" title={title('inputs-outputs')}>
           <div className="grid gap-8 md:grid-cols-2">

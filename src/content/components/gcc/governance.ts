@@ -16,6 +16,7 @@ export default {
     { question: 'Which controls could be proved automatically?', whyItMatters: 'Automatic evidence works in every time zone and satisfies auditors better than minutes.' },
     { question: 'How fairly are meeting times shared between the sites?', whyItMatters: 'A forum that always suits one site will slowly lose honest participation from the other.' },
     { question: 'How can either site raise a problem with the partnership itself?', whyItMatters: 'Concerns about the relationship seldom fit on an agenda about delivery, so they go underground.' },
+    { question: 'What may a squad escalate directly, and to whom, while the other site is asleep?', whyItMatters: 'Without a clear path, people wait until morning or send a message to everyone.' },
   ],
   options: [
     {
@@ -53,9 +54,24 @@ export default {
     { title: 'Draw both sets of forums', detail: 'Place local and global meetings side by side. Link those that discuss the same topic or approve the same item.' },
     { title: 'Follow one change through them', detail: 'Count how often it was presented and what altered each time. Bring this example to the design session.' },
     { title: 'Assign each topic a home', detail: 'Choose one forum, its host site, its chair and the limit above which a matter must go higher.' },
+    { title: 'Agree the escalation path', detail: 'Pair each role with a counterpart at the other site, set a response time in working hours and name a deputy for the hours when one site is closed.' },
     { title: 'Automate routine evidence', detail: 'With risk and audit colleagues, pick controls that the delivery tools can record, such as peer review and test results.' },
     { title: 'Write the partnership charter', detail: 'Cover shared goals, decision rights, response times, fair meeting hours and how to raise a concern.' },
     { title: 'Hold the first joint review', detail: 'Ask both sites the same five questions about the partnership, compare the answers and agree two improvements.' },
+  ],
+  referenceTables: [
+    {
+      title: 'Escalation path across sites',
+      caption: 'A recommended path. Adapt the times to your shared hours',
+      columns: ['What is stuck', 'First contact', 'If there is no answer in time'],
+      rows: [
+        ['A question about the product', 'Product Owner at the centre', 'Global value stream owner, by the next shared hour'],
+        ['A dependency on another squad', 'The other squad directly', 'Both tribe leads, at the weekly dependency call at the latest'],
+        ['Missing access or approval', 'The named owner of that control', 'Head of the GCC and the sponsor, with the age of the request'],
+        ['A serious incident in live service', 'The squad on call, which may act within its limits', 'Incident lead at the site that is awake'],
+        ['A concern about the partnership', 'The leader pair for the slice', 'Sponsoring executive, before the quarterly review'],
+      ],
+    },
   ],
   inputs: [
     'Terms of reference for local and global forums',
@@ -68,6 +84,7 @@ export default {
     'Signed HQ-GCC partnership charter',
     'List of controls that are now evidenced by tools',
     'Calendar of forums with shared or rotating hours',
+    'Escalation path with paired roles, deputies and response times',
   ],
   owner: {
     accountable: 'Global Chief Operating Officer or equivalent',

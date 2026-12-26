@@ -58,19 +58,21 @@ export default {
     { title: 'Include control in the transfer', detail: 'Make control knowledge a condition for transferring a slice, and train the squad with real cases.' },
     { title: 'Plan for the loss of a site', detail: 'Decide which services another location takes over, and practise a handover each year.' },
   ],
-  referenceTable: {
-    title: 'One control, one proof',
-    caption: 'Examples of controls that are often performed twice, and a single version of each',
-    columns: ['Requirement', 'Performed once by', 'Proof accepted at both sites'],
-    rows: [
-      ['Separate author and approver', 'Any qualified squad member at either site', 'Approval stored with the change'],
-      ['Access review', 'Tribe lead for the slice, whatever the location', 'Report from the group identity system'],
-      ['Cross-border data', 'Data protection officer, before the slice moves', 'Approved data map with its legal basis'],
-      ['Quality before release', 'The squad, through automated tests', 'Pipeline result for each release'],
-      ['Risk acceptance', 'The person named for that level of risk', 'Dated entry in the common register'],
-      ['Site continuity', 'Heads of both sites together', 'Report from the yearly exercise'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'One control, one proof',
+      caption: 'Examples of controls that are often performed twice, and a single version of each',
+      columns: ['Requirement', 'Performed once by', 'Proof accepted at both sites'],
+      rows: [
+        ['Separate author and approver', 'Any qualified squad member at either site', 'Approval stored with the change'],
+        ['Access review', 'Tribe lead for the slice, whatever the location', 'Report from the group identity system'],
+        ['Cross-border data', 'Data protection officer, before the slice moves', 'Approved data map with its legal basis'],
+        ['Quality before release', 'The squad, through automated tests', 'Pipeline result for each release'],
+        ['Risk acceptance', 'The person named for that level of risk', 'Dated entry in the common register'],
+        ['Site continuity', 'Heads of both sites together', 'Report from the yearly exercise'],
+      ],
+    },
+  ],
   inputs: [
     'Group control library and audit findings',
     'Duties under national law at the centre',

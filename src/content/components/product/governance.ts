@@ -16,6 +16,7 @@ export default {
     { question: 'Which checks could the delivery pipeline carry out on every change?', whyItMatters: 'A check that runs each time is stronger than a meeting that samples now and then.' },
     { question: 'How do teams learn about decisions made elsewhere?', whyItMatters: 'Open written decisions prevent many meetings and help new people understand the past.' },
     { question: 'Which rules were added after an incident and never questioned again?', whyItMatters: 'Old rules pile up quietly. Some protect against a system that no longer exists.' },
+    { question: 'When should a team call for help, and what will leaders do when it does?', whyItMatters: 'If a call for help brings blame or a take-over, teams will wait too long to make it.' },
   ],
   options: [
     {
@@ -52,10 +53,25 @@ export default {
   steps: [
     { title: 'Name the serious risks', detail: 'List the few events that would truly hurt customers or the company, such as lost data, wrong charges or a long outage.' },
     { title: 'Give each risk a guardrail', detail: 'Choose an automatic check, a limit or a way to undo the change quickly. Assign an owner to keep it working.' },
+    { title: 'Make escalation easy', detail: 'Tell teams what they may settle alone, who decides when two teams disagree, and how quickly they will get an answer.' },
     { title: 'Retire old rules', detail: 'Ask which risk each existing approval covers. Remove those already covered by a guardrail.' },
     { title: 'Design the bet review', detail: 'Use one page for each bet: the belief, the evidence, the money used and a proposal. Reserve most of the time for discussion.' },
     { title: 'Write decisions in the open', detail: 'Use a short format with context, options, choice and consequences. Store it where every team can search.' },
     { title: 'Learn from incidents', detail: 'After each serious event, hold a review without blame, improve one guardrail and check that the change worked.' },
+  ],
+  referenceTables: [
+    {
+      title: 'When to escalate',
+      caption: 'A recommended guide for product teams. Everything that is not listed stays in the team',
+      columns: ['Situation', 'Goes to', 'What the team brings'],
+      rows: [
+        ['Two teams want different things from the same part', 'The two team leads first, then one product leader', 'Both options, with the effect on customers'],
+        ['Evidence speaks against an active bet', 'The owner of the bet, without waiting for the review', 'What was learned, and a proposal to change or stop'],
+        ['A guardrail blocks an important release', 'The owner of the guardrail', 'The risk, a safer way and the date'],
+        ['Customers are harmed right now', 'The person on call, who may switch the feature off', 'Facts afterwards, in the incident review'],
+        ['A large customer demands an exception', 'Chief Product Officer', 'The general need behind the request'],
+      ],
+    },
   ],
   inputs: [
     'Incident history and known weak points in the product',
@@ -68,6 +84,7 @@ export default {
     'Quarterly bet review with a standard one-page format',
     'Searchable record of significant decisions',
     'List of retired approvals with the date and reason',
+    'Short escalation guide that every team knows',
   ],
   owner: {
     accountable: 'Chief Technology Officer for release guardrails, and Chief Product Officer for bet reviews',

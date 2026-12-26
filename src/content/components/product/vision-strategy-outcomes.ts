@@ -16,6 +16,7 @@ export default {
     { question: 'Which single measure best shows that customers receive value?', whyItMatters: 'Revenue arrives late. Teams need an earlier signal that they can affect.' },
     { question: 'How much of the objective comes from the team and how much from above?', whyItMatters: 'Objectives handed down in full detail are only a feature list with new wording.' },
     { question: 'When would we stop a bet that has strong internal supporters?', whyItMatters: 'Agreeing the conditions beforehand is far easier than arguing when careers are attached.' },
+    { question: 'Which principles help a team to choose when the strategy gives no answer?', whyItMatters: 'Teams meet many small choices that no strategy covers. Clear guiding principles keep these choices in line.' },
   ],
   options: [
     {
@@ -53,9 +54,24 @@ export default {
     { title: 'Restate the product vision', detail: 'Describe how the customer\'s life or work will differ in a few years. Leave out features and technology.' },
     { title: 'Study evidence about customers', detail: 'Combine usage data, interviews, support themes and reasons for leaving. Mark what is known and what is assumed.' },
     { title: 'Make the strategic choices', detail: 'Write down the target customers, the problems to solve first and at least three attractive things you will not do.' },
+    { title: 'Write guiding principles as trade-offs', detail: 'State what you prefer over what, for example a simple product over a complete one. Both sides must be attractive, or it guides nobody.' },
     { title: 'Define the bets', detail: 'For each bet, record the belief, the expected change in customer behaviour, the money at stake and the signal that would end it.' },
     { title: 'Invite objectives from teams', detail: 'Share the strategy, let each team draft an objective and key results, then discuss gaps and overlaps in one session.' },
     { title: 'Review the learning', detail: 'Each quarter, ask what the evidence says about the beliefs. Continue, change or stop each bet, and tell everyone why.' },
+  ],
+  referenceTables: [
+    {
+      title: 'Guiding principles as trade-offs',
+      caption: 'Examples for a product company. Replace them with choices that are true for you',
+      columns: ['We prefer', 'Over', 'So a team would'],
+      rows: [
+        ['A simple product', 'A complete one', 'Leave out an option that only a few customers request'],
+        ['Learning early', 'Being right the first time', 'Show a rough version to ten customers'],
+        ['Customer trust', 'Quick growth', 'Drop a design that makes leaving difficult'],
+        ['Lasting outcomes', 'Launch dates', 'Delay an announcement until the results are known'],
+        ['Improving what exists', 'Adding something new', 'Repair the first-use experience before building the next feature'],
+      ],
+    },
   ],
   inputs: [
     'Product analytics, retention patterns and customer interviews',
@@ -68,6 +84,7 @@ export default {
     'Bet sheet with beliefs, funding, signals and review dates',
     'Team OKRs that refer to a bet or to the health of the product',
     'Published log of bets continued, changed or stopped',
+    'Guiding principles written as trade-offs',
   ],
   owner: {
     accountable: 'Chief Product Officer',

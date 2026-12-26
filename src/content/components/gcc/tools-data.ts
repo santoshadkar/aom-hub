@@ -52,25 +52,40 @@ export default {
   steps: [
     { title: 'Collect the shadow lists', detail: 'Invite people to show their private trackers without fear. Note the need behind each one.' },
     { title: 'Agree one workflow', detail: 'Use the smallest set of states that works for squads, tribes and the portfolio. Define each in a sentence.' },
+    { title: 'Agree the work item hierarchy', detail: 'Use the same levels in the global tool at every site, from company goal to daily task. Decide who may create, change and close each level.' },
     { title: 'Compare access', detail: 'For each role, list the tools and data available at every site. Explain or remove each difference.' },
     { title: 'Appoint stewards', detail: 'Choose people from at least two sites, and publish how changes are requested and decided.' },
     { title: 'Name data owners', detail: 'For each important data set, record an owner, a definition, permitted uses and the countries in which it may be read.' },
     { title: 'Retire the lists', detail: 'Once the need is met, archive private trackers one at a time. Do not begin with a prohibition.' },
     { title: 'Make reports self-service', detail: 'Give leaders at headquarters direct views, and end requests for special reports.' },
   ],
-  referenceTable: {
-    title: 'Workflow standard',
-    caption: 'A recommended set of states with the same meaning at every site',
-    columns: ['State', 'It means', 'What must be visible'],
-    rows: [
-      ['Proposed', 'Somebody has asked, and no promise has been made', 'Requesting unit and expected value'],
-      ['Ready', 'Clear enough to start, with no open question to another site', 'Business contact for questions'],
-      ['In progress', 'A squad is working on it now', 'Start date and squad'],
-      ['Waiting for a decision', 'Stopped until a named person answers', 'Name, site and date of the question'],
-      ['Released', 'In use by customers or a business unit', 'Release date'],
-      ['Confirmed', 'The business unit has checked the result', 'What changed, in the words of the unit'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'Workflow standard',
+      caption: 'A recommended set of states with the same meaning at every site',
+      columns: ['State', 'It means', 'What must be visible'],
+      rows: [
+        ['Proposed', 'Somebody has asked, and no promise has been made', 'Requesting unit and expected value'],
+        ['Ready', 'Clear enough to start, with no open question to another site', 'Business contact for questions'],
+        ['In progress', 'A squad is working on it now', 'Start date and squad'],
+        ['Waiting for a decision', 'Stopped until a named person answers', 'Name, site and date of the question'],
+        ['Released', 'In use by customers or a business unit', 'Release date'],
+        ['Confirmed', 'The business unit has checked the result', 'What changed, in the words of the unit'],
+      ],
+    },
+    {
+      title: 'Work item hierarchy',
+      caption: 'Recommended levels for Jira or a similar tool, with the same meaning at every site',
+      columns: ['Level', 'What it holds', 'Who owns it, wherever they sit'],
+      rows: [
+        ['Company objective', 'A result that the parent company wants this year', 'Global value stream owner'],
+        ['Initiative', 'A significant piece of work that is ranked in the joint portfolio', 'Portfolio lead'],
+        ['Epic', 'A useful step for one business unit, finished within a quarter', 'Product Owner of the slice'],
+        ['Story or task', 'Work that one squad finishes within a cycle', 'Squad'],
+        ['Incident', 'A problem in live service, with the affected region', 'Squad on call'],
+      ],
+    },
+  ],
   inputs: [
     'Inventory of global, local and private tools',
     'Access rights by role and location',
@@ -82,6 +97,7 @@ export default {
     'Common workflow with definitions',
     'Access model by role, with documented exceptions',
     'Register of data owners and permitted locations',
+    'Work item hierarchy used at every site',
   ],
   owner: {
     accountable: 'Group Chief Information Officer or equivalent',

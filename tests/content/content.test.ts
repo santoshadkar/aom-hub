@@ -63,8 +63,7 @@ describe('every content file is valid', () => {
   })
   it.each(components.map((c) => [c.path, c] as const))('%s', (path, { content }) => {
     check(componentContentSchema, content)
-    const table = content.referenceTable
-    for (const r of table?.rows ?? []) expect(r).toHaveLength(table!.columns.length)
+    for (const t of content.referenceTables ?? []) for (const r of t.rows) expect(r, t.title).toHaveLength(t.columns.length)
     expect(path).toBe(`../content/components/${content.orgId}/${content.componentId}.ts`)
   })
 })

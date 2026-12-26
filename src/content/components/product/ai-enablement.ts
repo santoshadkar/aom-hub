@@ -16,6 +16,7 @@ export default {
     { question: 'How will we know that quality has dropped?', whyItMatters: 'Results can change with new models, data or customer behaviour, although no one touched the code.' },
     { question: 'What does each use cost when thousands of people use it?', whyItMatters: 'Unlike most software, each request can carry a noticeable cost that eats into the price.' },
     { question: 'If building becomes faster, where is the next bottleneck?', whyItMatters: 'Usually it is discovery, review or customer attention. More output may make it worse.' },
+    { question: 'Should faster building lead to smaller teams, more teams or better products?', whyItMatters: 'It is a strategic choice. If nobody makes it, the time gained will fill with more features.' },
   ],
   options: [
     {
@@ -58,19 +59,33 @@ export default {
     { title: 'Write the daily work policy', detail: 'State which tools and data are fine, which need care and which are forbidden. Let engineering, legal and product write it together.' },
     { title: 'Repeat the tests', detail: 'Run the same examples whenever the model, prompt or data changes, and add each new failure to the collection.' },
   ],
-  referenceTable: {
-    title: 'AI by role',
-    caption: 'Where AI may speed up product work, and where human judgement is essential',
-    columns: ['Role', 'Try AI for', 'Keep for yourself'],
-    rows: [
-      ['Product manager', 'Grouping feedback, or a first draft of a brief', 'Talking with customers, and deciding what not to build'],
-      ['Designer', 'Many rough variations in little time', 'Taste, accessibility and tests with real people'],
-      ['Engineer', 'Prototypes, routine code, and a first look at a change', 'Architecture, security and the final review'],
-      ['Data analyst', 'Draft queries and descriptions', 'Checking definitions, and saying when evidence is weak'],
-      ['Support agent', 'Suggested replies and similar cases', 'Empathy, exceptions and refunds'],
-      ['Executive', 'Summaries of long documents', 'Direct contact with customers and teams'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'AI by role',
+      caption: 'Where AI may speed up product work, and where human judgement is essential',
+      columns: ['Role', 'Try AI for', 'Keep for yourself'],
+      rows: [
+        ['Product manager', 'Grouping feedback, or a first draft of a brief', 'Talking with customers, and deciding what not to build'],
+        ['Designer', 'Many rough variations in little time', 'Taste, accessibility and tests with real people'],
+        ['Engineer', 'Prototypes, routine code, and a first look at a change', 'Architecture, security and the final review'],
+        ['Data analyst', 'Draft queries and descriptions', 'Checking definitions, and saying when evidence is weak'],
+        ['Support agent', 'Suggested replies and similar cases', 'Empathy, exceptions and refunds'],
+        ['Executive', 'Summaries of long documents', 'Direct contact with customers and teams'],
+      ],
+    },
+    {
+      title: 'Effect on team size and skills',
+      caption: 'Our opinion on how product teams may change. Watch your own results before you act',
+      columns: ['Question', 'What we would try', 'Warning sign'],
+      rows: [
+        ['Can teams be smaller?', 'Let one team work with fewer people for a quarter, by choice', 'On-call duty and holidays can no longer be covered'],
+        ['Do we need more teams?', 'Add one only if there is a customer problem worth owning', 'Coordination grows faster than results'],
+        ['Which skills matter more?', 'Customer research, judgement, system design and evaluation of results', 'Nobody can explain how a feature works'],
+        ['What happens to roles?', 'Let designers and product managers build prototypes', 'Prototypes reach customers without review'],
+        ['Whom do we hire?', 'People who learn quickly and ask good questions, at every level of experience', 'Only senior people are hired'],
+      ],
+    },
+  ],
   inputs: [
     'Customer problems ranked by value',
     'Real examples for testing, with consent for their use',
@@ -82,6 +97,7 @@ export default {
     'Shared access to models, with cost and safety limits',
     'Policy for daily work, reviewed every quarter',
     'Clear information for customers about AI use',
+    'Decision on how to use the time that AI frees',
   ],
   owner: {
     accountable: 'Chief Product Officer for AI in the product, and Chief Technology Officer for AI in daily work',

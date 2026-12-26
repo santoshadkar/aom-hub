@@ -16,6 +16,7 @@ export default {
     { question: 'What do our account leaders lose in this change?', whyItMatters: 'Control over staffing and reserves was part of their safety. Unspoken loss turns into quiet resistance.' },
     { question: 'How will the client\'s middle managers explain this to their own bosses?', whyItMatters: 'They carry a risk by working differently with you. Equip them, or they will ask for the old reports.' },
     { question: 'Which people do consultants copy?', whyItMatters: 'Informal examples on large accounts shape behaviour more than any message from the top.' },
+    { question: 'Do people in a pod feel safe to admit a mistake while the client is listening?', whyItMatters: 'This psychological safety is fragile in service work, since every error seems to have a price.' },
   ],
   options: [
     {
@@ -55,21 +56,47 @@ export default {
     { title: 'Practise difficult talks', detail: 'Let account leaders rehearse telling a client about a delay, with a colleague in the client\'s role.' },
     { title: 'Pick the first accounts', detail: 'Choose by willingness and visibility, not only by size. Agree with the client what both sides will try.' },
     { title: 'Map the people affected', detail: 'Include client managers, procurement and your own sales team. Note what each may gain or lose.' },
+    { title: 'Listen to resistance', detail: 'Treat an objection as information. Ask what the person would lose, repeat it in your own words and change the plan if they are right.' },
     { title: 'Provide support in the account', detail: 'Place a coach beside the pod and the account leader for the first quarter. Avoid training that ends in a classroom.' },
     { title: 'Tell what happened', detail: 'Publish short stories from the first accounts, including what failed. Let the client tell part of it.' },
   ],
-  referenceTable: {
-    title: 'Leadership behaviours',
-    caption: 'What leaders in a service firm can do differently from tomorrow',
-    columns: ['Moment', 'Old habit', 'New behaviour'],
-    rows: [
-      ['A pod reports a risk', 'Ask who is to blame and request a daily report', 'Thank them, ask what help they need and inform the client the same day'],
-      ['A larger client wants your expert', 'Move the person by Monday', 'Offer a whole pod later, or advice for a few hours'],
-      ['A client adds scope', 'Accept it, and expect the pod to absorb it', 'Show the options, and let the client exchange something of similar size'],
-      ['A review is quiet', 'Praise the slides', 'Ask a user to try the result and wait for the reaction'],
-      ['A quarter closes below plan', 'Stop training and raise billing', 'Look at rework and at contract fit first'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'Leadership behaviours',
+      caption: 'What leaders in a service firm can do differently from tomorrow',
+      columns: ['Moment', 'Old habit', 'New behaviour'],
+      rows: [
+        ['A pod reports a risk', 'Ask who is to blame and request a daily report', 'Thank them, ask what help they need and inform the client the same day'],
+        ['A larger client wants your expert', 'Move the person by Monday', 'Offer a whole pod later, or advice for a few hours'],
+        ['A client adds scope', 'Accept it, and expect the pod to absorb it', 'Show the options, and let the client exchange something of similar size'],
+        ['A review is quiet', 'Praise the slides', 'Ask a user to try the result and wait for the reaction'],
+        ['A quarter closes below plan', 'Stop training and raise billing', 'Look at rework and at contract fit first'],
+      ],
+    },
+    {
+      title: 'Handling resistance',
+      caption: 'Common concerns in a service firm, and a response that respects them',
+      columns: ['You hear', 'It may mean', 'A helpful response'],
+      rows: [
+        ['"Our client will never accept this"', 'I will be blamed if it goes wrong', 'Offer to join the first conversation, and share the risk openly'],
+        ['"We need our people to be billable"', 'My own target has not changed', 'Change the target before you ask for the behaviour'],
+        ['"We tried agile already"', 'The last attempt cost effort and changed nothing', 'Ask what failed, and remove that obstacle first'],
+        ['"Procurement wants a fixed price"', 'I have no words to explain another model', 'Prepare one page together, with an example'],
+        ['Silence in the meeting', 'It is not safe to disagree here', 'Speak in private, thank the person and act on one point visibly'],
+      ],
+    },
+    {
+      title: 'Building psychological safety',
+      caption: 'Small habits for pods that work in front of a client',
+      columns: ['Habit', 'What the leader does'],
+      rows: [
+        ['Speak about your own mistake first', 'Name it in front of the pod, and later in front of the client'],
+        ['Thank before you ask', 'Reply to bad news with thanks, then with a question about help'],
+        ['Protect the messenger', 'Tell the client about a problem yourself, without naming a culprit'],
+        ['Close the loop', 'Say within a week what happened with a concern'],
+      ],
+    },
+  ],
   inputs: [
     'Themes from conversations with pods, sales and the bench',
     'Client satisfaction and willingness to change',

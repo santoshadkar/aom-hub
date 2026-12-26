@@ -17,6 +17,7 @@ export default {
     { question: 'Who has the final say on staffing: the account lead, the delivery lead or the competency lead?', whyItMatters: 'Without one answer, people are moved in response to the loudest client and pods never settle.' },
     { question: 'What does the contract say about named people, team size and replacement?', whyItMatters: 'A clause on named resources can prevent sensible team changes, or can protect a pod from being broken up.' },
     { question: 'How many clients can one person serve before switching costs outweigh the billable hours?', whyItMatters: 'Split assignments fill timesheets but slow every client and hide overload.' },
+    { question: 'How many systems, client rules and stakeholders does one pod have to keep in mind?', whyItMatters: 'This cognitive load limits a pod long before its hours are full, and no timesheet shows it.' },
   ],
   options: [
     {
@@ -62,10 +63,25 @@ export default {
     { title: 'Group demand by client value stream', detail: 'Within each account, group the work by the client outcome it supports. Avoid grouping by technology or by contract number.' },
     { title: 'Draw the pods', detail: 'Give each group one pod with the skills to finish work without routine help. If Scrum is used, the Scrum Guide says a team is typically 10 or fewer people.' },
     { title: 'Place the scarce specialists', detail: 'Decide whether each specialist joins a pod, coaches several pods for a limited period or runs a shared service with a published request route.' },
+    { title: 'Check the cognitive load', detail: 'Ask each pod to list its systems, client processes, tools and contacts. If nobody can explain the whole list, divide the scope or bring in help.' },
     { title: 'Set the staffing rules', detail: 'Agree the notice period for moving someone, who must approve it and what handover is required. Record how gaps between contracts are funded.' },
     { title: 'Agree the client side of the team', detail: 'Name the client decision maker, the people who give access and the other vendors involved. Write down how quickly each will respond.' },
     { title: 'Check contract wording', detail: 'Ask commercial and legal colleagues whether clauses on named staff, location or team size conflict with the design.' },
     { title: 'Start with one account', detail: 'Try the design on a willing client, review it after a few delivery cycles and adjust the staffing rules before extending it.' },
+  ],
+  referenceTables: [
+    {
+      title: 'How much can one pod carry?',
+      caption: 'Signs that the cognitive load of a pod is too high, and what to try first',
+      columns: ['Sign', 'What is behind it', 'Try first'],
+      rows: [
+        ['Estimates swing widely for similar work', 'The pod knows parts of the client\'s systems only by name', 'Reduce the number of systems, or plan time to learn them'],
+        ['One person joins every client call', 'Knowledge sits in one head', 'Pair on client topics, and rotate the calls'],
+        ['The pod follows two sets of rules', 'It serves two clients with different processes', 'Give each client its own pod, or agree on one common process'],
+        ['Support work interrupts each day', 'Building and running compete for the same attention', 'Rotate one person for support, or share a service desk'],
+        ['New members need months to help', 'Too many tools, exceptions and unwritten rules', 'Write down the exceptions, and remove half of them with the client'],
+      ],
+    },
   ],
   inputs: [
     'Contract register with end dates, commercial model and staffing clauses',

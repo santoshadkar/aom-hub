@@ -119,8 +119,9 @@ export const componentContentSchema = z.strictObject({
     valueStream: valueStreamSchema.optional(),
   }),
   /** Detail that reads best as a table, such as AI by role or evidence by control. */
-  referenceTable: z
-    .strictObject({ title: text, caption: prose, columns: z.array(text).min(2), rows: z.array(z.array(text)).min(4) })
+  referenceTables: z
+    .array(z.strictObject({ title: text, caption: prose, columns: z.array(text).min(2), rows: z.array(z.array(text)).min(4) }))
+    .min(1)
     .optional(),
   antiPatterns: z
     .array(z.strictObject({ name: text, signal: prose, response: prose }))

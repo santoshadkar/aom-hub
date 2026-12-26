@@ -52,7 +52,7 @@ export default {
   steps: [
     { title: 'Agree the start and end points', detail: 'With the client, choose the event that begins the clock, such as an approved request, and the one that stops it, such as use by a real user.' },
     { title: 'Walk through recent work', detail: 'Follow three to five real items. For each step note who did it, active time and waiting time.' },
-    { title: 'Check client readiness', detail: 'Discuss decision speed, access, test data, feedback time and the availability of a product decision maker. Agree actions for weak areas.' },
+    { title: 'Check client readiness', detail: 'Go through the eight areas on the Client readiness page of this tab with the client. Agree actions for weak areas.' },
     { title: 'Choose one wait to remove', detail: 'Pick the largest wait that both companies can influence, and test one change for a month.' },
     { title: 'Describe the repeatable services', detail: 'For each service, state the result, what is included, what the client must provide, how it is charged and typical limits.' },
     { title: 'Review with sales', detail: 'Check new proposals against the catalogue and record every exception with a reason.' },
@@ -74,7 +74,7 @@ export default {
     supportedBy: ['Client sponsor', 'Delivery lead', 'Pod members', 'Service line owner'],
     note: 'The account lead is accountable for each client map. A service line owner keeps the catalogue current across accounts.',
   },
-  templateIds: ['value-stream-map'],
+  templateIds: ['client-readiness-assessment', 'value-stream-map'],
   example: {
     illustrative: true,
     title: 'Following one change for a hotel client',

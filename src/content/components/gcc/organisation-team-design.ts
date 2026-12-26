@@ -17,6 +17,7 @@ export default {
     { question: 'Who guides a squad member day to day when they have a local manager and a global functional manager?', whyItMatters: 'Dual reporting is workable only if each manager\'s part is clear to the person being managed.' },
     { question: 'Which specialist knowledge exists only at headquarters today?', whyItMatters: 'Those gaps decide which squads can take ownership now and which need a transfer period first.' },
     { question: 'Which services should the centre provide to every region, not only to its own squads?', whyItMatters: 'A global platform team is a natural way for a centre to become a recognised owner.' },
+    { question: 'What must a squad understand about distant systems, regions and policies before it can act alone?', whyItMatters: 'Distance adds cognitive load. A squad that has to remember whom to ask in four countries has less room for the product.' },
   ],
   options: [
     {
@@ -62,10 +63,25 @@ export default {
     { title: 'Choose candidate slices', detail: 'With each business unit, pick areas where the centre already does most of the work and could take on the remainder.' },
     { title: 'Rate readiness for each slice', detail: 'Look at product knowledge, architecture knowledge, production access and the willingness of headquarters to delegate.' },
     { title: 'Shape squads and tribes', detail: 'Form single-site squads around the ready slices. Give each tribe one set of goals across sites, and chapters for shared skills.' },
+    { title: 'Size the slice to the squad', detail: 'Compare the business rules, systems and regions in each slice with what one squad can truly master. Start with a smaller slice, and widen it once the squad is stable.' },
     { title: 'Settle dual reporting', detail: 'State in writing who sets priorities, who reviews performance and who approves leave. Test it with real cases from the last quarter.' },
     { title: 'Plan the transfer of knowledge', detail: 'For each gap, name the headquarters expert, the local successor, the overlap period and the evidence that the transfer is complete.' },
     { title: 'Move decision rights in stages', detail: 'List the decisions that move now, those that move after agreed evidence and those that stay global. Record them in the partnership charter.' },
     { title: 'Review with both sites', detail: 'Each quarter, headquarters and centre leaders look at latency, ownership and attrition together and agree the next slice to transfer.' },
+  ],
+  referenceTables: [
+    {
+      title: 'Is the slice too big?',
+      caption: 'How cognitive load shows itself when ownership moves to another site',
+      columns: ['What you notice', 'Likely reason', 'What helps'],
+      rows: [
+        ['The squad still asks former experts after the transfer', 'The slice contains more history than was handed over', 'Delay the next part, and work through real cases together'],
+        ['Answers differ between regions', 'One squad serves markets with different rules', 'Take over one region first, or give the rules an owner in each market'],
+        ['Engineers avoid parts of the code', 'Old systems came without time to learn them', 'Ask an enabling team at headquarters to coach for a limited time'],
+        ['The Product Owner is always in meetings', 'Too many business units for one person', 'Reduce the number of units, or split the slice'],
+        ['On-call duty frightens people', 'The squad cannot see how systems behave abroad', 'Add monitoring and shared practice before the duty begins'],
+      ],
+    },
   ],
   inputs: [
     'Global value stream or business capability map of the parent company',

@@ -5,14 +5,16 @@ export const ORGS = ['service', 'gcc', 'product'] as const
 /** Read from the content folder, so a new component is tested without a change here. */
 export const COMPONENTS = readdirSync('src/content/components/service').map((f) => f.replace(/\.ts$/, ''))
 
+const articles = (org: string) => readdirSync(`src/content/articles/${org}`).map((f) => f.replace(/\.ts$/, ''))
+
 const SECTIONS = [
-  'overview', 'canvas', 'components', 'roles', 'cadence', 'metrics', 'risks', 'assessment', 'roadmap', 'templates',
+  'canvas', 'components', 'roles', 'cadence', 'metrics', 'risks', 'assessment', 'roadmap', 'templates',
   'builder', 'builder?step=metrics', 'builder?step=document',
 ]
 export const PAGES = [
   '/', '/sources', '/frameworks', '/glossary', '/compare', '/builder', '/search?q=contract', '/nothing-here',
   ...COMPONENTS.map((c) => `/compare/${c}`),
-  ...ORGS.flatMap((o) => [...SECTIONS.map((s) => `/${o}/${s}`), ...COMPONENTS.map((c) => `/${o}/components/${c}`)]),
+  ...ORGS.flatMap((o) => [...articles(o).map((a) => `/${o}/${a}`), ...SECTIONS.map((s) => `/${o}/${s}`), ...COMPONENTS.map((c) => `/${o}/components/${c}`)]),
 ]
 
 /** Sample entries, so that charts, gaps, warnings and long words are on the page during the checks. */

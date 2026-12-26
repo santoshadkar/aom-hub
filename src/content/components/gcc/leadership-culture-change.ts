@@ -52,24 +52,51 @@ export default {
   steps: [
     { title: 'Hear both sites separately', detail: 'Ask the same questions at each site about trust, decisions and fears. Compare the answers in a joint session.' },
     { title: 'Name the losses', detail: 'Discuss openly which roles at headquarters will change. Offer those people a credible next step.' },
+    { title: 'Work with resistance at both sites', detail: 'Expect it at headquarters, where influence shrinks, and at the centre, where responsibility grows. Speak with each group about its own concern, and avoid one message for all.' },
     { title: 'Form the pairs', detail: 'Choose partners for each slice, with time reserved each week and one real decision to work on.' },
     { title: 'Agree how to disagree', detail: 'For example: written views before calls, each site opens one topic, and every objection receives an answer.' },
     { title: 'Practise deciding', detail: 'The leader at the centre decides within the limits, and the partner asks questions afterwards. Reverse decisions only for serious reasons.' },
     { title: 'Exchange visits with a purpose', detail: 'Send people from the centre to customers and business units, and people from headquarters to work inside squads.' },
     { title: 'Show the first owners', detail: 'Let squads present their own results to senior leaders, without a manager speaking for them.' },
   ],
-  referenceTable: {
-    title: 'Letting go and stepping forward',
-    caption: 'The two sides of each change in behaviour',
-    columns: ['Situation', 'At headquarters', 'At the centre'],
-    rows: [
-      ['A decision within agreed limits', 'Ask to be informed, and do not approve', 'Decide, record the reason and share it'],
-      ['An unrealistic request', 'Welcome a no, and ask what would be possible', 'Say no early, with facts and an alternative'],
-      ['A mistake after a transfer', 'Ask what the team needs and keep the transfer in place', 'Explain the cause openly and lead the repair'],
-      ['A joint call', 'Speak last, and leave pauses', 'Open a topic with your own proposal'],
-      ['Praise for a success', 'Name the squad in front of the business', 'Present the result personally'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'Letting go and stepping forward',
+      caption: 'The two sides of each change in behaviour',
+      columns: ['Situation', 'At headquarters', 'At the centre'],
+      rows: [
+        ['A decision within agreed limits', 'Ask to be informed, and do not approve', 'Decide, record the reason and share it'],
+        ['An unrealistic request', 'Welcome a no, and ask what would be possible', 'Say no early, with facts and an alternative'],
+        ['A mistake after a transfer', 'Ask what the team needs and keep the transfer in place', 'Explain the cause openly and lead the repair'],
+        ['A joint call', 'Speak last, and leave pauses', 'Open a topic with your own proposal'],
+        ['Praise for a success', 'Name the squad in front of the business', 'Present the result personally'],
+      ],
+    },
+    {
+      title: 'Handling resistance at both sites',
+      caption: 'What lies behind common objections to a transfer, and how to answer',
+      columns: ['Where and what you hear', 'Possible concern', 'What helps'],
+      rows: [
+        ['Headquarters: "Quality will suffer"', 'Fear of answering for errors made elsewhere', 'Agree on quality evidence, and on who answers from which date'],
+        ['Headquarters: "It is faster if we do it"', 'Loss of a craft that gives pride', 'Ask the expert to coach, and give them a new problem to lead'],
+        ['Headquarters: no objection, and no progress', 'Worry about the job, which nobody has mentioned', 'Speak in person about roles, with HR and a real offer'],
+        ['Centre: "Please confirm in writing"', 'An earlier decision was punished', 'Let the sponsor defend the next decision in public'],
+        ['Centre: "We are only support"', 'Doubt that authority will really move', 'Transfer one visible decision this month'],
+      ],
+    },
+    {
+      title: 'Psychological safety across distance',
+      caption: 'Habits that make it easier to speak up on a call between two sites',
+      columns: ['Situation', 'Habit'],
+      rows: [
+        ['Before the call', 'Collect questions in writing, so that nobody has to interrupt a senior person'],
+        ['At the start', 'Let the site with fewer people in the room speak first'],
+        ['When somebody disagrees', 'Thank them by name, and explore the point before you defend yours'],
+        ['When there is silence', 'Wait, then ask what could go wrong, and not whether everybody agrees'],
+        ['After the call', 'Invite second thoughts for a day before the decision is final'],
+      ],
+    },
+  ],
   inputs: [
     'Interviews from both sites on trust and decisions',
     'Transfer plan with the roles that will change',

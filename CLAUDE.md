@@ -30,6 +30,7 @@ Do not guess library APIs: check the installed package's types or the official d
   - `site/comparison.ts` the side-by-side table and the hybrid cases, used by Home and Compare
   - `site/frameworks.ts` and `site/selector.ts` the framework selector; `site/glossary.ts` terms, alphabetical
   - `components/<org>/<component-id>.ts` one component for one organisation (loaded on demand)
+    A component may hold several `referenceTables`, for detail that reads best as a table
   - `articles/<org>/<slug>.ts` a block-based page; adding a file adds it to that tab's menu
   - `canvas/<org>.ts` recommended position on all 15 components; grouping is in `site/canvas.ts`
   - `raci/<org>.ts` roles, activities (one accountable role each) and old-to-new role changes
@@ -62,6 +63,7 @@ Do not guess library APIs: check the installed package's types or the official d
 - Page tests are split by organisation (`tests/app/pages.*.test.tsx`) so that they run in parallel.
 - Links inside a page use `<Link to="#id">`, never `<a href="#id">`: plain hash links return to an old scroll position.
 - A page that keeps entries per organisation needs `key={org.id}`, or one tab shows the entries of another.
+- `tests/content/coverage.test.ts` lists the topics the portal promises. Add a topic there when you add one to the spec.
 - Durations are planning assumptions and are labelled as such. The assessment is not a benchmark.
 - PDF export is the browser's print window with the print styles in `src/index.css`. Check the result as a real PDF.
 - Pages load on demand (`src/routes.tsx`). `src/lib/content.ts` is in the first download: import large content from

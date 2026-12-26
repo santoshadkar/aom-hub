@@ -56,7 +56,7 @@ export default {
     { title: 'Agree the funding rules', detail: 'Set the period, the review rhythm, the freedom to change priorities and what requires a new decision.' },
     { title: 'Protect common investments', detail: 'Name a budget for learning, platforms and leadership, with an owner, so that it does not depend on goodwill.' },
     { title: 'Check tax and legal effects', detail: 'Ask group tax and local advisers to confirm how the new model affects transfer pricing and reporting.' },
-    { title: 'Review the location strategy', detail: 'Once a year, compare sites on skills, stability, overlap of hours, risk and total cost before deciding where to grow.' },
+    { title: 'Review the location strategy', detail: 'Once a year, use the criteria on the Location strategy page of this tab to compare sites before deciding where to grow.' },
   ],
   inputs: [
     'Current budget with allocation to functions and business units',
@@ -75,7 +75,7 @@ export default {
     supportedBy: ['Head of the GCC', 'Value stream owners', 'Group tax', 'Local finance lead'],
     note: 'Group finance has to own the change, because the new rules must be accepted in the yearly planning process. The centre brings the evidence.',
   },
-  templateIds: ['funding-sheet', 'hq-gcc-partnership-charter'],
+  templateIds: ['location-scorecard', 'funding-sheet', 'hq-gcc-partnership-charter'],
   example: {
     illustrative: true,
     title: 'One stream leaves the headcount budget',

@@ -51,24 +51,39 @@ export default {
   },
   steps: [
     { title: 'Settle the common core', detail: 'Choose one tool each for work, knowledge, design and product data. Set a date for closing the others.' },
+    { title: 'Keep the hierarchy short', detail: 'Connect daily work with an outcome in as few levels as possible. Teams may add their own detail below, but not new levels above.' },
     { title: 'Share only three things', detail: 'Ask each team to keep its goal, its dependencies and its likely releases current. Leave the board to the team.' },
     { title: 'Create a tracking plan', detail: 'List each event with its name, meaning, owner and the question it answers. Review changes like code.' },
     { title: 'Build a library of insights', detail: 'Store interviews and test results in a common place, with a date, the type of customer and the consent given.' },
     { title: 'Offer self-service answers', detail: 'Prepare trusted views for the twenty most common questions, and teach each team to use them.' },
     { title: 'Clean up every quarter', detail: 'Archive stale boards, delete unused events and cancel tools that few people open.' },
   ],
-  referenceTable: {
-    title: 'Who owns which data',
-    caption: 'A recommended starting point for ownership in a product company',
-    columns: ['Data', 'Owner', 'Rule'],
-    rows: [
-      ['Product events', 'The team that builds the feature', 'Named and described in the tracking plan before release'],
-      ['Central terms, such as active customer', 'Data lead', 'One definition, changed only with notice'],
-      ['Customer interviews and tests', 'The team that ran them', 'Stored with consent, and removed when it expires'],
-      ['Revenue and plans', 'Finance lead', 'Taken from the billing system only'],
-      ['Work items', 'Each team', 'Free format, apart from goal, dependencies and releases'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'Who owns which data',
+      caption: 'A recommended starting point for ownership in a product company',
+      columns: ['Data', 'Owner', 'Rule'],
+      rows: [
+        ['Product events', 'The team that builds the feature', 'Named and described in the tracking plan before release'],
+        ['Central terms, such as active customer', 'Data lead', 'One definition, changed only with notice'],
+        ['Customer interviews and tests', 'The team that ran them', 'Stored with consent, and removed when it expires'],
+        ['Revenue and plans', 'Finance lead', 'Taken from the billing system only'],
+        ['Work items', 'Each team', 'Free format, apart from goal, dependencies and releases'],
+      ],
+    },
+    {
+      title: 'Work item hierarchy',
+      caption: 'A short set of levels for Jira or a similar tool',
+      columns: ['Level', 'Question it answers', 'Kept up to date by'],
+      rows: [
+        ['Product bet', 'What do we believe, and what would prove us wrong?', 'Bet owner'],
+        ['Team outcome', 'Which customer behaviour do we want to change this quarter?', 'Product manager'],
+        ['Opportunity', 'Which customer problem are we exploring?', 'Product trio'],
+        ['Delivery item', 'Which small change can customers use next?', 'Product team'],
+        ['Health work', 'Which debt or defect slows us or hurts customers?', 'Engineering lead'],
+      ],
+    },
+  ],
   inputs: [
     'List of tools with cost, users and overlap',
     'Present events and the reports that depend on them',
@@ -80,6 +95,7 @@ export default {
     'Tracking plan with an owner for each event',
     'Searchable library of customer insights',
     'Trusted self-service views for frequent questions',
+    'Short work item hierarchy that links daily work with outcomes',
   ],
   owner: {
     accountable: 'Chief Technology Officer',

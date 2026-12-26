@@ -57,18 +57,20 @@ export default {
     { title: 'Prepare access before day one', detail: 'List accounts, devices and approvals needed, and start requests as soon as the contract is signed.' },
     { title: 'Automate the few facts', detail: 'Collect start, finish, type and blocked time. Stop any report that repeats what the board already shows.' },
   ],
-  referenceTable: {
-    title: 'Work item model',
-    caption: 'A recommended hierarchy that can be mapped to most client tools',
-    columns: ['Level', 'Meaning', 'Who maintains it'],
-    rows: [
-      ['Engagement outcome', 'The client result that the contract supports', 'Account lead with the client sponsor'],
-      ['Release goal', 'A useful step that the client can put into use', 'Client Product Owner'],
-      ['Request or story', 'A small piece of value, finished within one cycle', 'Proxy Product Owner'],
-      ['Defect', 'Something that does not work as agreed, with its cause', 'Pod'],
-      ['Change to terms', 'A decision that affects price, date or scope limits', 'Delivery lead'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'Work item model',
+      caption: 'A recommended hierarchy that can be mapped to most client tools',
+      columns: ['Level', 'Meaning', 'Who maintains it'],
+      rows: [
+        ['Engagement outcome', 'The client result that the contract supports', 'Account lead with the client sponsor'],
+        ['Release goal', 'A useful step that the client can put into use', 'Client Product Owner'],
+        ['Request or story', 'A small piece of value, finished within one cycle', 'Proxy Product Owner'],
+        ['Defect', 'Something that does not work as agreed, with its cause', 'Pod'],
+        ['Change to terms', 'A decision that affects price, date or scope limits', 'Delivery lead'],
+      ],
+    },
+  ],
   inputs: [
     'Tools and access rules of each client',
     'Contract terms on data, records and confidentiality',

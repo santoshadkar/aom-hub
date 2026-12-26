@@ -16,6 +16,7 @@ export default {
     { question: 'What could the centre become better at than any other site in the group?', whyItMatters: 'A distinct strength gives the parent company a positive reason to send important work.' },
     { question: 'What does headquarters fear losing if the centre grows in responsibility?', whyItMatters: 'Unspoken worries about jobs, control or quality will slow every later step.' },
     { question: 'How do the centre\'s goals appear in the plans of the business units it serves?', whyItMatters: 'If business units do not carry the goal, the centre must ask for attention again each quarter.' },
+    { question: 'Which principles will guide both sites when a case is not covered by any rule?', whyItMatters: 'Two sites cannot agree on every case in advance. Shared principles let each one act without asking.' },
   ],
   options: [
     {
@@ -55,8 +56,23 @@ export default {
     { title: 'Interview the business units', detail: 'Ask each one what it values, what frustrates it and what it would trust the centre to own.' },
     { title: 'Choose the capabilities to own', detail: 'Pick a small number where the group has a need, the centre has depth and a sponsor is willing.' },
     { title: 'Write the joint vision', detail: 'State the target stage, the chosen capabilities, the benefits for each site and what will not move.' },
+    { title: 'Agree a few guiding principles', detail: 'Choose four or five principles together. Test each one on a real conflict from the last year, and keep only those that would have settled it.' },
     { title: 'Connect the objectives', detail: 'Give each capability an objective shared with its business unit, with key results that both sites can see.' },
     { title: 'Launch it at both sites', detail: 'Have the sponsor and the head of the centre present it together, including the open concerns and how they will be handled.' },
+  ],
+  referenceTables: [
+    {
+      title: 'Guiding principles',
+      caption: 'Examples to discuss at both sites. A principle is useful only if it sometimes hurts',
+      columns: ['Principle', 'It means', 'It rules out'],
+      rows: [
+        ['Authority moves with the work', 'A squad that receives a slice also receives its decisions', 'Moving tasks and keeping the approvals'],
+        ['One team, two sites', 'Goals, tools and information are the same everywhere', 'News that reaches one site days earlier'],
+        ['Close to the customer', 'Every squad knows the people who use its work', 'Requests that arrive only through a relay'],
+        ['Finish a transfer before the next', 'Few slices move at any time', 'Announcing ten transfers to show progress'],
+        ['Grow scope before headcount', 'Hiring follows a named capability', 'Positions without a purpose'],
+      ],
+    },
   ],
   inputs: [
     'Original business case for the centre and later commitments',
@@ -69,6 +85,7 @@ export default {
     'Maturity stage assessment with evidence and a target stage',
     'Shared objectives for each capability the centre will own',
     'Record of headquarters concerns with agreed responses',
+    'Guiding principles agreed by both sites, each with an example',
   ],
   owner: {
     accountable: 'Sponsoring executive at headquarters',

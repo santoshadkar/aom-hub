@@ -16,6 +16,7 @@ export default {
     { question: 'Which problem of the parent company could the centre solve for everyone?', whyItMatters: 'Leading one valuable use builds more reputation than twenty small demonstrations.' },
     { question: 'May the data for this use be processed in this country and by this supplier?', whyItMatters: 'Rules on location apply to AI services as well as to people.' },
     { question: 'Who answers when an AI result harms a customer in another country?', whyItMatters: 'Responsibility must be settled before launch and cannot be left between two sites.' },
+    { question: 'Which roles will the centre need in two years, and how many people in each?', whyItMatters: 'A plan based on headcount will look wrong as AI changes the work. Plan capabilities, and let numbers follow.' },
   ],
   options: [
     {
@@ -58,19 +59,33 @@ export default {
     { title: 'Assign human control', detail: 'Decide who can question, correct or stop the system, at which site and during which hours.' },
     { title: 'Run it as a product', detail: 'Watch results over time, listen to users in all countries and improve or retire the use.' },
   ],
-  referenceTable: {
-    title: 'AI by role',
-    caption: 'Where AI may support people at the centre, and what remains their own responsibility',
-    columns: ['Role', 'Useful support', 'Stays with the person'],
-    rows: [
-      ['Head of the GCC', 'Overview of changes in skills and demand', 'Honest conversation about the future of roles'],
-      ['Product Owner at the centre', 'Summaries of feedback from several countries and languages', 'Choice of priorities, and contact with business units'],
-      ['Tribe lead', 'Early signs of blocked dependencies', 'Agreement between people at two sites'],
-      ['Squad engineer', 'Help with unfamiliar code, tests and incident notes', 'Approval of each change, and on-call decisions'],
-      ['Support specialist', 'Suggested answers from the knowledge base', 'Unusual cases, and care for upset users'],
-      ['Compliance lead', 'First comparison of rules in different countries', 'Interpretation, and advice to the business'],
-    ],
-  },
+  referenceTables: [
+    {
+      title: 'AI by role',
+      caption: 'Where AI may support people at the centre, and what remains their own responsibility',
+      columns: ['Role', 'Useful support', 'Stays with the person'],
+      rows: [
+        ['Head of the GCC', 'Overview of changes in skills and demand', 'Honest conversation about the future of roles'],
+        ['Product Owner at the centre', 'Summaries of feedback from several countries and languages', 'Choice of priorities, and contact with business units'],
+        ['Tribe lead', 'Early signs of blocked dependencies', 'Agreement between people at two sites'],
+        ['Squad engineer', 'Help with unfamiliar code, tests and incident notes', 'Approval of each change, and on-call decisions'],
+        ['Support specialist', 'Suggested answers from the knowledge base', 'Unusual cases, and care for upset users'],
+        ['Compliance lead', 'First comparison of rules in different countries', 'Interpretation, and advice to the business'],
+      ],
+    },
+    {
+      title: 'Effect on team size and skills',
+      caption: 'Our opinion on what may change at a centre. Discuss it with HR and staff representatives before you plan',
+      columns: ['Group', 'Possible change', 'Path to offer'],
+      rows: [
+        ['Large support teams', 'Fewer routine cases, and more unusual ones', 'Service improvement, knowledge management and quality of AI answers'],
+        ['Test teams', 'Less manual repetition', 'Test design, data and checks of AI features inside squads'],
+        ['Squads', 'May need fewer people for the same slice, or may own a larger slice', 'Prefer the larger slice, once the squad is stable'],
+        ['Team managers', 'Fewer people in each team, and more specialists', 'Product ownership, coaching or expert roles'],
+        ['New roles', 'AI product owner, data steward and reviewer with subject knowledge', 'Open them to people at the centre first'],
+      ],
+    },
+  ],
   inputs: [
     'Group AI policy and list of approved tools',
     'Overview of tasks by tribe',
@@ -82,6 +97,7 @@ export default {
     'Equal access to tools across sites',
     'Learning and role plan for affected groups',
     'Record of tests, risks and human control for each use',
+    'Capability plan that shows how roles and team sizes may change',
   ],
   owner: {
     accountable: 'Group executive responsible for AI policy',
